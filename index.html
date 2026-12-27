@@ -43,17 +43,28 @@
             background: var(--page-bg);
             font-family: Arial, sans-serif;
             line-height: 1.6;
-            transition: background-color 0.6s ease, color 0.6s ease;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        body.theme-dark-home:not(.theme-jester) {
+            color-scheme: dark;
+            --text: #eef3f8;
+            --muted: #aebdca;
+            --border: rgba(190, 215, 235, 0.25);
+            --page-bg: #080d13;
+            --panel-bg: rgba(15, 22, 30, 0.95);
+            --header-bg: rgba(8, 13, 19, 0.84);
         }
 
         body.theme-jester {
             color-scheme: dark;
             --text: #eef3f8;
             --muted: #aebdca;
-            --border: rgba(190, 215, 235, 0.22);
+            --border: rgba(190, 215, 235, 0.24);
             --page-bg: #080d13;
             --panel-bg: rgba(15, 22, 30, 0.95);
-            --header-bg: rgba(8, 13, 19, 0.72);
+            --header-bg: rgba(8, 13, 19, 0.82);
+            background: #080d13;
         }
 
         #hex-background,
@@ -107,7 +118,7 @@
             background: var(--header-bg);
             border-bottom: 1px solid var(--border);
             backdrop-filter: blur(8px);
-            transition: height 0.35s ease, background 0.6s ease;
+            transition: height 0.35s ease, background 0.5s ease;
         }
 
         .site-header.compact {
@@ -135,6 +146,21 @@
             object-fit: contain;
         }
 
+        .logo-dark {
+            display: none !important;
+        }
+
+        body.theme-dark-home:not(.theme-jester) .logo-light,
+        body.theme-jester .logo-light {
+            display: none !important;
+        }
+
+        body.theme-dark-home:not(.theme-jester) .logo-dark,
+        body.theme-jester .logo-dark {
+            display: block !important;
+            mix-blend-mode: screen;
+        }
+
         .site-header.compact .logo-link {
             flex: 0 0 auto;
             width: 95px;
@@ -155,9 +181,10 @@
         .main-nav button,
         .section-nav button,
         .back-button,
-        .primary-button {
+        .primary-button,
+        .theme-toggle {
             min-height: 43px;
-            padding: 9px 14px;
+            padding: 9px 13px;
             color: var(--text);
             background: var(--panel-bg);
             border: 1px solid var(--border);
@@ -167,10 +194,10 @@
         }
 
         .main-nav button {
-            min-width: 120px;
+            min-width: 115px;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.025em;
+            letter-spacing: 0.02em;
         }
 
         .site-header.compact .main-nav {
@@ -178,9 +205,10 @@
             gap: 4px;
         }
 
-        .site-header.compact .main-nav button {
+        .site-header.compact .main-nav button,
+        .site-header.compact .theme-toggle {
             min-width: 0;
-            min-height: 34px;
+            min-height: 33px;
             padding: 4px 6px;
             font-size: 9px;
         }
@@ -190,7 +218,8 @@
         .section-nav button:hover,
         .section-nav button.active,
         .back-button:hover,
-        .primary-button:hover {
+        .primary-button:hover,
+        .theme-toggle:hover {
             color: #fff;
             background: #29252a;
             border-color: #29252a;
@@ -201,7 +230,15 @@
         body.theme-jester .section-nav button:hover,
         body.theme-jester .section-nav button.active,
         body.theme-jester .back-button:hover,
-        body.theme-jester .primary-button:hover {
+        body.theme-jester .primary-button:hover,
+        body.theme-jester .theme-toggle:hover,
+        body.theme-dark-home .main-nav button:hover,
+        body.theme-dark-home .main-nav button.active,
+        body.theme-dark-home .section-nav button:hover,
+        body.theme-dark-home .section-nav button.active,
+        body.theme-dark-home .back-button:hover,
+        body.theme-dark-home .primary-button:hover,
+        body.theme-dark-home .theme-toggle:hover {
             color: #fff;
             background: #354d60;
             border-color: #b9d8ef;
@@ -234,17 +271,36 @@
         }
 
         .page-heading {
-            margin: 0 0 10px;
-            color: var(--text);
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto 14px;
+            padding: 10px 24px;
+            color: #242126;
+            background: transparent;
+            border: 2px solid #242126;
             font-family: Georgia, serif;
-            font-size: clamp(30px, 5vw, 46px);
+            font-size: clamp(34px, 5vw, 52px);
+            text-align: center;
         }
 
         .page-intro {
-            max-width: 760px;
-            margin: 0 0 26px;
-            color: var(--muted);
-            font-size: 18px;
+            width: fit-content;
+            max-width: min(850px, 100%);
+            margin: 0 auto 28px;
+            padding: 9px 18px;
+            color: #242126;
+            background: transparent;
+            border: 1px solid #242126;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        body.theme-dark-home .page-heading,
+        body.theme-dark-home .page-intro,
+        body.theme-jester .page-heading,
+        body.theme-jester .page-intro {
+            color: #eef3f8;
+            border-color: #eef3f8;
         }
 
         .news-list,
@@ -552,7 +608,7 @@
         }
 
         .profile-card {
-            width: min(920px, 100%);
+            width: min(1000px, 100%);
             margin: 0 auto;
         }
 
@@ -599,6 +655,26 @@
             object-fit: cover;
         }
 
+        .profile-columns {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .profile-block {
+            min-width: 0;
+            padding: 18px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .profile-block h2 {
+            margin-top: 0;
+            font-family: Georgia, serif;
+        }
+
         .profile-activity,
         .friend-row {
             display: flex;
@@ -616,6 +692,12 @@
 
         button.profile-activity {
             cursor: pointer;
+        }
+
+        .profile-activity small {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
         }
 
         .friend-avatar {
@@ -674,14 +756,16 @@
                 gap: 4px;
             }
 
-            .main-nav button {
+            .main-nav button,
+            .theme-toggle {
                 min-width: 0;
                 min-height: 38px;
                 padding: 5px 6px;
                 font-size: 9px;
             }
 
-            .site-header.compact .main-nav button {
+            .site-header.compact .main-nav button,
+            .site-header.compact .theme-toggle {
                 min-height: 33px;
                 padding: 4px;
                 font-size: 8px;
@@ -717,6 +801,10 @@
                 width: 140px;
                 height: 140px;
             }
+
+            .profile-columns {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -736,7 +824,8 @@
 
     <header class="site-header" id="site-header">
         <a class="logo-link" href="#" data-action="open-home" aria-label="TIME TO GAME — на главную">
-            <img src="https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/8c7b256d-4dd9-4c30-86b9-b2954d9b3fad.png" alt="Логотип Time To Game">
+            <img class="logo-light" src="https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/8c7b256d-4dd9-4c30-86b9-b2954d9b3fad.png" alt="Логотип Time To Game">
+            <img class="logo-dark" src="https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/154afa80-dbe1-468a-a33b-968800a51541.png" alt="Светлый логотип Time To Game">
         </a>
 
         <nav class="main-nav" aria-label="Главное меню">
@@ -745,6 +834,7 @@
             <button type="button" data-action="open-discussions">ОБСУЖДЕНИЕ</button>
             <button type="button" data-action="open-cooperation">СОТРУДНИЧЕСТВО</button>
             <button type="button" data-action="open-auth" id="auth-nav-button">РЕГИСТРАЦИЯ</button>
+            <button class="theme-toggle" type="button" data-action="toggle-theme" id="theme-toggle">ТЁМНАЯ ТЕМА</button>
         </nav>
     </header>
 
@@ -754,23 +844,19 @@
 
     <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <script>
-        if (!window.supabase) {
-            document.getElementById("app").innerHTML =
-                '<div class="empty-state">Не удалось загрузить Supabase. Проверь подключение к интернету и блокировщик скриптов.</div>';
-            throw new Error("Supabase SDK не загрузился");
-        }
-
-        const supabaseClient = window.supabase.createClient(
-            "https://xllhnlpahqukrlafxqjd.supabase.co",
-            "sb_publishable_jI6BqluJZPtuWNPWSlXAhA_63lYd9k3"
-        );
-
-        const hexCanvas = document.getElementById("hex-background");
-        const hexContext = hexCanvas.getContext("2d");
-        const rainCanvas = document.getElementById("rain-background");
-        const rainContext = rainCanvas.getContext("2d");
         const siteHeader = document.getElementById("site-header");
         const app = document.getElementById("app");
+        const hexCanvas = document.getElementById("hex-background");
+        const rainCanvas = document.getElementById("rain-background");
+        const hexContext = hexCanvas.getContext("2d");
+        const rainContext = rainCanvas.getContext("2d");
+
+        const supabaseClient = window.supabase
+            ? window.supabase.createClient(
+                "https://xllhnlpahqukrlafxqjd.supabase.co",
+                "sb_publishable_jI6BqluJZPtuWNPWSlXAhA_63lYd9k3"
+            )
+            : null;
 
         const gameNames = {
             jester: "JESTER",
@@ -834,12 +920,15 @@
             topicFromOverview: false
         };
 
+        const homeThemeKey = "ttg-home-theme";
+
         let currentUser = null;
         let authMode = "register";
         let selectedAvatarUrl = "";
         let avatarZoom = 1;
         let avatarX = 0;
         let avatarY = 0;
+
         let presenceChannel = null;
         let realtimeChannel = null;
         let onlineUserIds = new Set();
@@ -851,12 +940,18 @@
         let ripples = [];
         let raindrops = [];
         let nextHexTime = 0;
-        let nextRippleTime = 0;
         let nextRainTime = 0;
         let previousFrameTime = 0;
         let effectProgress = 0;
         let effectTarget = 0;
         let jesterTheme = false;
+        let windX = 0;
+        let windY = 0;
+        let targetWindX = 0;
+        let targetWindY = 0;
+        let previousPointerX = null;
+        let previousPointerY = null;
+        let previousPointerTime = 0;
 
         function escapeHtml(value) {
             return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -891,22 +986,35 @@
             });
         }
 
+        function updateThemeButton() {
+            const button = document.getElementById("theme-toggle");
+            if (!button) return;
+
+            button.textContent = localStorage.getItem(homeThemeKey) === "dark"
+                ? "СВЕТЛАЯ ТЕМА"
+                : "ТЁМНАЯ ТЕМА";
+        }
+
         function updateAuthButton() {
             const button = document.getElementById("auth-nav-button");
             if (button) button.textContent = currentUser ? "ПРОФИЛЬ" : "РЕГИСТРАЦИЯ";
         }
 
         function setTheme(game) {
-            const next = game === "jester";
-            if (next === jesterTheme) return;
+            const useJesterTheme = game === "jester";
+            jesterTheme = useJesterTheme;
 
-            jesterTheme = next;
-            document.body.classList.toggle("theme-jester", next);
-            effectTarget = next ? 1 : 0;
+            document.body.classList.toggle("theme-jester", useJesterTheme);
 
-            if (next) {
-                nextRainTime = performance.now() + 100;
-                nextRippleTime = performance.now() + 220;
+            const darkHome = !useJesterTheme
+                && state.page === "home"
+                && localStorage.getItem(homeThemeKey) === "dark";
+
+            document.body.classList.toggle("theme-dark-home", darkHome);
+            effectTarget = useJesterTheme ? 1 : 0;
+
+            if (useJesterTheme) {
+                nextRainTime = performance.now() + 80;
             }
         }
 
@@ -1034,8 +1142,8 @@
         }
 
         function startRandomHex(now) {
-            const activeHexagons = hexagons.filter((hexagon) => hexagon.phase !== "idle");
-            if (activeHexagons.length >= 20) return;
+            const active = hexagons.filter((hexagon) => hexagon.phase !== "idle");
+            if (active.length >= 20) return;
 
             const size = window.innerWidth < 700 ? 43 : 62;
             const spacing = Math.sqrt(3) * size;
@@ -1043,8 +1151,8 @@
             const available = hexagons.filter((hexagon) => {
                 if (hexagon.phase !== "idle") return false;
 
-                return !activeHexagons.some((active) =>
-                    Math.hypot(hexagon.x - active.x, hexagon.y - active.y) < spacing * 1.05
+                return !active.some((other) =>
+                    Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05
                 );
             });
 
@@ -1056,7 +1164,7 @@
         function drawHexes(now, opacity) {
             if (opacity <= 0.01) return;
 
-            const darkTheme = document.body.classList.contains("theme-jester");
+            const darkTheme = document.body.classList.contains("theme-dark-home");
 
             hexContext.save();
             hexContext.globalAlpha *= opacity;
@@ -1076,16 +1184,16 @@
                     hexContext.save();
                     hexContext.fillStyle = `rgba(255, 23, 56, ${lift * 0.08})`;
                     hexContext.fill();
-                    hexContext.shadowColor = "rgba(255, 23, 56, 0.9)";
+                    hexContext.shadowColor = "rgba(255, 23, 56, 0.95)";
                     hexContext.shadowBlur = 10 + lift * 22;
-                    hexContext.strokeStyle = `rgba(255, 20, 50, ${0.25 + lift * 0.75})`;
+                    hexContext.strokeStyle = `rgba(255, 20, 50, ${0.3 + lift * 0.7})`;
                     hexContext.lineWidth = 1 + lift * 1.5;
                     hexContext.stroke();
                     hexContext.restore();
                 } else {
                     hexContext.strokeStyle = darkTheme
-                        ? "rgba(190, 215, 235, 0.16)"
-                        : "rgba(65, 61, 66, 0.24)";
+                        ? "rgba(28, 35, 43, 0.62)"
+                        : "rgba(65, 61, 66, 0.22)";
                     hexContext.lineWidth = 1;
                     hexContext.stroke();
                 }
@@ -1099,129 +1207,15 @@
             }
         }
 
-        function spawnRipple(now) {
-            if (!jesterTheme || ripples.length >= 12) return;
-
-            const margin = 100;
-
-            ripples.push({
-                x: margin + Math.random() * Math.max(1, canvasWidth - margin * 2),
-                y: margin + Math.random() * Math.max(1, canvasHeight - margin * 2),
-                started: now,
-                duration: 3000 + Math.random() * 2200,
-                maxRadius: 180 + Math.random() * 240,
-                puddleRadius: 45 + Math.random() * 65,
-                aspect: 0.62 + Math.random() * 0.75,
-                rotation: (Math.random() - 0.5) * 0.35,
-                seed: Math.random() * Math.PI * 2
-            });
-        }
-
-        function drawWaves(now, opacity) {
-            if (opacity <= 0.01) return;
-
-            const remainingRipples = [];
-
-            hexContext.save();
-            hexContext.globalAlpha *= opacity;
-
-            if (jesterTheme && now >= nextRippleTime) {
-                spawnRipple(now);
-                nextRippleTime = now + 450 + Math.random() * 650;
-            }
-
-            for (const ripple of ripples) {
-                const progress = (now - ripple.started) / ripple.duration;
-                if (progress >= 1) continue;
-
-                remainingRipples.push(ripple);
-
-                const fade = 1 - progress;
-                const pulse = 0.92 + Math.sin(now / 700 + ripple.seed) * 0.08;
-                const puddleAlpha = Math.min(1, progress * 7) * fade * 0.72;
-                const puddleRadius = ripple.puddleRadius * pulse;
-
-                hexContext.save();
-                hexContext.translate(ripple.x, ripple.y);
-                hexContext.rotate(ripple.rotation);
-                hexContext.scale(1, ripple.aspect);
-
-                const gradient = hexContext.createRadialGradient(
-                    -puddleRadius * 0.18,
-                    -puddleRadius * 0.2,
-                    puddleRadius * 0.04,
-                    0,
-                    0,
-                    puddleRadius
-                );
-
-                gradient.addColorStop(0, `rgba(170, 215, 240, ${puddleAlpha * 0.16})`);
-                gradient.addColorStop(0.45, `rgba(115, 170, 205, ${puddleAlpha * 0.12})`);
-                gradient.addColorStop(0.78, `rgba(75, 125, 160, ${puddleAlpha * 0.08})`);
-                gradient.addColorStop(1, "rgba(55, 105, 140, 0)");
-
-                hexContext.beginPath();
-                hexContext.arc(0, 0, puddleRadius, 0, Math.PI * 2);
-                hexContext.fillStyle = gradient;
-                hexContext.shadowColor = "rgba(150, 205, 235, 0.2)";
-                hexContext.shadowBlur = 24;
-                hexContext.fill();
-                hexContext.shadowBlur = 0;
-
-                for (let waveIndex = 0; waveIndex < 3; waveIndex++) {
-                    const delay = waveIndex * 0.16;
-                    const waveProgress = Math.max(
-                        0,
-                        Math.min(1, (progress - delay) / (1 - delay))
-                    );
-
-                    if (waveProgress <= 0) continue;
-
-                    const radius = ripple.maxRadius * waveProgress;
-                    const waveFade = (1 - waveProgress) * fade;
-
-                    hexContext.beginPath();
-                    hexContext.arc(0, 0, radius, 0, Math.PI * 2);
-                    hexContext.strokeStyle = `rgba(185, 225, 245, ${waveFade * (0.17 - waveIndex * 0.035)})`;
-                    hexContext.lineWidth = 1.2 + (1 - waveProgress) * 1.5;
-                    hexContext.shadowColor = "rgba(155, 210, 240, 0.35)";
-                    hexContext.shadowBlur = 8;
-                    hexContext.stroke();
-                    hexContext.shadowBlur = 0;
-                }
-
-                hexContext.beginPath();
-                hexContext.ellipse(
-                    -puddleRadius * 0.12,
-                    -puddleRadius * 0.2,
-                    puddleRadius * 0.48,
-                    puddleRadius * 0.12,
-                    -0.12,
-                    Math.PI * 1.08,
-                    Math.PI * 1.88
-                );
-                hexContext.strokeStyle = `rgba(220, 240, 250, ${puddleAlpha * 0.55 * 0.22})`;
-                hexContext.lineWidth = Math.max(1, puddleRadius * 0.035);
-                hexContext.shadowColor = "rgba(190, 225, 245, 0.25)";
-                hexContext.shadowBlur = 7;
-                hexContext.stroke();
-
-                hexContext.restore();
-            }
-
-            ripples = remainingRipples;
-            hexContext.restore();
-        }
-
         function createRaindrop() {
             return {
                 x: Math.random() * canvasWidth,
                 y: -30 - Math.random() * canvasHeight,
-                length: 20 + Math.random() * 34,
-                width: 0.9 + Math.random() * 1.3,
-                speed: 560 + Math.random() * 760,
-                drift: -55 + Math.random() * 110,
-                opacity: 0.22 + Math.random() * 0.38
+                length: 24 + Math.random() * 48,
+                width: 1 + Math.random() * 1.6,
+                speed: 650 + Math.random() * 900,
+                drift: -35 + Math.random() * 70,
+                opacity: 0.2 + Math.random() * 0.38
             };
         }
 
@@ -1233,14 +1227,14 @@
                 return;
             }
 
-            const maxDrops = Math.floor(180 * opacity);
+            const maxDrops = Math.floor(340 * opacity);
 
             if (jesterTheme && raindrops.length < maxDrops && now >= nextRainTime) {
-                for (let index = 0; index < 3 && raindrops.length < maxDrops; index++) {
+                for (let index = 0; index < 8 && raindrops.length < maxDrops; index++) {
                     raindrops.push(createRaindrop());
                 }
 
-                nextRainTime = now + 40 + Math.random() * 45;
+                nextRainTime = now + 18 + Math.random() * 24;
             }
 
             const deltaSeconds = Math.min(deltaTime / 1000, 0.04);
@@ -1252,13 +1246,13 @@
             for (let index = raindrops.length - 1; index >= 0; index--) {
                 const drop = raindrops[index];
 
-                drop.y += drop.speed * deltaSeconds;
-                drop.x += drop.drift * deltaSeconds;
+                drop.y += (drop.speed + windY * 300) * deltaSeconds;
+                drop.x += (drop.drift + windX * 600) * deltaSeconds;
 
                 if (
                     drop.y - drop.length > canvasHeight
-                    || drop.x < -60
-                    || drop.x > canvasWidth + 60
+                    || drop.x < -80
+                    || drop.x > canvasWidth + 80
                 ) {
                     raindrops.splice(index, 1);
                     continue;
@@ -1267,7 +1261,7 @@
                 rainContext.beginPath();
                 rainContext.moveTo(drop.x, drop.y);
                 rainContext.lineTo(
-                    drop.x + drop.drift * 0.035,
+                    drop.x + drop.drift * 0.035 + windX * 3,
                     drop.y - drop.length
                 );
                 rainContext.strokeStyle = `rgba(207, 226, 242, ${drop.opacity})`;
@@ -1282,21 +1276,726 @@
             const deltaTime = previousFrameTime ? now - previousFrameTime : 16;
             previousFrameTime = now;
 
-            effectProgress += (effectTarget - effectProgress) * Math.min(1, deltaTime / 850);
+            windX += (targetWindX - windX) * 0.06;
+            windY += (targetWindY - windY) * 0.06;
+            targetWindX *= 0.94;
+            targetWindY *= 0.94;
 
-            if (Math.abs(effectTarget - effectProgress) < 0.003) {
-                effectProgress = effectTarget;
-            }
+            effectProgress += (effectTarget - effectProgress) * Math.min(1, deltaTime / 850);
+            if (Math.abs(effectTarget - effectProgress) < 0.003) effectProgress = effectTarget;
 
             hexContext.clearRect(0, 0, canvasWidth, canvasHeight);
-            drawHexes(now, 1 - effectProgress);
-            drawWaves(now, effectProgress);
-            drawRain(deltaTime, now, effectProgress);
+            rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            if (jesterTheme) {
+                drawRain(deltaTime, now, effectProgress);
+            } else {
+                drawHexes(now, 1);
+            }
 
             requestAnimationFrame(animate);
         }
 
+        window.addEventListener("pointermove", (event) => {
+            const now = performance.now();
+
+            if (previousPointerX !== null && previousPointerY !== null) {
+                const elapsed = Math.max(16, now - previousPointerTime);
+                targetWindX = Math.max(-1, Math.min(1, ((event.clientX - previousPointerX) / elapsed) * 8));
+                targetWindY = Math.max(-1, Math.min(1, ((event.clientY - previousPointerY) / elapsed) * 8));
+            }
+
+            previousPointerX = event.clientX;
+            previousPointerY = event.clientY;
+            previousPointerTime = now;
+        }, { passive: true });
+
+        function setTheme(game) {
+            jesterTheme = game === "jester";
+
+            document.body.classList.toggle("theme-jester", jesterTheme);
+
+            const darkHome = !jesterTheme
+                && state.page === "home"
+                && localStorage.getItem(homeThemeKey) === "dark";
+
+            document.body.classList.toggle("theme-dark-home", darkHome);
+            effectTarget = jesterTheme ? 1 : 0;
+
+            if (jesterTheme) {
+                nextRainTime = performance.now() + 50;
+            } else {
+                raindrops = [];
+            }
+        }
+
+        function updateThemeButton() {
+            const button = document.getElementById("theme-toggle");
+            if (button) {
+                button.textContent = localStorage.getItem(homeThemeKey) === "dark"
+                    ? "СВЕТЛАЯ ТЕМА"
+                    : "ТЁМНАЯ ТЕМА";
+            }
+        }
+
+        function setActive(action) {
+            document.querySelectorAll(".main-nav button").forEach((button) => {
+                button.classList.toggle("active", button.dataset.action === action);
+            });
+        }
+
+        function updateAuthButton() {
+            const button = document.getElementById("auth-nav-button");
+            if (button) button.textContent = currentUser ? "ПРОФИЛЬ" : "РЕГИСТРАЦИЯ";
+        }
+
+        function avatarMarkup(url, username, zoom = 1, x = 0, y = 0, className = "") {
+            const initial = String(username || "?").trim().slice(0, 1).toUpperCase() || "?";
+            const safeZoom = Math.min(2.5, Math.max(1, Number(zoom) || 1));
+            const safeX = Math.min(50, Math.max(-50, Number(x) || 0));
+            const safeY = Math.min(50, Math.max(-50, Number(y) || 0));
+
+            if (!url) {
+                return `<span class="avatar-frame ${className}"><span class="avatar-fallback">${escapeHtml(initial)}</span></span>`;
+            }
+
+            return `<span class="avatar-frame ${className}"><img src="${escapeHtml(url)}" alt="Аватар ${escapeHtml(username)}" style="transform:translate(${safeX}%, ${safeY}%) scale(${safeZoom})"></span>`;
+        }
+
+        function resizeCanvases() {
+            pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+            canvasWidth = window.innerWidth;
+            canvasHeight = window.innerHeight;
+
+            for (const canvas of [hexCanvas, rainCanvas]) {
+                canvas.width = Math.round(canvasWidth * pixelRatio);
+                canvas.height = Math.round(canvasHeight * pixelRatio);
+                canvas.style.width = `${canvasWidth}px`;
+                canvas.style.height = `${canvasHeight}px`;
+            }
+
+            hexContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            rainContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            createHexagons();
+        }
+
+        function createHexagons() {
+            const size = window.innerWidth < 700 ? 43 : 62;
+            const stepX = Math.sqrt(3) * size;
+            const stepY = 1.5 * size;
+            const rows = Math.ceil(canvasHeight / stepY) + 2;
+            const columns = Math.ceil(canvasWidth / stepX) + 2;
+
+            hexagons = [];
+
+            for (let row = -1; row < rows; row++) {
+                for (let column = -1; column < columns; column++) {
+                    hexagons.push({
+                        x: column * stepX + (row % 2) * stepX / 2,
+                        y: row * stepY,
+                        size,
+                        phase: "idle",
+                        started: 0,
+                        rise: 0,
+                        glow: 0,
+                        lower: 0,
+                        lift: 0
+                    });
+                }
+            }
+
+            nextHexTime = performance.now() + 250;
+        }
+
+        function drawHexPath(context, x, y, size) {
+            context.beginPath();
+
+            for (let side = 0; side < 6; side++) {
+                const angle = Math.PI / 3 * side + Math.PI / 6;
+                const pointX = x + Math.cos(angle) * size;
+                const pointY = y + Math.sin(angle) * size;
+
+                if (side === 0) context.moveTo(pointX, pointY);
+                else context.lineTo(pointX, pointY);
+            }
+
+            context.closePath();
+        }
+
+        function ease(value) {
+            return value < 0.5
+                ? 4 * value * value * value
+                : 1 - Math.pow(-2 * value + 2, 3) / 2;
+        }
+
+        function startHex(hexagon, now) {
+            hexagon.phase = "rising";
+            hexagon.started = now;
+            hexagon.rise = 900 + Math.random() * 1800;
+            hexagon.glow = 900 + Math.random() * 1800;
+            hexagon.lower = 900 + Math.random() * 1800;
+            hexagon.lift = 0;
+        }
+
+        function updateHex(hexagon, now) {
+            if (hexagon.phase === "idle") return;
+
+            const duration = hexagon.phase === "rising"
+                ? hexagon.rise
+                : hexagon.phase === "glowing"
+                    ? hexagon.glow
+                    : hexagon.lower;
+
+            const progress = Math.min(1, (now - hexagon.started) / duration);
+
+            if (hexagon.phase === "rising") {
+                hexagon.lift = ease(progress);
+                if (progress >= 1) {
+                    hexagon.phase = "glowing";
+                    hexagon.started = now;
+                }
+            } else if (hexagon.phase === "glowing") {
+                hexagon.lift = 1;
+                if (progress >= 1) {
+                    hexagon.phase = "lowering";
+                    hexagon.started = now;
+                }
+            } else {
+                hexagon.lift = 1 - ease(progress);
+                if (progress >= 1) {
+                    hexagon.phase = "idle";
+                    hexagon.lift = 0;
+                }
+            }
+        }
+
+        function startRandomHex(now) {
+            const active = hexagons.filter((hexagon) => hexagon.phase !== "idle");
+            if (active.length >= 20) return;
+
+            const size = window.innerWidth < 700 ? 43 : 62;
+            const spacing = Math.sqrt(3) * size;
+            const available = hexagons.filter((hexagon) => {
+                if (hexagon.phase !== "idle") return false;
+                return !active.some((other) =>
+                    Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05
+                );
+            });
+
+            if (available.length) startHex(available[Math.floor(Math.random() * available.length)], now);
+        }
+
+        function drawHexes(now, opacity) {
+            if (opacity <= 0.01) return;
+
+            const darkTheme = document.body.classList.contains("theme-dark-home");
+
+            hexContext.save();
+            hexContext.globalAlpha *= opacity;
+
+            for (const hexagon of hexagons) {
+                updateHex(hexagon, now);
+                const lift = hexagon.lift;
+
+                drawHexPath(
+                    hexContext,
+                    hexagon.x,
+                    hexagon.y - lift * 18,
+                    hexagon.size + lift * 3
+                );
+
+                if (lift > 0.01) {
+                    hexContext.save();
+                    hexContext.fillStyle = `rgba(255, 23, 56, ${lift * 0.08})`;
+                    hexContext.fill();
+                    hexContext.shadowColor = "rgba(255, 23, 56, 0.95)";
+                    hexContext.shadowBlur = 10 + lift * 22;
+                    hexContext.strokeStyle = `rgba(255, 20, 50, ${0.3 + lift * 0.7})`;
+                    hexContext.lineWidth = 1 + lift * 1.5;
+                    hexContext.stroke();
+                    hexContext.restore();
+                } else {
+                    hexContext.strokeStyle = darkTheme
+                        ? "rgba(28, 35, 43, 0.62)"
+                        : "rgba(65, 61, 66, 0.22)";
+                    hexContext.lineWidth = 1;
+                    hexContext.stroke();
+                }
+            }
+
+            hexContext.restore();
+
+            if (!jesterTheme && now >= nextHexTime) {
+                startRandomHex(now);
+                nextHexTime = now + 180 + Math.random() * 400;
+            }
+        }
+
+        function createRaindrop() {
+            return {
+                x: Math.random() * canvasWidth,
+                y: -30 - Math.random() * canvasHeight,
+                length: 24 + Math.random() * 48,
+                width: 1 + Math.random() * 1.6,
+                speed: 650 + Math.random() * 900,
+                drift: -35 + Math.random() * 70,
+                opacity: 0.2 + Math.random() * 0.38
+            };
+        }
+
+        function drawRain(deltaTime, now, opacity) {
+            rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            if (opacity <= 0.01) {
+                raindrops = [];
+                return;
+            }
+
+            const maxDrops = Math.floor(340 * opacity);
+
+            if (jesterTheme && raindrops.length < maxDrops && now >= nextRainTime) {
+                for (let index = 0; index < 8 && raindrops.length < maxDrops; index++) {
+                    raindrops.push(createRaindrop());
+                }
+                nextRainTime = now + 18 + Math.random() * 24;
+            }
+
+            const deltaSeconds = Math.min(deltaTime / 1000, 0.04);
+
+            rainContext.save();
+            rainContext.globalAlpha *= opacity;
+            rainContext.lineCap = "round";
+
+            for (let index = raindrops.length - 1; index >= 0; index--) {
+                const drop = raindrops[index];
+
+                drop.y += (drop.speed + windY * 300) * deltaSeconds;
+                drop.x += (drop.drift + windX * 600) * deltaSeconds;
+
+                if (
+                    drop.y - drop.length > canvasHeight
+                    || drop.x < -80
+                    || drop.x > canvasWidth + 80
+                ) {
+                    raindrops.splice(index, 1);
+                    continue;
+                }
+
+                rainContext.beginPath();
+                rainContext.moveTo(drop.x, drop.y);
+                rainContext.lineTo(
+                    drop.x + drop.drift * 0.035 + windX * 3,
+                    drop.y - drop.length
+                );
+                rainContext.strokeStyle = `rgba(207, 226, 242, ${drop.opacity})`;
+                rainContext.lineWidth = drop.width;
+                rainContext.stroke();
+            }
+
+            rainContext.restore();
+        }
+
+        function animate(now) {
+            const deltaTime = previousFrameTime ? now - previousFrameTime : 16;
+            previousFrameTime = now;
+
+            windX += (targetWindX - windX) * 0.06;
+            windY += (targetWindY - windY) * 0.06;
+            targetWindX *= 0.94;
+            targetWindY *= 0.94;
+
+            effectProgress += (effectTarget - effectProgress) * Math.min(1, deltaTime / 850);
+            if (Math.abs(effectTarget - effectProgress) < 0.003) effectProgress = effectTarget;
+
+            hexContext.clearRect(0, 0, canvasWidth, canvasHeight);
+            rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            if (jesterTheme) {
+                drawRain(deltaTime, now, effectProgress);
+            } else {
+                drawHexes(now, 1);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener("pointermove", (event) => {
+            const now = performance.now();
+
+            if (previousPointerX !== null && previousPointerY !== null) {
+                const elapsed = Math.max(16, now - previousPointerTime);
+                targetWindX = Math.max(-1, Math.min(1, ((event.clientX - previousPointerX) / elapsed) * 8));
+                targetWindY = Math.max(-1, Math.min(1, ((event.clientY - previousPointerY) / elapsed) * 8));
+            }
+
+            previousPointerX = event.clientX;
+            previousPointerY = event.clientY;
+            previousPointerTime = now;
+        }, { passive: true });
+
+        function setTheme(game) {
+            jesterTheme = game === "jester";
+            document.body.classList.toggle("theme-jester", jesterTheme);
+
+            const darkHome = !jesterTheme
+                && state.page === "home"
+                && localStorage.getItem(homeThemeKey) === "dark";
+
+            document.body.classList.toggle("theme-dark-home", darkHome);
+            effectTarget = jesterTheme ? 1 : 0;
+
+            if (jesterTheme) {
+                nextRainTime = performance.now() + 50;
+            } else {
+                raindrops = [];
+            }
+        }
+
+        function updateThemeButton() {
+            const button = document.getElementById("theme-toggle");
+            if (button) {
+                button.textContent = localStorage.getItem(homeThemeKey) === "dark"
+                    ? "СВЕТЛАЯ ТЕМА"
+                    : "ТЁМНАЯ ТЕМА";
+            }
+        }
+
+        function setActive(action) {
+            document.querySelectorAll(".main-nav button").forEach((button) => {
+                button.classList.toggle("active", button.dataset.action === action);
+            });
+        }
+
+        function updateAuthButton() {
+            const button = document.getElementById("auth-nav-button");
+            if (button) button.textContent = currentUser ? "ПРОФИЛЬ" : "РЕГИСТРАЦИЯ";
+        }
+
+        function avatarMarkup(url, username, zoom = 1, x = 0, y = 0, className = "") {
+            const initial = String(username || "?").trim().slice(0, 1).toUpperCase() || "?";
+            const safeZoom = Math.min(2.5, Math.max(1, Number(zoom) || 1));
+            const safeX = Math.min(50, Math.max(-50, Number(x) || 0));
+            const safeY = Math.min(50, Math.max(-50, Number(y) || 0));
+
+            if (!url) {
+                return `<span class="avatar-frame ${className}"><span class="avatar-fallback">${escapeHtml(initial)}</span></span>`;
+            }
+
+            return `<span class="avatar-frame ${className}"><img src="${escapeHtml(url)}" alt="Аватар ${escapeHtml(username)}" style="transform:translate(${safeX}%, ${safeY}%) scale(${safeZoom})"></span>`;
+        }
+
+        function resizeCanvases() {
+            pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+            canvasWidth = window.innerWidth;
+            canvasHeight = window.innerHeight;
+
+            for (const canvas of [hexCanvas, rainCanvas]) {
+                canvas.width = Math.round(canvasWidth * pixelRatio);
+                canvas.height = Math.round(canvasHeight * pixelRatio);
+                canvas.style.width = `${canvasWidth}px`;
+                canvas.style.height = `${canvasHeight}px`;
+            }
+
+            hexContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            rainContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            createHexagons();
+        }
+
+        function createHexagons() {
+            const size = window.innerWidth < 700 ? 43 : 62;
+            const stepX = Math.sqrt(3) * size;
+            const stepY = 1.5 * size;
+            const rows = Math.ceil(canvasHeight / stepY) + 2;
+            const columns = Math.ceil(canvasWidth / stepX) + 2;
+            hexagons = [];
+
+            for (let row = -1; row < rows; row++) {
+                for (let column = -1; column < columns; column++) {
+                    hexagons.push({
+                        x: column * stepX + (row % 2) * stepX / 2,
+                        y: row * stepY,
+                        size,
+                        phase: "idle",
+                        started: 0,
+                        rise: 0,
+                        glow: 0,
+                        lower: 0,
+                        lift: 0
+                    });
+                }
+            }
+
+            nextHexTime = performance.now() + 250;
+        }
+
+        function drawHexPath(context, x, y, size) {
+            context.beginPath();
+
+            for (let side = 0; side < 6; side++) {
+                const angle = Math.PI / 3 * side + Math.PI / 6;
+                const px = x + Math.cos(angle) * size;
+                const py = y + Math.sin(angle) * size;
+
+                if (side === 0) context.moveTo(px, py);
+                else context.lineTo(px, py);
+            }
+
+            context.closePath();
+        }
+
+        function ease(value) {
+            return value < 0.5
+                ? 4 * value * value * value
+                : 1 - Math.pow(-2 * value + 2, 3) / 2;
+        }
+
+        function startHex(hexagon, now) {
+            hexagon.phase = "rising";
+            hexagon.started = now;
+            hexagon.rise = 900 + Math.random() * 1800;
+            hexagon.glow = 900 + Math.random() * 1800;
+            hexagon.lower = 900 + Math.random() * 1800;
+            hexagon.lift = 0;
+        }
+
+        function updateHex(hexagon, now) {
+            if (hexagon.phase === "idle") return;
+
+            const duration = hexagon.phase === "rising"
+                ? hexagon.rise
+                : hexagon.phase === "glowing"
+                    ? hexagon.glow
+                    : hexagon.lower;
+            const progress = Math.min(1, (now - hexagon.started) / duration);
+
+            if (hexagon.phase === "rising") {
+                hexagon.lift = ease(progress);
+                if (progress >= 1) {
+                    hexagon.phase = "glowing";
+                    hexagon.started = now;
+                }
+            } else if (hexagon.phase === "glowing") {
+                hexagon.lift = 1;
+                if (progress >= 1) {
+                    hexagon.phase = "lowering";
+                    hexagon.started = now;
+                }
+            } else {
+                hexagon.lift = 1 - ease(progress);
+                if (progress >= 1) {
+                    hexagon.phase = "idle";
+                    hexagon.lift = 0;
+                }
+            }
+        }
+
+        function startRandomHex(now) {
+            const active = hexagons.filter((hexagon) => hexagon.phase !== "idle");
+            if (active.length >= 20) return;
+
+            const size = window.innerWidth < 700 ? 43 : 62;
+            const spacing = Math.sqrt(3) * size;
+            const available = hexagons.filter((hexagon) => {
+                if (hexagon.phase !== "idle") return false;
+                return !active.some((other) =>
+                    Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05
+                );
+            });
+
+            if (available.length) startHex(available[Math.floor(Math.random() * available.length)], now);
+        }
+
+        function drawHexes(now, opacity) {
+            if (opacity <= 0.01) return;
+
+            const darkTheme = document.body.classList.contains("theme-dark-home");
+            hexContext.save();
+            hexContext.globalAlpha *= opacity;
+
+            for (const hexagon of hexagons) {
+                updateHex(hexagon, now);
+                const lift = hexagon.lift;
+
+                drawHexPath(
+                    hexContext,
+                    hexagon.x,
+                    hexagon.y - lift * 18,
+                    hexagon.size + lift * 3
+                );
+
+                if (lift > 0.01) {
+                    hexContext.save();
+                    hexContext.fillStyle = `rgba(255, 23, 56, ${lift * 0.08})`;
+                    hexContext.fill();
+                    hexContext.shadowColor = "rgba(255, 23, 56, 0.95)";
+                    hexContext.shadowBlur = 10 + lift * 22;
+                    hexContext.strokeStyle = `rgba(255, 20, 50, ${0.3 + lift * 0.7})`;
+                    hexContext.lineWidth = 1 + lift * 1.5;
+                    hexContext.stroke();
+                    hexContext.restore();
+                } else {
+                    hexContext.strokeStyle = darkTheme
+                        ? "rgba(28, 35, 43, 0.62)"
+                        : "rgba(65, 61, 66, 0.22)";
+                    hexContext.lineWidth = 1;
+                    hexContext.stroke();
+                }
+            }
+
+            hexContext.restore();
+
+            if (!jesterTheme && now >= nextHexTime) {
+                startRandomHex(now);
+                nextHexTime = now + 180 + Math.random() * 400;
+            }
+        }
+
+        function createRaindrop() {
+            return {
+                x: Math.random() * canvasWidth,
+                y: -30 - Math.random() * canvasHeight,
+                length: 24 + Math.random() * 48,
+                width: 1 + Math.random() * 1.6,
+                speed: 650 + Math.random() * 900,
+                drift: -35 + Math.random() * 70,
+                opacity: 0.2 + Math.random() * 0.38
+            };
+        }
+
+        function drawRain(deltaTime, now, opacity) {
+            rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            if (opacity <= 0.01) {
+                raindrops = [];
+                return;
+            }
+
+            const maxDrops = Math.floor(340 * opacity);
+
+            if (jesterTheme && raindrops.length < maxDrops && now >= nextRainTime) {
+                for (let index = 0; index < 8 && raindrops.length < maxDrops; index++) {
+                    raindrops.push(createRaindrop());
+                }
+                nextRainTime = now + 18 + Math.random() * 24;
+            }
+
+            const deltaSeconds = Math.min(deltaTime / 1000, 0.04);
+            rainContext.save();
+            rainContext.globalAlpha *= opacity;
+            rainContext.lineCap = "round";
+
+            for (let index = raindrops.length - 1; index >= 0; index--) {
+                const drop = raindrops[index];
+                drop.y += (drop.speed + windY * 300) * deltaSeconds;
+                drop.x += (drop.drift + windX * 600) * deltaSeconds;
+
+                if (
+                    drop.y - drop.length > canvasHeight
+                    || drop.x < -80
+                    || drop.x > canvasWidth + 80
+                ) {
+                    raindrops.splice(index, 1);
+                    continue;
+                }
+
+                rainContext.beginPath();
+                rainContext.moveTo(drop.x, drop.y);
+                rainContext.lineTo(drop.x + drop.drift * 0.035 + windX * 3, drop.y - drop.length);
+                rainContext.strokeStyle = `rgba(207, 226, 242, ${drop.opacity})`;
+                rainContext.lineWidth = drop.width;
+                rainContext.stroke();
+            }
+
+            rainContext.restore();
+        }
+
+        function animate(now) {
+            const deltaTime = previousFrameTime ? now - previousFrameTime : 16;
+            previousFrameTime = now;
+
+            windX += (targetWindX - windX) * 0.06;
+            windY += (targetWindY - windY) * 0.06;
+            targetWindX *= 0.94;
+            targetWindY *= 0.94;
+
+            effectProgress += (effectTarget - effectProgress) * Math.min(1, deltaTime / 850);
+            if (Math.abs(effectTarget - effectProgress) < 0.003) effectProgress = effectTarget;
+
+            hexContext.clearRect(0, 0, canvasWidth, canvasHeight);
+            rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            if (jesterTheme) {
+                drawRain(deltaTime, now, effectProgress);
+            } else {
+                drawHexes(now, 1);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener("pointermove", (event) => {
+            const now = performance.now();
+
+            if (previousPointerX !== null && previousPointerY !== null) {
+                const elapsed = Math.max(16, now - previousPointerTime);
+                targetWindX = Math.max(-1, Math.min(1, ((event.clientX - previousPointerX) / elapsed) * 8));
+                targetWindY = Math.max(-1, Math.min(1, ((event.clientY - previousPointerY) / elapsed) * 8));
+            }
+
+            previousPointerX = event.clientX;
+            previousPointerY = event.clientY;
+            previousPointerTime = now;
+        }, { passive: true });
+
+        function setTheme(game) {
+            jesterTheme = game === "jester";
+            document.body.classList.toggle("theme-jester", jesterTheme);
+
+            const darkHome = !jesterTheme
+                && state.page === "home"
+                && localStorage.getItem(homeThemeKey) === "dark";
+
+            document.body.classList.toggle("theme-dark-home", darkHome);
+            effectTarget = jesterTheme ? 1 : 0;
+
+            if (jesterTheme) nextRainTime = performance.now() + 50;
+            else raindrops = [];
+        }
+
+        function updateThemeButton() {
+            const button = document.getElementById("theme-toggle");
+            if (button) {
+                button.textContent = localStorage.getItem(homeThemeKey) === "dark"
+                    ? "СВЕТЛАЯ ТЕМА"
+                    : "ТЁМНАЯ ТЕМА";
+            }
+        }
+
+        function updateAuthButton() {
+            const button = document.getElementById("auth-nav-button");
+            if (button) button.textContent = currentUser ? "ПРОФИЛЬ" : "РЕГИСТРАЦИЯ";
+        }
+
+        function avatarMarkup(url, username, zoom = 1, x = 0, y = 0, className = "") {
+            const initial = String(username || "?").trim().slice(0, 1).toUpperCase() || "?";
+            const safeZoom = Math.min(2.5, Math.max(1, Number(zoom) || 1));
+            const safeX = Math.min(50, Math.max(-50, Number(x) || 0));
+            const safeY = Math.min(50, Math.max(-50, Number(y) || 0));
+
+            if (!url) {
+                return `<span class="avatar-frame ${className}"><span class="avatar-fallback">${escapeHtml(initial)}</span></span>`;
+            }
+
+            return `<span class="avatar-frame ${className}"><img src="${escapeHtml(url)}" alt="Аватар ${escapeHtml(username)}" style="transform:translate(${safeX}%, ${safeY}%) scale(${safeZoom})"></span>`;
+        }
+
+        function makeAvatarFallback() {
+            return "";
+        }
+
         async function getProfiles(ids) {
+            if (!supabaseClient) throw new Error("Supabase SDK не загрузился.");
+
             const uniqueIds = [...new Set(ids.filter(Boolean))];
             if (!uniqueIds.length) return new Map();
 
@@ -1318,12 +2017,11 @@
             if (error) throw error;
             if (!topics.length) return [];
 
-            const topicIds = topics.map((topic) => topic.id);
-
+            const ids = topics.map((topic) => topic.id);
             const { data: comments, error: commentsError } = await supabaseClient
                 .from("comments")
                 .select("id, topic_id, user_id, body, created_at")
-                .in("topic_id", topicIds)
+                .in("topic_id", ids)
                 .order("created_at", { ascending: true });
 
             if (commentsError) throw commentsError;
@@ -1397,6 +2095,12 @@
                 </section>
             `);
 
+            if (!supabaseClient) {
+                app.querySelector(".news-list").innerHTML =
+                    `<div class="empty-state">Не загрузилась библиотека Supabase. Новости и аккаунт временно недоступны.</div>`;
+                return;
+            }
+
             try {
                 const { data, error } = await supabaseClient
                     .from("news")
@@ -1411,9 +2115,7 @@
 
                 list.innerHTML = data.length
                     ? data.map((article) => `
-                        <button class="news-card" type="button"
-                            data-action="open-news-article"
-                            data-id="${escapeHtml(article.id)}">
+                        <button class="news-card" type="button" data-action="open-news-article" data-id="${escapeHtml(article.id)}">
                             <span class="news-date">${escapeHtml(formatDate(article.published_at))}</span>
                             <h2>${escapeHtml(article.title)}</h2>
                             <p>${escapeHtml(article.excerpt)}</p>
@@ -1423,10 +2125,7 @@
             } catch (error) {
                 console.error(error);
                 const list = app.querySelector(".news-list");
-
-                if (list) {
-                    list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверь таблицу news и RLS.</div>`;
-                }
+                if (list) list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверь таблицу news и RLS.</div>`;
             }
         }
 
@@ -1711,7 +2410,7 @@
                 `);
             } catch (error) {
                 console.error(error);
-                setPage(`<section class="view"><div class="empty-state">Не удалось загрузить обсуждение. Проверь доступы и RPC get_public_profiles.</div></section>`);
+                setPage(`<section class="view"><div class="empty-state">Не удалось загрузить обсуждение. Проверь RLS и get_public_profiles.</div></section>`);
             }
         }
 
@@ -1787,14 +2486,14 @@
 
                 if (commentsError) throw commentsError;
 
-                const { data: ownTopics, error: ownTopicsError } = await supabaseClient
+                const { data: ownTopics, error: topicsError } = await supabaseClient
                     .from("topics")
                     .select("id, created_at")
                     .eq("user_id", currentUser.id)
                     .order("created_at", { ascending: false })
                     .limit(40);
 
-                if (ownTopicsError) throw ownTopicsError;
+                if (topicsError) throw topicsError;
 
                 const activity = new Map();
 
@@ -1862,7 +2561,7 @@
                                             `).join("")}
                                         </div>
 
-                                        <p class="muted">Выбери один из пяти аватаров или загрузи свой.</p>
+                                        <p class="muted">Выбери аватар или загрузи свой.</p>
                                         <label for="avatar-file">Загрузить изображение</label>
                                         <input class="text-input" id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
 
@@ -1886,8 +2585,8 @@
                                             maxlength="40" value="${escapeHtml(username)}" required>
 
                                         <label for="profile-bio">О себе</label>
-                                        <textarea class="text-area" id="profile-bio" name="bio"
-                                            maxlength="500" placeholder="Кратко расскажи о себе">${escapeHtml(profile?.bio || "")}</textarea>
+                                        <textarea class="text-area" id="profile-bio" name="bio" maxlength="500"
+                                            placeholder="Кратко расскажи о себе">${escapeHtml(profile?.bio || "")}</textarea>
                                     </div>
                                 </div>
 
@@ -1895,55 +2594,57 @@
                                 <p id="profile-message" class="muted" aria-live="polite"></p>
                             </form>
 
-                            <section>
-                                <h2>Друзья · онлайн ${onlineFriends}</h2>
-                                <form id="friend-form" class="discussion-form">
-                                    <input class="text-input" name="username" placeholder="Имя пользователя" required>
-                                    <button class="primary-button" type="submit">Добавить в друзья</button>
-                                    <p id="friend-message" class="muted" aria-live="polite"></p>
-                                </form>
+                            <div class="profile-columns">
+                                <section class="profile-block">
+                                    <h2>Участие в недавних обсуждениях</h2>
+                                    ${recentTopics.length ? recentTopics.map((topic) => `
+                                        <button class="profile-activity" type="button"
+                                            data-action="open-topic"
+                                            data-id="${escapeHtml(topic.id)}"
+                                            data-game="${escapeHtml(topic.game)}"
+                                            data-overview="false">
+                                            ${escapeHtml(topic.title)}
+                                            <small>${escapeHtml(gameNames[topic.game] || topic.game)} · ${escapeHtml(formatDate(topic.activityAt))}</small>
+                                        </button>
+                                    `).join("") : `<p class="muted">Пока нет участия в обсуждениях.</p>`}
+                                </section>
 
-                                ${incoming.length ? `
-                                    <h3>Входящие заявки</h3>
-                                    ${incoming.map((friend) => `
-                                        <div class="friend-row">
-                                            <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
-                                            <span class="friend-info">${escapeHtml(friend.username)}</span>
-                                            <button class="primary-button" type="button" data-accept="${escapeHtml(friend.request_id)}">Принять</button>
-                                            <button class="back-button" type="button" data-reject="${escapeHtml(friend.request_id)}">Отклонить</button>
-                                        </div>
-                                    `).join("")}
-                                ` : ""}
+                                <section class="profile-block">
+                                    <h2>Друзья · онлайн ${onlineFriends}</h2>
+                                    <form id="friend-form" class="discussion-form">
+                                        <input class="text-input" name="username" placeholder="Имя пользователя" required>
+                                        <button class="primary-button" type="submit">Добавить в друзья</button>
+                                        <p id="friend-message" class="muted" aria-live="polite"></p>
+                                    </form>
 
-                                <h3>Список друзей</h3>
-                                ${friends.length ? friends.map((friend) => {
-                                    const online = onlineUserIds.has(friend.friend_id);
+                                    ${incoming.length ? `
+                                        <h3>Входящие заявки</h3>
+                                        ${incoming.map((friend) => `
+                                            <div class="friend-row">
+                                                <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
+                                                <span class="friend-info">${escapeHtml(friend.username)}</span>
+                                                <button class="primary-button" type="button" data-accept="${escapeHtml(friend.request_id)}">Принять</button>
+                                                <button class="back-button" type="button" data-reject="${escapeHtml(friend.request_id)}">Отклонить</button>
+                                            </div>
+                                        `).join("")}
+                                    ` : ""}
 
-                                    return `
-                                        <div class="friend-row">
-                                            <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
-                                            <span class="friend-info">
-                                                ${escapeHtml(friend.username)}
-                                                <span class="friend-status ${online ? "online" : ""}">${online ? "На сайте" : "Не в сети"}</span>
-                                            </span>
-                                        </div>
-                                    `;
-                                }).join("") : `<p class="muted">Пока друзей нет.</p>`}
-                            </section>
+                                    <h3>Список друзей</h3>
+                                    ${friends.length ? friends.map((friend) => {
+                                        const online = onlineUserIds.has(friend.friend_id);
 
-                            <section>
-                                <h2>Участие в недавних обсуждениях</h2>
-                                ${recentTopics.length ? recentTopics.map((topic) => `
-                                    <button class="profile-activity" type="button"
-                                        data-action="open-topic"
-                                        data-id="${escapeHtml(topic.id)}"
-                                        data-game="${escapeHtml(topic.game)}"
-                                        data-overview="false">
-                                        ${escapeHtml(topic.title)}
-                                        <small>${escapeHtml(gameNames[topic.game] || topic.game)} · ${escapeHtml(formatDate(topic.activityAt))}</small>
-                                    </button>
-                                `).join("") : `<p class="muted">Пока нет участия в обсуждениях.</p>`}
-                            </section>
+                                        return `
+                                            <div class="friend-row">
+                                                <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
+                                                <span class="friend-info">
+                                                    ${escapeHtml(friend.username)}
+                                                    <span class="friend-status ${online ? "online" : ""}">${online ? "На сайте" : "Не в сети"}</span>
+                                                </span>
+                                            </div>
+                                        `;
+                                    }).join("") : `<p class="muted">Пока друзей нет.</p>`}
+                                </section>
+                            </div>
 
                             <button class="back-button" type="button" data-action="logout">Выйти</button>
                         </article>
@@ -1954,7 +2655,7 @@
                 setPage(`
                     <section class="view">
                         <h1 class="page-heading">Профиль</h1>
-                        <div class="empty-state">Не удалось загрузить профиль. Проверь структуру таблиц и RPC-функцию get_friend_data.</div>
+                        <div class="empty-state">Не удалось загрузить профиль. Проверь поля profiles и RPC-функцию get_friend_data.</div>
                     </section>
                 `);
             }
@@ -2045,12 +2746,8 @@
                     p_accept: Boolean(acceptButton)
                 });
 
-                if (error) {
-                    alert(error.message);
-                } else {
-                    await renderProfile();
-                }
-
+                if (error) alert(error.message);
+                else await renderProfile();
                 return;
             }
 
@@ -2059,6 +2756,14 @@
 
             event.preventDefault();
             const action = button.dataset.action;
+
+            if (action === "toggle-theme") {
+                const nextTheme = localStorage.getItem(homeThemeKey) === "dark" ? "light" : "dark";
+                localStorage.setItem(homeThemeKey, nextTheme);
+                updateThemeButton();
+                setTheme(null);
+                return;
+            }
 
             if (action === "open-home") {
                 await renderHome();
@@ -2069,9 +2774,8 @@
             } else if (action === "open-cooperation") {
                 renderCooperation();
             } else if (action === "open-auth") {
-                if (currentUser) {
-                    await renderProfile();
-                } else {
+                if (currentUser) await renderProfile();
+                else {
                     authMode = "register";
                     await renderAuth();
                 }
@@ -2080,7 +2784,6 @@
                 await renderAuth();
             } else if (action === "logout") {
                 const { error } = await supabaseClient.auth.signOut();
-
                 if (error) alert(error.message);
                 else location.reload();
             } else if (action === "open-news-article") {
@@ -2175,6 +2878,8 @@
                 const message = document.getElementById("auth-message");
 
                 try {
+                    if (!supabaseClient) throw new Error("Supabase SDK не загрузился.");
+
                     if (authMode === "register") {
                         const { data, error } = await supabaseClient.auth.signUp({
                             email,
@@ -2193,11 +2898,7 @@
                             message.textContent = "Аккаунт создан. Проверь почту, подтверди адрес и затем войди.";
                         }
                     } else {
-                        const { error } = await supabaseClient.auth.signInWithPassword({
-                            email,
-                            password
-                        });
-
+                        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
                         if (error) throw error;
                         location.reload();
                     }
@@ -2342,18 +3043,14 @@
             } else if (state.page === "game-discussions") {
                 await renderGameDiscussions(state.discussionScope);
             } else if (state.page === "topic" && state.topicId) {
-                await renderTopic(
-                    state.topicId,
-                    state.discussionScope,
-                    state.topicFromOverview
-                );
+                await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
             } else if (state.page === "profile") {
                 await renderProfile();
             }
         }
 
         function startPresence() {
-            if (!currentUser) return;
+            if (!currentUser || !supabaseClient) return;
 
             if (presenceChannel) {
                 supabaseClient.removeChannel(presenceChannel);
@@ -2386,6 +3083,8 @@
         }
 
         function startRealtime() {
+            if (!supabaseClient) return;
+
             if (realtimeChannel) {
                 supabaseClient.removeChannel(realtimeChannel);
             }
@@ -2418,31 +3117,37 @@
             siteHeader.classList.toggle("compact", window.scrollY > 60);
         }, { passive: true });
 
-        supabaseClient.auth.onAuthStateChange((_event, session) => {
-            currentUser = session?.user || null;
-            updateAuthButton();
+        if (supabaseClient) {
+            supabaseClient.auth.onAuthStateChange((_event, session) => {
+                currentUser = session?.user || null;
+                updateAuthButton();
 
-            if (currentUser) {
-                startPresence();
-            } else if (presenceChannel) {
-                supabaseClient.removeChannel(presenceChannel);
-                presenceChannel = null;
-                onlineUserIds = new Set();
-            }
-
-            window.setTimeout(() => {
-                if (state.page === "profile" && currentUser) {
-                    renderProfile();
-                } else if (state.page === "discussions" && !currentUser) {
-                    renderDiscussions();
+                if (currentUser) {
+                    startPresence();
+                } else if (presenceChannel) {
+                    supabaseClient.removeChannel(presenceChannel);
+                    presenceChannel = null;
+                    onlineUserIds = new Set();
                 }
-            }, 0);
-        });
+
+                window.setTimeout(() => {
+                    if (state.page === "profile" && currentUser) renderProfile();
+                    else if (state.page === "discussions" && !currentUser) renderDiscussions();
+                }, 0);
+            });
+        }
 
         async function initialize() {
             resizeCanvases();
             siteHeader.classList.toggle("compact", window.scrollY > 60);
+            updateThemeButton();
             requestAnimationFrame(animate);
+
+            if (!supabaseClient) {
+                updateAuthButton();
+                await renderHome();
+                return;
+            }
 
             const { data, error } = await supabaseClient.auth.getSession();
             if (error) console.error(error);
