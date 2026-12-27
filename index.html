@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME TO GAME</title>
+    <link rel="icon" type="image/png" href="https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/8c7b256d-4dd9-4c30-86b9-b2954d9b3fad.png">
+
+    <style>
+        :root {
+            color-scheme: light;
+            --text: #242126;
+            --muted: #68636a;
+            --border: #dedce0;
+            --page-bg: #fff;
+            --panel-bg: rgba(255, 255, 255, 0.94);
+            --header-bg: rgba(255, 255, 255, 0.5);
+            --header-height: 410px;
+            --compact-header-height: 138px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        html {
+            min-height: 100%;
+            background: var(--page-bg);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            position: relative;
+            isolation: isolate;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+            background: var(--page-bg);
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            transition: background-color 0.6s ease, color 0.6s ease;
+        }
+
+        body.theme-jester {
+            color-scheme: dark;
+            --text: #eef3f8;
+            --muted: #aebdca;
+            --border: rgba(190, 215, 235, 0.22);
+            --page-bg: #080d13;
+            --panel-bg: rgba(15, 22, 30, 0.95);
+            --header-bg: rgba(8, 13, 19, 0.5);
+        }
+
+        #hex-background,
+        #rain-background {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #hex-background {
+            z-index: 0;
+        }
+
+        #rain-background {
+            z-index: 1;
+        }
+
+        .site-header,
+        .header-spacer,
+        main,
+        .site-footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            color: inherit;
+        }
+
+        .site-header {
+            position: fixed;
+            z-index: 20;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 18px;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(8px);
+            transition: height 0.35s ease, background 0.6s ease;
+        }
+
+        .site-header.compact {
+            height: var(--compact-header-height);
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            padding: 5px 12px;
+            box-shadow: 0 4px 18px rgba(30, 20, 25, 0.12);
+        }
+
+        .logo-link {
+            display: grid;
+            flex: 0 1 auto;
+            place-items: center;
+            width: min(400px, 78vw);
+            height: 250px;
+            overflow: hidden;
+            background: #fff;
+            transition: width 0.35s ease, height 0.35s ease;
+        }
+
+        .logo-link img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .site-header.compact .logo-link {
+            flex: 0 0 auto;
+            width: 120px;
+            height: 64px;
+        }
+
+        .header-spacer {
+            height: var(--header-height);
+        }
+
+        .main-nav {
+            display: flex;
+            flex: 0 1 auto;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0;
+        }
+
+        .main-nav button,
+        .section-nav button,
+        .back-button,
+        .primary-button {
+            min-height: 48px;
+            padding: 12px 22px;
+            color: var(--text);
+            background: var(--panel-bg);
+            border: 1px solid #c9c5ca;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        body.theme-jester .main-nav button,
+        body.theme-jester .section-nav button,
+        body.theme-jester .back-button,
+        body.theme-jester .primary-button {
+            border-color: var(--border);
+        }
+
+        .main-nav button {
+            min-width: 170px;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+        }
+
+        .site-header.compact .main-nav {
+            flex: 0 0 auto;
+            flex-wrap: nowrap;
+            gap: 8px;
+        }
+
+        .site-header.compact .main-nav button {
+            min-width: 125px;
+            min-height: 38px;
+            padding: 6px 13px;
+            font-size: 13px;
+        }
+
+        .main-nav button:hover,
+        .main-nav button.active,
+        .section-nav button:hover,
+        .section-nav button.active,
+        .back-button:hover,
+        .primary-button:hover {
+            color: #fff;
+            background: #29252a;
+            border-color: #29252a;
+        }
+
+        body.theme-jester .main-nav button:hover,
+        body.theme-jester .main-nav button.active,
+        body.theme-jester .section-nav button:hover,
+        body.theme-jester .section-nav button.active,
+        body.theme-jester .back-button:hover,
+        body.theme-jester .primary-button:hover {
+            color: #fff;
+            background: #354d60;
+            border-color: #b9d8ef;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        main {
+            width: min(1100px, calc(100% - 32px));
+            min-height: 65vh;
+            margin: 36px auto 70px;
+        }
+
+        .view {
+            animation: appear 0.25s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-heading {
+            margin: 0 0 10px;
+            color: #29252a;
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 5vw, 46px);
+        }
+
+        body.theme-jester .page-heading {
+            color: #e1edf7;
+        }
+
+        .page-intro {
+            max-width: 760px;
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .news-list,
+        .topic-list,
+        .discussion-games {
+            display: grid;
+            gap: 14px;
+        }
+
+        .news-card,
+        .topic-card,
+        .article-body,
+        .discussion-box,
+        .discussion-game-panel {
+            padding: 22px;
+            color: var(--text);
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(30, 20, 25, 0.06);
+            backdrop-filter: blur(6px);
+        }
+
+        .news-card,
+        .topic-card {
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .news-card:hover,
+        .topic-card:hover {
+            border-color: #a7a1a8;
+            box-shadow: 0 8px 24px rgba(30, 20, 25, 0.13);
+        }
+
+        body.theme-jester .news-card:hover,
+        body.theme-jester .topic-card:hover {
+            border-color: rgba(180, 220, 250, 0.65);
+            box-shadow: 0 8px 24px rgba(100, 160, 205, 0.16);
+        }
+
+        .news-date,
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .news-card h2,
+        .topic-card h2 {
+            margin: 5px 0 8px;
+            color: #29252a;
+            font-family: Georgia, serif;
+        }
+
+        body.theme-jester .news-card h2,
+        body.theme-jester .topic-card h2,
+        body.theme-jester .article-body h2 {
+            color: #e1edf7;
+        }
+
+        .news-card p,
+        .topic-card p {
+            margin: 0;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            max-width: 900px;
+            margin: 32px auto;
+        }
+
+        .game-tile {
+            min-height: 250px;
+            display: flex;
+            align-items: flex-end;
+            padding: 22px;
+            overflow: hidden;
+            color: #fff;
+            background-color: #29252a;
+            background-position: center;
+            background-size: cover;
+            border: 1px solid #d0cbd0;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.25s ease;
+        }
+
+        .game-tile:hover {
+            transform: scale(1.015);
+            border-color: #444;
+            box-shadow: 0 14px 32px rgba(20, 15, 20, 0.3);
+        }
+
+        .game-tile.jester {
+            background-image:
+                linear-gradient(0deg, rgba(15, 11, 18, 0.92), rgba(15, 11, 18, 0.05)),
+                url("https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/1d32cfcc-7107-4e92-8465-8af965c92308.png");
+        }
+
+        .game-tile.renovation {
+            background-image:
+                linear-gradient(0deg, rgba(15, 11, 18, 0.88), rgba(15, 11, 18, 0.08)),
+                url("https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/9eafba72-b7f7-4657-a059-fa06ad9d2d7f.jpg");
+        }
+
+        .game-tile.planned {
+            align-items: center;
+            justify-content: center;
+            background: #111;
+            color: #ccc;
+            cursor: default;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .game-tile.planned:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .game-tile-title {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: clamp(24px, 4vw, 38px);
+            text-shadow: 0 2px 8px #000;
+        }
+
+        .section-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin: 26px 0 18px;
+        }
+
+        .section-nav button {
+            min-height: 125px;
+            padding: 20px;
+            background: radial-gradient(ellipse at center, #fff 20%, #e8e5e8 100%);
+            border-radius: 9px;
+            font-size: clamp(17px, 2vw, 22px);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            box-shadow: 0 5px 20px rgba(30, 20, 25, 0.06);
+        }
+
+        body.theme-jester .section-nav button {
+            color: #e8f2fb;
+            background: radial-gradient(ellipse at center, #273440 20%, #111820 100%);
+            border-color: var(--border);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.32);
+        }
+
+        .section-nav button:hover,
+        .section-nav button.active {
+            color: #fff;
+            background: radial-gradient(ellipse at center, #49444b 18%, #232026 100%);
+            box-shadow: 0 12px 28px rgba(15, 12, 18, 0.28);
+            transform: translateY(-3px);
+        }
+
+        body.theme-jester .section-nav button:hover,
+        body.theme-jester .section-nav button.active {
+            background: radial-gradient(ellipse at center, #425b70 18%, #16212b 100%);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(170, 215, 245, 0.2);
+        }
+
+        .discussion-button {
+            width: 100%;
+            min-height: 64px;
+            margin: 8px 0 28px;
+            padding: 14px 22px;
+            color: #fff;
+            background: #29252a;
+            border: 2px solid #29252a;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.25s ease;
+        }
+
+        .discussion-button:hover {
+            background: #384f62;
+            border-color: #b9d8ef;
+            box-shadow: 0 10px 25px rgba(100, 160, 205, 0.22);
+            transform: translateY(-3px);
+        }
+
+        .discussion-game-toggle {
+            width: 100%;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 22px;
+            color: var(--text);
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            cursor: pointer;
+            text-align: left;
+            font-size: clamp(19px, 3vw, 26px);
+            font-weight: 700;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .discussion-game-toggle:hover,
+        .discussion-game-toggle[aria-expanded="true"] {
+            border-color: #a7a1a8;
+            box-shadow: 0 8px 24px rgba(30, 20, 25, 0.12);
+        }
+
+        .accordion-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .discussion-game-toggle[aria-expanded="true"] .accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .discussion-game-content {
+            padding-top: 16px;
+        }
+
+        .discussion-tools {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            margin: 22px 0;
+        }
+
+        .text-input,
+        .text-area {
+            width: 100%;
+            padding: 13px 15px;
+            color: var(--text);
+            background: var(--panel-bg);
+            border: 1px solid #c9c5ca;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        body.theme-jester .text-input,
+        body.theme-jester .text-area {
+            border-color: var(--border);
+        }
+
+        .text-input:focus,
+        .text-area:focus {
+            border-color: #8db9db;
+            box-shadow: 0 0 0 3px rgba(141, 185, 219, 0.16);
+        }
+
+        .text-area {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .discussion-form {
+            display: grid;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .article-body {
+            max-width: 850px;
+            padding: clamp(20px, 5vw, 42px);
+        }
+
+        .article-body h2 {
+            margin-top: 0;
+            color: #29252a;
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 5vw, 40px);
+        }
+
+        .article-text {
+            color: #454047;
+            white-space: pre-line;
+        }
+
+        body.theme-jester .article-text {
+            color: #d4e0e9;
+        }
+
+        .topic-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .message {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            overflow-wrap: anywhere;
+        }
+
+        .message:last-child {
+            border-bottom: 0;
+        }
+
+        .message p {
+            margin: 5px 0;
+            white-space: pre-line;
+        }
+
+        .empty-state {
+            padding: 20px;
+            color: var(--muted);
+            background: var(--panel-bg);
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+        }
+
+        .site-footer {
+            padding: 26px 16px;
+            color: var(--muted);
+            text-align: center;
+            background: var(--header-bg);
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 700px) {
+            :root {
+                --header-height: 350px;
+                --compact-header-height: 138px;
+            }
+
+            .site-header {
+                height: var(--header-height);
+            }
+
+            .site-header.compact {
+                height: var(--compact-header-height);
+                gap: 4px;
+                padding: 5px 6px;
+            }
+
+            .logo-link {
+                width: min(360px, 84vw);
+                height: 205px;
+            }
+
+            .site-header.compact .logo-link {
+                width: 100px;
+                height: 58px;
+            }
+
+            .site-header.compact .main-nav {
+                flex: 0 0 auto;
+                flex-wrap: nowrap;
+                gap: 5px;
+            }
+
+            .main-nav {
+                gap: 8px;
+            }
+
+            .main-nav button {
+                min-width: 0;
+                min-height: 42px;
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .site-header.compact .main-nav button {
+                min-width: 0;
+                min-height: 38px;
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+
+            .header-spacer {
+                height: var(--header-height);
+            }
+
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-tile {
+                min-height: 210px;
+            }
+
+            .section-nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .section-nav button {
+                min-height: 100px;
+                padding: 12px;
+                font-size: 15px;
+            }
+
+            .discussion-tools {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="hex-background" aria-hidden="true"></canvas>
+    <canvas id="rain-background" aria-hidden="true"></canvas>
+
+    <header class="site-header" id="site-header">
+        <a class="logo-link" href="#" data-action="open-home" aria-label="TIME TO GAME — на главную">
+            <img
+                src="https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/8c7b256d-4dd9-4c30-86b9-b2954d9b3fad.png"
+                alt="Логотип Time To Game"
+            >
+        </a>
+
+        <nav class="main-nav" aria-label="Главное меню">
+            <button type="button" data-action="open-home">НОВОСТИ</button>
+            <button type="button" data-action="open-games">ИГРЫ</button>
+            <button type="button" data-action="open-discussions">ОБСУЖДЕНИЕ</button>
+        </nav>
+    </header>
+
+    <div class="header-spacer"></div>
+
+    <main id="app"></main>
+
+    <footer class="site-footer">TIME TO GAME</footer>
+
+    <script>
+        const hexCanvas = document.getElementById("hex-background");
+        const hexContext = hexCanvas.getContext("2d");
+        const rainCanvas = document.getElementById("rain-background");
+        const rainContext = rainCanvas.getContext("2d");
+        const siteHeader = document.getElementById("site-header");
+        const app = document.getElementById("app");
+        const storageKey = "time-to-game-forums-v1";
+
+        let canvasWidth = 0;
+        let canvasHeight = 0;
+        let pixelRatio = 1;
+        let hexagons = [];
+        let ripples = [];
+        let raindrops = [];
+        let nextLegacyHexTime = 0;
+        let nextRippleTime = 0;
+        let nextRainTime = 0;
+        let previousFrameTime = 0;
+        let jesterEffectProgress = 0;
+        let jesterEffectTarget = 0;
+        let requestedJesterTheme = false;
+
+        const gameSections = {
+            jester: ["ОБ ИГРЕ", "ПЕРВАЯ ГЛАВА", "ВТОРАЯ ГЛАВА", "ТРЕТЬЯ ГЛАВА", "ЧЕТВЁРТАЯ ГЛАВА", "ПЯТАЯ ГЛАВА"],
+            renovation: ["ОБ ИГРЕ", "ЛОР", "МЕХАНИКИ", "КОНЦЕПТЫ", "МУЗЫКА", "ФРАКЦИИ"]
+        };
+
+        const gameNames = {
+            jester: "JESTER",
+            renovation: "RENOVATION: OLD WORLD"
+        };
+
+        const newsArticles = [
+            {
+                id: "news-welcome",
+                title: "Добро пожаловать на сайт TIME TO GAME",
+                date: "27 декабря 2026",
+                excerpt: "Здесь будут появляться новости разработки наших игр.",
+                content: "Это пример статьи. Замени этот текст своей первой новостью о разработке."
+            },
+            {
+                id: "news-development",
+                title: "Дневник разработки",
+                date: "26 декабря 2026",
+                excerpt: "Рассказываем о ходе работы над проектами.",
+                content: "В этой статье можно рассказать, что нового произошло в разработке."
+            }
+        ];
+
+        const gameArticleData = {
+            jester: {
+                "ОБ ИГРЕ": [
+                    [
+                        "jester-about",
+                        "Об игре Jester",
+                        "Краткое знакомство с игрой и её историей.",
+                        "Это тестовое описание игры Jester. Здесь можно рассказать о жанре, сюжете, главных персонажах и особенностях проекта."
+                    ]
+                ],
+                "ПЕРВАЯ ГЛАВА": [
+                    [
+                        "jester-chapter-one-intro",
+                        "Первая глава: начало истории",
+                        "Знакомство с главным героем и завязкой сюжета.",
+                        "Это полный текст первой статьи. Здесь можно рассказать, где начинается первая глава, с какими событиями сталкивается герой и что запускает историю."
+                    ],
+                    [
+                        "jester-chapter-one-art",
+                        "Новые концепты первой главы",
+                        "Показываем тестовые наброски локаций и персонажей.",
+                        "Это полный текст второй статьи. Здесь можно описать, как создавались концепты, какие варианты рассматривались и что в итоге изменилось."
+                    ],
+                    [
+                        "jester-chapter-one-progress",
+                        "Дневник разработки первой главы",
+                        "Короткий отчёт о проделанной работе.",
+                        "Это полный текст третьей статьи. Расскажи, что было сделано за последнее время: например, подготовлены сцены, написаны диалоги или доработаны спрайты."
+                    ]
+                ],
+                "ВТОРАЯ ГЛАВА": [
+                    [
+                        "jester-chapter-two-news",
+                        "Работа над второй главой",
+                        "Первые новости и планы по следующей главе.",
+                        "Это пример статьи для второй главы. Здесь можно опубликовать новости разработки, рассказать о текущих задачах и поделиться планами."
+                    ],
+                    [
+                        "jester-chapter-two-location",
+                        "Новая локация",
+                        "Тестовое описание места действия второй главы.",
+                        "Здесь можно рассказать о новой локации, её атмосфере и роли в истории."
+                    ]
+                ],
+                "ТРЕТЬЯ ГЛАВА": [
+                    [
+                        "jester-chapter-three",
+                        "Планы на третью главу",
+                        "Тестовая заметка о будущей главе.",
+                        "Полный текст тестовой статьи о планах на третью главу."
+                    ]
+                ],
+                "ЧЕТВЁРТАЯ ГЛАВА": [
+                    [
+                        "jester-chapter-four",
+                        "Заметки к четвёртой главе",
+                        "Пример одной публикации.",
+                        "Полный текст тестовой заметки к четвёртой главе."
+                    ]
+                ],
+                "ПЯТАЯ ГЛАВА": [
+                    [
+                        "jester-chapter-five",
+                        "Черновой план пятой главы",
+                        "Пока это примерная заметка.",
+                        "Полный текст тестовой заметки к пятой главе."
+                    ]
+                ]
+            },
+            renovation: {
+                "ОБ ИГРЕ": [
+                    [
+                        "renovation-about",
+                        "Об игре Renovation: Old World",
+                        "Краткое знакомство с проектом.",
+                        "Это тестовое описание Renovation: Old World. Здесь можно рассказать об идее игры, её жанре и главных особенностях."
+                    ]
+                ],
+                "ЛОР": [
+                    [
+                        "renovation-lore-world",
+                        "История Старого мира",
+                        "Краткое введение в историю игрового мира.",
+                        "Это полный текст первой статьи о лоре. Здесь можно описать события прошлого и то, как они повлияли на мир игры."
+                    ],
+                    [
+                        "renovation-lore-factions",
+                        "Почему появились фракции",
+                        "История возникновения противостоящих групп.",
+                        "Это полный текст второй статьи о лоре. Расскажи, как появились фракции, чего они хотят и почему между ними возник конфликт."
+                    ]
+                ],
+                "МЕХАНИКИ": [
+                    [
+                        "renovation-mechanics-combat",
+                        "Боевая система",
+                        "Тестовое описание боевой механики.",
+                        "Здесь можно подробно объяснить, как работает бой, какие действия доступны игроку и от чего зависит результат."
+                    ],
+                    [
+                        "renovation-mechanics-exploration",
+                        "Исследование мира",
+                        "Как игрок будет изучать игровые локации.",
+                        "Здесь можно рассказать, какие места доступны для исследования и что игрок может там найти."
+                    ]
+                ],
+                "КОНЦЕПТЫ": [
+                    [
+                        "renovation-concepts-city",
+                        "Концепт города",
+                        "Первый тестовый материал о внешнем виде города.",
+                        "Здесь можно показать концепт города и рассказать, как создавался его облик."
+                    ]
+                ],
+                "МУЗЫКА": [
+                    [
+                        "renovation-music-theme",
+                        "Главная музыкальная тема",
+                        "Заметка о тестовой композиции.",
+                        "Здесь можно рассказать о настроении композиции, инструментах и о том, где она будет звучать."
+                    ]
+                ],
+                "ФРАКЦИИ": [
+                    [
+                        "renovation-factions-first",
+                        "Первая фракция",
+                        "Краткое знакомство с одной из сторон конфликта.",
+                        "Здесь можно описать историю, цели, символику и особенности первой фракции."
+                    ],
+                    [
+                        "renovation-factions-second",
+                        "Вторая фракция",
+                        "Краткое знакомство с другой стороной конфликта.",
+                        "Здесь можно описать историю, цели, символику и особенности второй фракции."
+                    ]
+                ]
+            }
+        };
+
+        const state = {
+            game: null,
+            category: null,
+            discussionScope: "all",
+            topicId: null,
+            expandedGame: null,
+            topicFromOverview: false
+        };
+
+        function getHexSize() {
+            return window.innerWidth < 700 ? 43 : 62;
+        }
+
+        function randomDuration() {
+            return 1000 + Math.random() * 2000;
+        }
+
+        function resizeCanvases() {
+            pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+            canvasWidth = window.innerWidth;
+            canvasHeight = window.innerHeight;
+
+            for (const canvas of [hexCanvas, rainCanvas]) {
+                canvas.width = Math.round(canvasWidth * pixelRatio);
+                canvas.height = Math.round(canvasHeight * pixelRatio);
+                canvas.style.width = `${canvasWidth}px`;
+                canvas.style.height = `${canvasHeight}px`;
+            }
+
+            hexContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            rainContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            createHexagons();
+        }
+
+        function createHexagons() {
+            const size = getHexSize();
+            const horizontalStep = Math.sqrt(3) * size;
+            const verticalStep = 1.5 * size;
+            const rows = Math.ceil(canvasHeight / verticalStep) + 2;
+            const columns = Math.ceil(canvasWidth / horizontalStep) + 2;
+
+            hexagons = [];
+
+            for (let row = -1; row < rows; row++) {
+                for (let column = -1; column < columns; column++) {
+                    hexagons.push({
+                        x: column * horizontalStep + (row % 2) * horizontalStep / 2,
+                        y: row * verticalStep,
+                        size,
+                        phase: "idle",
+                        phaseStarted: 0,
+                        riseDuration: 0,
+                        glowDuration: 0,
+                        lowerDuration: 0,
+                        lift: 0
+                    });
+                }
+            }
+
+            nextLegacyHexTime = performance.now() + 250;
+            nextRippleTime = performance.now() + 300;
+        }
+
+        function easeInOut(value) {
+            return value < 0.5
+                ? 4 * value * value * value
+                : 1 - Math.pow(-2 * value + 2, 3) / 2;
+        }
+
+        function activeLegacyHexagonCount() {
+            return hexagons.filter((hexagon) => hexagon.phase !== "idle").length;
+        }
+
+        function activateRandomLegacyHexagon(now) {
+            if (activeLegacyHexagonCount() >= 20) {
+                return false;
+            }
+
+            const spacing = Math.sqrt(3) * getHexSize();
+            const available = hexagons.filter((hexagon) => {
+                if (hexagon.phase !== "idle") {
+                    return false;
+                }
+
+                return !hexagons.some((other) => {
+                    if (other.phase === "idle") {
+                        return false;
+                    }
+
+                    return Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05;
+                });
+            });
+
+            if (available.length === 0) {
+                return false;
+            }
+
+            const hexagon = available[Math.floor(Math.random() * available.length)];
+            hexagon.phase = "rising";
+            hexagon.phaseStarted = now;
+            hexagon.riseDuration = randomDuration();
+            hexagon.glowDuration = randomDuration();
+            hexagon.lowerDuration = randomDuration();
+            hexagon.lift = 0;
+
+            return true;
+        }
+
+        function updateLegacyHexagon(hexagon, now) {
+            if (hexagon.phase === "idle") {
+                return;
+            }
+
+            const duration = hexagon.phase === "rising"
+                ? hexagon.riseDuration
+                : hexagon.phase === "glowing"
+                    ? hexagon.glowDuration
+                    : hexagon.lowerDuration;
+
+            const progress = Math.min(1, (now - hexagon.phaseStarted) / duration);
+
+            if (hexagon.phase === "rising") {
+                hexagon.lift = easeInOut(progress);
+
+                if (progress >= 1) {
+                    hexagon.phase = "glowing";
+                    hexagon.phaseStarted = now;
+                }
+            } else if (hexagon.phase === "glowing") {
+                hexagon.lift = 1;
+
+                if (progress >= 1) {
+                    hexagon.phase = "lowering";
+                    hexagon.phaseStarted = now;
+                }
+            } else {
+                hexagon.lift = 1 - easeInOut(progress);
+
+                if (progress >= 1) {
+                    hexagon.phase = "idle";
+                    hexagon.lift = 0;
+                }
+            }
+        }
+
+        function drawHexagonPath(context, x, y, size) {
+            context.beginPath();
+
+            for (let side = 0; side < 6; side++) {
+                const angle = Math.PI / 3 * side + Math.PI / 6;
+                const pointX = x + Math.cos(angle) * size;
+                const pointY = y + Math.sin(angle) * size;
+
+                if (side === 0) {
+                    context.moveTo(pointX, pointY);
+                } else {
+                    context.lineTo(pointX, pointY);
+                }
+            }
+
+            context.closePath();
+        }
+
+        function drawLegacyHexagons(now, opacity) {
+            const darkTheme = document.body.classList.contains("theme-jester");
+
+            hexContext.save();
+            hexContext.globalAlpha *= opacity;
+
+            for (const hexagon of hexagons) {
+                updateLegacyHexagon(hexagon, now);
+
+                const lift = hexagon.lift;
+                const centerY = hexagon.y - lift * 18;
+                const size = hexagon.size + lift * 3;
+
+                drawHexagonPath(hexContext, hexagon.x, centerY, size);
+
+                if (lift > 0.01) {
+                    hexContext.save();
+                    hexContext.fillStyle = `rgba(255, 23, 56, ${lift * 0.08})`;
+                    hexContext.fill();
+                    hexContext.shadowColor = "rgba(255, 23, 56, 0.9)";
+                    hexContext.shadowBlur = 10 + lift * 22;
+                    hexContext.strokeStyle = `rgba(255, 20, 50, ${0.25 + lift * 0.75})`;
+                    hexContext.lineWidth = 1 + lift * 1.5;
+                    hexContext.stroke();
+                    hexContext.restore();
+                } else {
+                    hexContext.strokeStyle = darkTheme
+                        ? "rgba(190, 215, 235, 0.16)"
+                        : "rgba(65, 61, 66, 0.24)";
+                    hexContext.lineWidth = 1;
+                    hexContext.stroke();
+                }
+            }
+
+            hexContext.restore();
+
+            if (!requestedJesterTheme && opacity > 0.05 && now >= nextLegacyHexTime) {
+                if (activateRandomLegacyHexagon(now)) {
+                    nextLegacyHexTime = now + 120 + Math.random() * 420;
+                } else {
+                    nextLegacyHexTime = now + 200;
+                }
+            }
+        }
+
+        function spawnRipple(now) {
+            if (!requestedJesterTheme || ripples.length >= 20 || hexagons.length === 0) {
+                return false;
+            }
+
+            const spacing = Math.sqrt(3) * getHexSize();
+            const minimumDistance = spacing * 2.4;
+            const available = hexagons.filter((hexagon) =>
+                !ripples.some((ripple) =>
+                    Math.hypot(hexagon.x - ripple.x, hexagon.y - ripple.y) < minimumDistance
+                )
+            );
+
+            if (available.length === 0) {
+                return false;
+            }
+
+            const origin = available[Math.floor(Math.random() * available.length)];
+
+            ripples.push({
+                x: origin.x,
+                y: origin.y,
+                startedAt: now,
+                duration: 1800 + Math.random() * 1700,
+                maxRadius: spacing * (4 + Math.random() * 2),
+                waveWidth: spacing * 0.48
+            });
+
+            return true;
+        }
+
+        function drawJesterWaves(now, opacity) {
+            if (opacity <= 0.01) {
+                return;
+            }
+
+            const remainingRipples = [];
+
+            hexContext.save();
+            hexContext.globalAlpha *= opacity;
+            hexContext.lineWidth = 1;
+
+            for (const hexagon of hexagons) {
+                drawHexagonPath(hexContext, hexagon.x, hexagon.y, hexagon.size);
+                hexContext.strokeStyle = "rgba(190, 215, 235, 0.16)";
+                hexContext.stroke();
+            }
+
+            if (requestedJesterTheme && now >= nextRippleTime) {
+                spawnRipple(now);
+                nextRippleTime = now + 240 + Math.random() * 500;
+            }
+
+            for (const ripple of ripples) {
+                const progress = (now - ripple.startedAt) / ripple.duration;
+
+                if (progress >= 1) {
+                    continue;
+                }
+
+                remainingRipples.push(ripple);
+
+                const radius = ripple.maxRadius * progress;
+                const fade = 1 - progress;
+
+                for (const hexagon of hexagons) {
+                    const distance = Math.hypot(hexagon.x - ripple.x, hexagon.y - ripple.y);
+                    const distanceFromWave = Math.abs(distance - radius);
+                    const waveStrength = Math.exp(
+                        -(distanceFromWave * distanceFromWave)
+                        / (2 * ripple.waveWidth * ripple.waveWidth)
+                    );
+
+                    if (waveStrength < 0.08) {
+                        continue;
+                    }
+
+                    const intensity = Math.min(1, waveStrength * fade * 1.5);
+
+                    drawHexagonPath(
+                        hexContext,
+                        hexagon.x,
+                        hexagon.y - intensity * 4,
+                        hexagon.size + intensity * 2
+                    );
+
+                    hexContext.save();
+                    hexContext.fillStyle = `rgba(177, 216, 245, ${intensity * 0.09})`;
+                    hexContext.fill();
+                    hexContext.strokeStyle = `rgba(190, 225, 250, ${intensity * 0.78})`;
+                    hexContext.lineWidth = 1 + intensity * 1.5;
+                    hexContext.shadowColor = "rgba(170, 215, 250, 0.55)";
+                    hexContext.shadowBlur = 3 + intensity * 9;
+                    hexContext.stroke();
+                    hexContext.restore();
+                }
+
+                hexContext.save();
+                hexContext.beginPath();
+                hexContext.arc(ripple.x, ripple.y, radius, 0, Math.PI * 2);
+                hexContext.strokeStyle = `rgba(190, 225, 250, ${fade * 0.26})`;
+                hexContext.lineWidth = 1.2;
+                hexContext.shadowColor = "rgba(170, 215, 250, 0.35)";
+                hexContext.shadowBlur = 5;
+                hexContext.stroke();
+                hexContext.restore();
+            }
+
+            ripples = remainingRipples;
+            hexContext.restore();
+        }
+
+        function createRaindrop() {
+            return {
+                x: Math.random() * canvasWidth,
+                y: -30 - Math.random() * canvasHeight,
+                length: 20 + Math.random() * 34,
+                width: 0.9 + Math.random() * 1.3,
+                speed: 560 + Math.random() * 760,
+                drift: -55 + Math.random() * 110,
+                opacity: 0.22 + Math.random() * 0.38
+            };
+        }
+
+        function drawRain(deltaTime, now, opacity) {
+            rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            if (opacity <= 0.01) {
+                raindrops = [];
+                return;
+            }
+
+            const maxDrops = Math.floor(200 * opacity);
+
+            if (requestedJesterTheme && raindrops.length < maxDrops && now >= nextRainTime) {
+                const amount = Math.min(3, maxDrops - raindrops.length);
+
+                for (let index = 0; index < amount; index++) {
+                    raindrops.push(createRaindrop());
+                }
+
+                nextRainTime = now + 35 + Math.random() * 50;
+            }
+
+            const deltaSeconds = Math.min(deltaTime / 1000, 0.04);
+
+            rainContext.save();
+            rainContext.globalAlpha *= opacity;
+            rainContext.lineCap = "round";
+
+            for (let index = raindrops.length - 1; index >= 0; index--) {
+                const drop = raindrops[index];
+
+                drop.y += drop.speed * deltaSeconds;
+                drop.x += drop.drift * deltaSeconds;
+
+                if (drop.y - drop.length > canvasHeight || drop.x < -60 || drop.x > canvasWidth + 60) {
+                    raindrops.splice(index, 1);
+                    continue;
+                }
+
+                rainContext.beginPath();
+                rainContext.moveTo(drop.x, drop.y);
+                rainContext.lineTo(
+                    drop.x + drop.drift * 0.035,
+                    drop.y - drop.length
+                );
+                rainContext.strokeStyle = `rgba(207, 226, 242, ${drop.opacity})`;
+                rainContext.lineWidth = drop.width;
+                rainContext.stroke();
+            }
+
+            rainContext.restore();
+        }
+
+        function animate(now) {
+            const deltaTime = previousFrameTime ? now - previousFrameTime : 16;
+            previousFrameTime = now;
+
+            const easing = Math.min(1, deltaTime / 850);
+            jesterEffectProgress += (jesterEffectTarget - jesterEffectProgress) * easing;
+
+            if (Math.abs(jesterEffectTarget - jesterEffectProgress) < 0.003) {
+                jesterEffectProgress = jesterEffectTarget;
+            }
+
+            hexContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            drawLegacyHexagons(now, 1 - jesterEffectProgress);
+            drawJesterWaves(now, jesterEffectProgress);
+            drawRain(deltaTime, now, jesterEffectProgress);
+
+            requestAnimationFrame(animate);
+        }
+
+        function setTheme(game) {
+            const useJesterTheme = game === "jester";
+
+            if (useJesterTheme === requestedJesterTheme) {
+                return;
+            }
+
+            requestedJesterTheme = useJesterTheme;
+            document.body.classList.toggle("theme-jester", useJesterTheme);
+            jesterEffectTarget = useJesterTheme ? 1 : 0;
+
+            if (useJesterTheme) {
+                nextRainTime = performance.now() + 100;
+                nextRippleTime = performance.now() + 220;
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, (character) => {
+                const replacements = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    "\"": "&quot;",
+                    "'": "&#039;"
+                };
+
+                return replacements[character];
+            });
+        }
+
+        function formatDate(value) {
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return "";
+            }
+
+            return date.toLocaleDateString("ru-RU", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        function setMainNavActive(action) {
+            document.querySelectorAll(".main-nav button").forEach((button) => {
+                button.classList.toggle("active", button.dataset.action === action);
+            });
+        }
+
+        function setPage(markup) {
+            app.innerHTML = markup;
+        }
+
+        function loadTopics() {
+            try {
+                const saved = localStorage.getItem(storageKey);
+
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+
+                    if (Array.isArray(parsed)) {
+                        return parsed.filter((topic) =>
+                            topic
+                            && typeof topic.id === "string"
+                            && typeof topic.title === "string"
+                            && typeof topic.scope === "string"
+                            && Array.isArray(topic.messages)
+                        );
+                    }
+                }
+            } catch (error) {
+                console.warn("Не удалось загрузить обсуждения.", error);
+            }
+
+            const now = new Date().toISOString();
+
+            return [
+                {
+                    id: "topic-jester",
+                    scope: "jester",
+                    title: "Знакомство и общие вопросы по Jester",
+                    author: "Администратор",
+                    createdAt: now,
+                    messages: [{
+                        author: "Администратор",
+                        text: "Добро пожаловать! Здесь можно обсуждать игру Jester.",
+                        date: now
+                    }]
+                },
+                {
+                    id: "topic-renovation",
+                    scope: "renovation",
+                    title: "Обсуждение Renovation: Old World",
+                    author: "Администратор",
+                    createdAt: now,
+                    messages: [{
+                        author: "Администратор",
+                        text: "Здесь можно обсуждать лор, механики и фракции игры.",
+                        date: now
+                    }]
+                }
+            ];
+        }
+
+        let topics = loadTopics();
+
+        function saveTopics() {
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(topics));
+            } catch (error) {
+                console.warn("Не удалось сохранить обсуждения.", error);
+            }
+        }
+
+        function renderHome() {
+            setTheme(null);
+            state.game = null;
+            state.category = null;
+            state.topicId = null;
+            setMainNavActive("open-home");
+
+            setPage(`
+                <section class="view">
+                    <h1 class="page-heading">Новости разработки</h1>
+                    <p class="page-intro">Последние новости и обновления TIME TO GAME.</p>
+                    <div class="news-list">
+                        ${newsArticles.map((article) => `
+                            <button class="news-card" type="button" data-action="open-news-article" data-id="${escapeHtml(article.id)}">
+                                <span class="news-date">${escapeHtml(article.date)}</span>
+                                <h2>${escapeHtml(article.title)}</h2>
+                                <p>${escapeHtml(article.excerpt)}</p>
+                            </button>
+                        `).join("")}
+                    </div>
+                </section>
+            `);
+        }
+
+        function renderNewsArticle(articleId) {
+            const article = newsArticles.find((item) => item.id === articleId);
+
+            if (!article) {
+                renderHome();
+                return;
+            }
+
+            setTheme(null);
+            setMainNavActive("open-home");
+
+            setPage(`
+                <section class="view">
+                    <button class="back-button" type="button" data-action="open-home">Назад к новостям</button>
+                    <article class="article-body" style="margin-top: 18px;">
+                        <span class="news-date">${escapeHtml(article.date)}</span>
+                        <h2>${escapeHtml(article.title)}</h2>
+                        <p class="article-text">${escapeHtml(article.content)}</p>
+                    </article>
+                </section>
+            `);
+        }
+
+        function renderGames() {
+            setTheme(null);
+            state.game = null;
+            state.category = null;
+            state.topicId = null;
+            setMainNavActive("open-games");
+
+            setPage(`
+                <section class="view">
+                    <h1 class="page-heading">Игры</h1>
+                    <p class="page-intro">Выбери проект, чтобы посмотреть его материалы.</p>
+
+                    <div class="game-grid">
+                        <button class="game-tile jester" type="button" data-action="open-game" data-game="jester">
+                            <h2 class="game-tile-title">JESTER</h2>
+                        </button>
+                        <button class="game-tile renovation" type="button" data-action="open-game" data-game="renovation">
+                            <h2 class="game-tile-title">RENOVATION: OLD WORLD</h2>
+                        </button>
+                        <div class="game-tile planned">В ПЛАНАХ</div>
+                        <div class="game-tile planned">В ПЛАНАХ</div>
+                    </div>
+                </section>
+            `);
+        }
+
+        function getArticles(game, category) {
+            const entries = gameArticleData[game]?.[category] || [];
+
+            return entries.map(([id, title, excerpt, content]) => ({
+                id,
+                title,
+                excerpt,
+                content,
+                date: "27 декабря 2026"
+            }));
+        }
+
+        function renderGame(game, category = "ОБ ИГРЕ") {
+            if (!gameSections[game]) {
+                renderGames();
+                return;
+            }
+
+            setTheme(game);
+            state.game = game;
+            state.category = category;
+            state.topicId = null;
+            setMainNavActive("open-games");
+
+            setPage(`
+                <section class="view">
+                    <button class="back-button" type="button" data-action="open-games">Назад к играм</button>
+                    <h1 class="page-heading" style="margin-top: 20px;">${escapeHtml(gameNames[game])}</h1>
+                    <p class="page-intro">
+                        ${game === "jester"
+                            ? "Новости, главы и материалы разработки Jester."
+                            : "Новости, лор и материалы разработки Renovation: Old World."}
+                    </p>
+
+                    <nav class="section-nav" aria-label="Разделы игры">
+                        ${gameSections[game].map((name) => `
+                            <button
+                                type="button"
+                                class="${name === category ? "active" : ""}"
+                                data-action="select-game-category"
+                                data-game="${game}"
+                                data-category="${escapeHtml(name)}"
+                            >${escapeHtml(name)}</button>
+                        `).join("")}
+                    </nav>
+
+                    <button class="discussion-button" type="button" data-action="open-game-discussion" data-game="${game}">
+                        ОБСУЖДЕНИЕ ИГРЫ
+                    </button>
+
+                    <div id="game-category-content"></div>
+                </section>
+            `);
+
+            renderGameCategory(game, category);
+        }
+
+        function renderGameCategory(game, category) {
+            const container = document.getElementById("game-category-content");
+
+            if (!container) {
+                return;
+            }
+
+            const articles = getArticles(game, category);
+
+            container.innerHTML = `
+                <h2>${escapeHtml(category)}</h2>
+                <div class="news-list">
+                    ${articles.length
+                        ? articles.map((article) => `
+                            <button
+                                class="news-card"
+                                type="button"
+                                data-action="open-game-article"
+                                data-game="${game}"
+                                data-category="${escapeHtml(category)}"
+                                data-id="${escapeHtml(article.id)}"
+                            >
+                                <span class="news-date">${escapeHtml(article.date)}</span>
+                                <h2>${escapeHtml(article.title)}</h2>
+                                <p>${escapeHtml(article.excerpt)}</p>
+                            </button>
+                        `).join("")
+                        : `<div class="empty-state">Пока здесь нет публикаций.</div>`
+                    }
+                </div>
+            `;
+        }
+
+        function renderGameArticle(game, category, articleId) {
+            const article = getArticles(game, category).find((item) => item.id === articleId);
+
+            if (!article) {
+                renderGame(game, category);
+                return;
+            }
+
+            setTheme(game);
+            state.game = game;
+            state.category = category;
+            state.topicId = null;
+            setMainNavActive("open-games");
+
+            setPage(`
+                <section class="view">
+                    <button
+                        class="back-button"
+                        type="button"
+                        data-action="back-game-category"
+                        data-game="${game}"
+                        data-category="${escapeHtml(category)}"
+                    >Назад к списку</button>
+
+                    <article class="article-body" style="margin-top: 18px;">
+                        <span class="news-date">${escapeHtml(article.date)}</span>
+                        <h2>${escapeHtml(article.title)}</h2>
+                        <p class="article-text">${escapeHtml(article.content)}</p>
+                    </article>
+                </section>
+            `);
+        }
+
+        function getVisibleTopics(scope, searchText = "") {
+            const query = searchText.trim().toLowerCase();
+
+            return topics
+                .filter((topic) => topic.scope === scope)
+                .filter((topic) => topic.title.toLowerCase().includes(query))
+                .sort((first, second) => new Date(second.createdAt) - new Date(first.createdAt));
+        }
+
+        function renderTopicsMarkup(scope, overview) {
+            const visibleTopics = getVisibleTopics(scope);
+
+            return `
+                <div class="discussion-tools">
+                    <input
+                        class="text-input topic-search"
+                        type="search"
+                        data-search-scope="${scope}"
+                        placeholder="Поиск по темам"
+                        aria-label="Поиск по темам"
+                    >
+                    <button
+                        class="primary-button"
+                        type="button"
+                        data-action="show-create-topic"
+                        data-scope="${scope}"
+                        data-overview="${overview}"
+                    >Создать тему</button>
+                </div>
+
+                <form class="discussion-form" data-form-scope="${scope}" data-overview="${overview}" hidden>
+                    <input class="text-input" name="title" maxlength="100" placeholder="Название темы" required>
+                    <textarea class="text-area" name="message" maxlength="3000" placeholder="Первое сообщение" required></textarea>
+                    <button class="primary-button" type="submit">Опубликовать тему</button>
+                </form>
+
+                <div class="topic-list">
+                    ${visibleTopics.length
+                        ? visibleTopics.map((topic) => {
+                            const participants = new Set(topic.messages.map((message) => message.author));
+
+                            return `
+                                <button
+                                    class="topic-card"
+                                    type="button"
+                                    data-action="open-topic"
+                                    data-id="${escapeHtml(topic.id)}"
+                                    data-scope="${scope}"
+                                    data-overview="${overview}"
+                                >
+                                    <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.createdAt))}</span>
+                                    <h2>${escapeHtml(topic.title)}</h2>
+                                    <div class="topic-meta">
+                                        <span>Участников: ${participants.size}</span>
+                                        <span>Сообщений: ${topic.messages.length}</span>
+                                    </div>
+                                </button>
+                            `;
+                        }).join("")
+                        : `<div class="empty-state">Тем пока нет. Можно создать первую.</div>`
+                    }
+                </div>
+            `;
+        }
+
+        function renderDiscussions(expandedGame = null) {
+            state.game = null;
+            state.category = null;
+            state.topicId = null;
+            state.discussionScope = "all";
+            state.expandedGame = expandedGame;
+            setTheme(null);
+            setMainNavActive("open-discussions");
+
+            setPage(`
+                <section class="view">
+                    <h1 class="page-heading">Обсуждения игр</h1>
+                    <p class="page-intro">Выбери игру, чтобы раскрыть список её тем.</p>
+
+                    <div class="discussion-games">
+                        ${["jester", "renovation"].map((game) => {
+                            const expanded = expandedGame === game;
+
+                            return `
+                                <section class="discussion-game-panel">
+                                    <button
+                                        class="discussion-game-toggle"
+                                        type="button"
+                                        data-action="toggle-discussion-game"
+                                        data-game="${game}"
+                                        aria-expanded="${expanded}"
+                                    >
+                                        <span>${escapeHtml(gameNames[game])}</span>
+                                        <span class="accordion-arrow" aria-hidden="true">▼</span>
+                                    </button>
+
+                                    <div class="discussion-game-content" ${expanded ? "" : "hidden"}>
+                                        ${expanded ? renderTopicsMarkup(game, true) : ""}
+                                    </div>
+                                </section>
+                            `;
+                        }).join("")}
+                    </div>
+                </section>
+            `);
+        }
+
+        function renderGameDiscussions(game) {
+            state.game = game;
+            state.category = null;
+            state.topicId = null;
+            state.discussionScope = game;
+            setTheme(game);
+            setMainNavActive("open-games");
+
+            setPage(`
+                <section class="view">
+                    <button class="back-button" type="button" data-action="back-game" data-game="${game}">
+                        Назад к игре
+                    </button>
+                    <h1 class="page-heading" style="margin-top: 20px;">Обсуждение: ${escapeHtml(gameNames[game])}</h1>
+                    <p class="page-intro">Темы обсуждения игры.</p>
+                    <div id="scoped-topics">
+                        ${renderTopicsMarkup(game, false)}
+                    </div>
+                </section>
+            `);
+        }
+
+        function renderTopic(topicId, scope, fromOverview) {
+            const topic = topics.find((item) => item.id === topicId && item.scope === scope);
+
+            if (!topic) {
+                if (fromOverview) {
+                    renderDiscussions(scope);
+                } else {
+                    renderGameDiscussions(scope);
+                }
+                return;
+            }
+
+            state.topicId = topicId;
+            state.discussionScope = scope;
+            state.topicFromOverview = fromOverview;
+            setTheme(scope === "jester" ? "jester" : null);
+            setMainNavActive(fromOverview ? "open-discussions" : "open-games");
+
+            setPage(`
+                <section class="view">
+                    <button
+                        class="back-button"
+                        type="button"
+                        data-action="back-discussion-list"
+                        data-scope="${scope}"
+                        data-overview="${fromOverview}"
+                    >Назад к темам</button>
+
+                    <article class="discussion-box" style="margin-top: 18px;">
+                        <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.createdAt))}</span>
+                        <h1 class="page-heading" style="margin-top: 10px;">${escapeHtml(topic.title)}</h1>
+
+                        <div class="messages">
+                            ${topic.messages.map((message) => `
+                                <div class="message">
+                                    <strong>${escapeHtml(message.author)}</strong>
+                                    <p>${escapeHtml(message.text)}</p>
+                                    <span class="news-date">${escapeHtml(formatDate(message.date))}</span>
+                                </div>
+                            `).join("")}
+                        </div>
+
+                        <form class="discussion-form" id="reply-form">
+                            <input class="text-input" name="author" maxlength="40" placeholder="Ваше имя" required>
+                            <textarea class="text-area" name="message" maxlength="3000" placeholder="Напишите сообщение" required></textarea>
+                            <button class="primary-button" type="submit">Отправить</button>
+                        </form>
+                    </article>
+                </section>
+            `);
+        }
+
+        document.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-action]");
+
+            if (!button) {
+                return;
+            }
+
+            event.preventDefault();
+
+            const action = button.dataset.action;
+
+            if (action === "open-home") {
+                renderHome();
+            } else if (action === "open-games") {
+                renderGames();
+            } else if (action === "open-discussions") {
+                renderDiscussions();
+            } else if (action === "open-news-article") {
+                renderNewsArticle(button.dataset.id);
+            } else if (action === "open-game") {
+                renderGame(button.dataset.game);
+            } else if (action === "select-game-category") {
+                renderGame(button.dataset.game, button.dataset.category);
+            } else if (action === "open-game-article") {
+                renderGameArticle(button.dataset.game, button.dataset.category, button.dataset.id);
+            } else if (action === "back-game-category") {
+                renderGame(button.dataset.game, button.dataset.category);
+            } else if (action === "open-game-discussion") {
+                renderGameDiscussions(button.dataset.game);
+            } else if (action === "back-game") {
+                renderGame(button.dataset.game);
+            } else if (action === "toggle-discussion-game") {
+                const game = button.dataset.game;
+                renderDiscussions(state.expandedGame === game ? null : game);
+            } else if (action === "show-create-topic") {
+                const scope = button.dataset.scope;
+                const form = button.closest(".discussion-game-panel, .view")
+                    ?.querySelector(`.discussion-form[data-form-scope="${scope}"]`);
+
+                if (form) {
+                    form.hidden = !form.hidden;
+
+                    if (!form.hidden) {
+                        form.querySelector('input[name="title"]').focus();
+                    }
+                }
+            } else if (action === "open-topic") {
+                renderTopic(
+                    button.dataset.id,
+                    button.dataset.scope,
+                    button.dataset.overview === "true"
+                );
+            } else if (action === "back-discussion-list") {
+                if (button.dataset.overview === "true") {
+                    renderDiscussions(button.dataset.scope);
+                } else {
+                    renderGameDiscussions(button.dataset.scope);
+                }
+            }
+        });
+
+        document.addEventListener("input", (event) => {
+            const input = event.target;
+
+            if (!input.matches(".topic-search")) {
+                return;
+            }
+
+            const query = input.value.trim().toLowerCase();
+            const container = input.closest(".discussion-game-panel")
+                || document.getElementById("scoped-topics");
+
+            if (!container) {
+                return;
+            }
+
+            container.querySelectorAll(".topic-card").forEach((card) => {
+                const title = card.querySelector("h2")?.textContent.toLowerCase() || "";
+                card.hidden = !title.includes(query);
+            });
+        });
+
+        document.addEventListener("submit", (event) => {
+            const form = event.target;
+
+            if (form.matches(".discussion-form[data-form-scope]")) {
+                event.preventDefault();
+
+                const formData = new FormData(form);
+                const title = String(formData.get("title") || "").trim();
+                const message = String(formData.get("message") || "").trim();
+                const scope = form.dataset.formScope;
+                const overview = form.dataset.overview === "true";
+
+                if (!title || !message || !gameNames[scope]) {
+                    return;
+                }
+
+                const topic = {
+                    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+                    scope,
+                    title,
+                    author: "Гость",
+                    createdAt: new Date().toISOString(),
+                    messages: [{
+                        author: "Гость",
+                        text: message,
+                        date: new Date().toISOString()
+                    }]
+                };
+
+                topics.unshift(topic);
+                saveTopics();
+                renderTopic(topic.id, scope, overview);
+                return;
+            }
+
+            if (form.id === "reply-form") {
+                event.preventDefault();
+
+                const formData = new FormData(form);
+                const author = String(formData.get("author") || "").trim();
+                const message = String(formData.get("message") || "").trim();
+                const topic = topics.find((item) => item.id === state.topicId);
+
+                if (!topic || !author || !message) {
+                    return;
+                }
+
+                topic.messages.push({
+                    author,
+                    text: message,
+                    date: new Date().toISOString()
+                });
+
+                saveTopics();
+                renderTopic(topic.id, topic.scope, state.topicFromOverview);
+            }
+        });
+
+        window.addEventListener("resize", resizeCanvases);
+
+        window.addEventListener("scroll", () => {
+            siteHeader.classList.toggle("compact", window.scrollY > 60);
+        }, { passive: true });
+
+        resizeCanvases();
+        siteHeader.classList.toggle("compact", window.scrollY > 60);
+        requestAnimationFrame(animate);
+        renderHome();
+    </script>
+</body>
+</html>
