@@ -15,7 +15,7 @@
             --border: #dedce0;
             --page-bg: #fff;
             --panel-bg: rgba(255, 255, 255, .94);
-            --header-bg: rgba(255, 255, 255, .72);
+            --header-bg: rgba(255, 255, 255, .74);
             --header-height: 350px;
             --compact-header-height: 138px;
         }
@@ -136,7 +136,7 @@
             height: 215px;
             overflow: hidden;
             background: #fff;
-            transition: width .35s ease, height .35s ease;
+            transition: width .35s ease, height .35s ease, background .35s ease;
         }
 
         .logo-link img {
@@ -150,6 +150,11 @@
             display: none !important;
         }
 
+        body.theme-dark .logo-link,
+        body.theme-jester .logo-link {
+            background: #000;
+        }
+
         body.theme-dark .logo-light,
         body.theme-jester .logo-light {
             display: none !important;
@@ -158,7 +163,6 @@
         body.theme-dark .logo-dark,
         body.theme-jester .logo-dark {
             display: block !important;
-            mix-blend-mode: screen;
         }
 
         .site-header.compact .logo-link {
@@ -276,37 +280,64 @@
             }
         }
 
-        .page-heading {
+        .page-title-box {
             width: fit-content;
             max-width: 100%;
-            margin: 0 auto 14px;
-            padding: 10px 24px;
+            margin: 0 auto 28px;
+            padding: 14px 24px;
             color: #242126;
-            background: transparent;
+            background: rgba(20, 20, 20, .5);
             border: 2px solid #242126;
+            text-align: center;
+        }
+
+        .page-title-box .page-heading {
+            width: auto;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            color: #fff;
             font-family: Georgia, serif;
             font-size: clamp(34px, 5vw, 52px);
-            text-align: center;
+        }
+
+        .page-title-box .page-intro {
+            width: auto;
+            max-width: 850px;
+            margin: 5px 0 0;
+            padding: 0;
+            border: 0;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        body.theme-dark .page-title-box,
+        body.theme-jester .page-title-box {
+            color: #eef3f8;
+            background: rgba(255, 255, 255, .5);
+            border-color: #eef3f8;
+        }
+
+        body.theme-dark .page-title-box .page-heading,
+        body.theme-dark .page-title-box .page-intro,
+        body.theme-jester .page-title-box .page-heading,
+        body.theme-jester .page-title-box .page-intro {
+            color: #10151b;
+        }
+
+        .page-heading {
+            margin: 0 0 10px;
+            color: var(--text);
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 5vw, 46px);
         }
 
         .page-intro {
-            width: fit-content;
-            max-width: min(850px, 100%);
-            margin: 0 auto 28px;
-            padding: 9px 18px;
-            color: #242126;
-            background: transparent;
-            border: 1px solid #242126;
-            font-size: 20px;
-            text-align: center;
-        }
-
-        body.theme-dark .page-heading,
-        body.theme-dark .page-intro,
-        body.theme-jester .page-heading,
-        body.theme-jester .page-intro {
-            color: #eef3f8;
-            border-color: #eef3f8;
+            max-width: 760px;
+            margin: 0 0 26px;
+            color: var(--muted);
+            font-size: 18px;
         }
 
         .news-list,
@@ -613,15 +644,50 @@
             border-radius: 8px;
         }
 
-        .profile-card {
-            width: min(1000px, 100%);
-            margin: 0 auto;
+        .profile-layout {
+            display: grid;
+            grid-template-columns: minmax(210px, .8fr) minmax(420px, 1.6fr) minmax(210px, .8fr);
+            grid-template-areas: "recent main friends";
+            gap: 18px;
+            width: 100%;
+            align-items: start;
+        }
+
+        .profile-main {
+            grid-area: main;
+            position: relative;
+            min-width: 0;
+        }
+
+        .profile-side {
+            min-width: 0;
+            padding: 18px;
+            color: var(--text);
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(30, 20, 25, .06);
+            overflow-wrap: anywhere;
+        }
+
+        .profile-recent {
+            grid-area: recent;
+        }
+
+        .profile-friends {
+            grid-area: friends;
+        }
+
+        .profile-side h2 {
+            margin: 0 0 12px;
+            font-family: Georgia, serif;
+            font-size: 21px;
         }
 
         .profile-top {
             display: grid;
             grid-template-columns: 190px minmax(0, 1fr);
-            gap: 28px;
+            gap: 24px;
             align-items: stretch;
         }
 
@@ -640,8 +706,8 @@
         }
 
         .avatar-choice {
-            width: 52px;
-            height: 52px;
+            width: 48px;
+            height: 48px;
             padding: 0;
             overflow: hidden;
             background: transparent;
@@ -661,6 +727,32 @@
             object-fit: cover;
         }
 
+        .profile-identity {
+            min-height: 170px;
+            padding: 4px 0 0;
+        }
+
+        .profile-identity-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .profile-identity-text {
+            min-width: 0;
+            padding-right: 6px;
+        }
+
+        .profile-identity-text p {
+            margin: 0 0 6px;
+        }
+
+        .profile-logout {
+            flex: 0 0 auto;
+            margin-top: 2px;
+        }
+
         .profile-bio {
             display: block;
             width: 100%;
@@ -672,31 +764,8 @@
             overflow-y: auto;
         }
 
-        .profile-columns {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 18px;
-            margin-top: 28px;
-        }
-
-        .profile-block {
-            min-width: 0;
-            padding: 18px;
-            background: var(--panel-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-        }
-
-        .profile-block h2 {
-            margin-top: 0;
-            font-family: Georgia, serif;
-        }
-
-        .profile-activity,
-        .friend-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .profile-activity {
+            display: block;
             width: 100%;
             margin: 8px 0;
             padding: 10px;
@@ -705,9 +774,6 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             text-align: left;
-        }
-
-        button.profile-activity {
             cursor: pointer;
         }
 
@@ -717,10 +783,24 @@
             color: var(--muted);
         }
 
+        .friend-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            margin: 8px 0;
+            padding: 9px;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
         .friend-avatar {
-            flex: 0 0 38px;
-            width: 38px;
-            height: 38px;
+            flex: 0 0 36px;
+            width: 36px;
+            height: 36px;
         }
 
         .friend-info {
@@ -748,6 +828,15 @@
             border-top: 1px solid var(--border);
         }
 
+        @media (max-width: 950px) {
+            .profile-layout {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+                grid-template-areas:
+                    "main main"
+                    "recent friends";
+            }
+        }
+
         @media (max-width: 700px) {
             :root {
                 --header-height: 350px;
@@ -770,11 +859,17 @@
             }
 
             .main-nav {
+                max-width: 100%;
+                flex-wrap: nowrap;
                 gap: 4px;
+                overflow-x: auto;
+                padding: 2px 1px 6px;
+                scrollbar-width: thin;
             }
 
             .main-nav button,
             .theme-toggle {
+                flex: 0 0 auto;
                 min-width: 0;
                 min-height: 38px;
                 padding: 5px 6px;
@@ -784,7 +879,7 @@
             .site-header.compact .main-nav button,
             .site-header.compact .theme-toggle {
                 min-height: 33px;
-                padding: 4px;
+                padding: 4px 5px;
                 font-size: 8px;
             }
 
@@ -810,6 +905,14 @@
                 grid-template-columns: 1fr;
             }
 
+            .profile-layout {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "main"
+                    "recent"
+                    "friends";
+            }
+
             .profile-top {
                 grid-template-columns: 1fr;
             }
@@ -819,8 +922,20 @@
                 height: 140px;
             }
 
-            .profile-columns {
-                grid-template-columns: 1fr;
+            .profile-identity {
+                min-height: 0;
+            }
+
+            .profile-title-box {
+                padding: 12px;
+            }
+
+            .page-title-box {
+                padding: 11px 14px;
+            }
+
+            .page-title-box .page-intro {
+                font-size: 17px;
             }
         }
 
@@ -842,7 +957,7 @@
     <header class="site-header" id="site-header">
         <a class="logo-link" href="#" data-action="open-home" aria-label="TIME TO GAME — на главную">
             <img class="logo-light" src="https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/8c7b256d-4dd9-4c30-86b9-b2954d9b3fad.png" alt="Логотип Time To Game">
-            <img class="logo-dark" src="https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/19290e1a-cbea-4a7a-acbf-75ef0fca22e2.png" alt="Светлый логотип Time To Game">
+            <img class="logo-dark" src="https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/19290e1a-cbea-4a7a-acbf-75ef0fca22e2.png" alt="Белый логотип Time To Game на чёрном фоне">
         </a>
 
         <nav class="main-nav" aria-label="Главное меню">
@@ -945,7 +1060,6 @@
         let avatarZoom = 1;
         let avatarX = 0;
         let avatarY = 0;
-
         let presenceChannel = null;
         let realtimeChannel = null;
         let onlineUserIds = new Set();
@@ -1016,9 +1130,8 @@
         }
 
         function setTheme() {
-            const isGameContext = state.gameContext;
-            const isJester = isGameContext && state.game === "jester";
-            const isDark = !isGameContext && localStorage.getItem(homeThemeKey) === "dark";
+            const isJester = state.gameContext && state.game === "jester";
+            const isDark = !state.gameContext && localStorage.getItem(homeThemeKey) === "dark";
 
             document.body.classList.toggle("theme-jester", isJester);
             document.body.classList.toggle("theme-dark", isDark);
@@ -1068,7 +1181,6 @@
             const stepY = 1.5 * size;
             const rows = Math.ceil(canvasHeight / stepY) + 2;
             const columns = Math.ceil(canvasWidth / stepX) + 2;
-
             hexagons = [];
 
             for (let row = -1; row < rows; row++) {
@@ -1161,6 +1273,7 @@
 
             const available = hexagons.filter((hexagon) => {
                 if (hexagon.phase !== "idle") return false;
+
                 return !active.some((other) =>
                     Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05
                 );
@@ -1229,7 +1342,7 @@
         function drawRain(deltaTime, now) {
             rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
 
-            if (!jesterPageActive()) {
+            if (!state.gameContext || state.game !== "jester") {
                 raindrops = [];
                 return;
             }
@@ -1278,10 +1391,6 @@
             rainContext.restore();
         }
 
-        function jesterPageActive() {
-            return state.gameContext && state.game === "jester";
-        }
-
         function animate(now) {
             const deltaTime = previousFrameTime ? now - previousFrameTime : 16;
             previousFrameTime = now;
@@ -1294,7 +1403,7 @@
             hexContext.clearRect(0, 0, canvasWidth, canvasHeight);
             rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
 
-            if (jesterPageActive()) {
+            if (state.gameContext && state.game === "jester") {
                 drawRain(deltaTime, now);
             } else {
                 drawHexes(now);
@@ -1318,7 +1427,7 @@
         }, { passive: true });
 
         async function getProfiles(ids) {
-            if (!supabaseClient) throw new Error("Supabase сейчас недоступен.");
+            if (!supabaseClient) throw new Error("Подключение к базе данных недоступно.");
 
             const uniqueIds = [...new Set(ids.filter(Boolean))];
             if (!uniqueIds.length) return new Map();
@@ -1342,6 +1451,7 @@
             if (!topics.length) return [];
 
             const topicIds = topics.map((topic) => topic.id);
+
             const { data: comments, error: commentsError } = await supabaseClient
                 .from("comments")
                 .select("id, topic_id, user_id, body, created_at")
@@ -1405,6 +1515,15 @@
             };
         }
 
+        function titleBlock(title, intro) {
+            return `
+                <div class="page-title-box">
+                    <h1 class="page-heading">${escapeHtml(title)}</h1>
+                    ${intro ? `<p class="page-intro">${escapeHtml(intro)}</p>` : ""}
+                </div>
+            `;
+        }
+
         async function renderHome() {
             state.page = "home";
             state.gameContext = false;
@@ -1415,15 +1534,14 @@
 
             setPage(`
                 <section class="view">
-                    <h1 class="page-heading">Новости разработки</h1>
-                    <p class="page-intro">Последние новости и обновления TIME TO GAME.</p>
+                    ${titleBlock("Новости разработки", "Последние новости и обновления TIME TO GAME.")}
                     <div class="news-list"><div class="empty-state">Новости загружаются...</div></div>
                 </section>
             `);
 
             if (!supabaseClient) {
                 app.querySelector(".news-list").innerHTML =
-                    `<div class="empty-state">Подключение Supabase недоступно. Новости и функции аккаунта сейчас не загрузятся.</div>`;
+                    `<div class="empty-state">Подключение к Supabase недоступно. Новости и функции аккаунта сейчас не загрузятся.</div>`;
                 return;
             }
 
@@ -1453,7 +1571,7 @@
             } catch (error) {
                 console.error(error);
                 const list = app.querySelector(".news-list");
-                if (list) list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте таблицу news и RLS в Supabase.</div>`;
+                if (list) list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте таблицу news и правила доступа Supabase.</div>`;
             }
         }
 
@@ -1500,8 +1618,7 @@
 
             setPage(`
                 <section class="view">
-                    <h1 class="page-heading">Игры</h1>
-                    <p class="page-intro">Выберите проект, чтобы посмотреть информацию и материалы.</p>
+                    ${titleBlock("Игры", "Выберите проект, чтобы посмотреть информацию и материалы.")}
                     <div class="game-grid">
                         <button class="game-tile jester" type="button" data-action="open-game" data-game="jester">
                             <h2 class="game-tile-title">JESTER</h2>
@@ -1532,10 +1649,12 @@
             setPage(`
                 <section class="view">
                     <button class="back-button" type="button" data-action="open-games">Назад к играм</button>
-                    <h1 class="page-heading" style="margin-top:20px">${escapeHtml(gameNames[game])}</h1>
-                    <p class="page-intro">${game === "jester"
-                        ? "Новости, главы и материалы разработки Jester."
-                        : "Новости, лор и материалы разработки Renovation: Old World."}</p>
+                    ${titleBlock(
+                        gameNames[game],
+                        game === "jester"
+                            ? "Новости, главы и материалы разработки Jester."
+                            : "Новости, лор и материалы разработки Renovation: Old World."
+                    )}
                     <nav class="section-nav" aria-label="Разделы игры">
                         ${gameSections[game].map((name) => `
                             <button type="button"
@@ -1581,10 +1700,7 @@
                         data-action="back-game-category"
                         data-game="${game}"
                         data-category="${escapeHtml(category)}">Назад к материалам</button>
-                    <article class="article-body" style="margin-top:18px">
-                        <h2>${escapeHtml(article[0])}</h2>
-                        <p class="article-text">${escapeHtml(article[1])}</p>
-                    </article>
+                    ${titleBlock(article[0], article[1])}
                 </section>
             `);
         }
@@ -1627,9 +1743,8 @@
             if (!currentUser) {
                 setPage(`
                     <section class="view">
-                        <h1 class="page-heading">Обсуждения игр</h1>
+                        ${titleBlock("Обсуждения игр", "Войдите или зарегистрируйтесь, чтобы читать и обсуждать темы.")}
                         <article class="article-body">
-                            <p>Для чтения и участия в обсуждениях войдите или зарегистрируйтесь.</p>
                             <button class="primary-button" type="button" data-action="open-auth">Войти или зарегистрироваться</button>
                         </article>
                     </section>
@@ -1651,8 +1766,7 @@
 
             setPage(`
                 <section class="view">
-                    <h1 class="page-heading">Обсуждения игр</h1>
-                    <p class="page-intro">Выберите игру, чтобы открыть список тем.</p>
+                    ${titleBlock("Обсуждения игр", "Выберите игру, чтобы открыть список тем.")}
                     <div class="discussion-games">
                         ${["jester", "renovation"].map((game) => {
                             const open = expanded === game;
@@ -1694,8 +1808,10 @@
                 setPage(`
                     <section class="view">
                         <button class="back-button" type="button" data-action="back-game" data-game="${game}">Назад к игре</button>
-                        <h1 class="page-heading" style="margin-top:20px">Обсуждение: ${escapeHtml(gameNames[game])}</h1>
-                        <p class="page-intro">Здесь Вы можете читать темы и участвовать в обсуждении.</p>
+                        ${titleBlock(
+                            `Обсуждение: ${gameNames[game]}`,
+                            "Здесь Вы можете читать темы и участвовать в обсуждении."
+                        )}
                         ${topicsMarkup(game, topics, false)}
                     </section>
                 `);
@@ -1727,9 +1843,8 @@
                             data-action="back-discussion-list"
                             data-game="${game}"
                             data-overview="${fromOverview}">Назад к темам</button>
-                        <article class="discussion-box" style="margin-top:18px">
-                            <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
-                            <h1 class="page-heading" style="margin-top:10px">${escapeHtml(topic.title)}</h1>
+                        ${titleBlock(topic.title, `Автор: ${topic.author} · ${formatDate(topic.created_at)}`)}
+                        <article class="discussion-box">
                             <div class="messages">
                                 ${topic.messages.length ? topic.messages.map((message) => `
                                     <div class="comment">
@@ -1769,11 +1884,11 @@
 
             setPage(`
                 <section class="view">
-                    <h1 class="page-heading">${authMode === "register" ? "Регистрация" : "Вход"}</h1>
+                    ${titleBlock(authMode === "register" ? "Регистрация" : "Вход", "Создайте аккаунт или войдите в существующий.")}
                     <article class="article-body">
                         <form class="discussion-form" id="auth-form">
                             ${authMode === "register"
-                                ? `<input class="text-input" name="username" maxlength="40" placeholder="Имя пользователя" required>`
+                                ? `<input class="text-input" name="username" maxlength="40" placeholder="Ваше имя" required>`
                                 : ""}
                             <input class="text-input" name="email" type="email" autocomplete="email" placeholder="Электронная почта" required>
                             <input class="text-input" name="password" type="password" minlength="6"
@@ -1851,7 +1966,6 @@
 
                 for (const comment of ownComments) {
                     const previous = activity.get(comment.topic_id);
-
                     if (!previous || new Date(comment.created_at) > new Date(previous)) {
                         activity.set(comment.topic_id, comment.created_at);
                     }
@@ -1888,121 +2002,124 @@
 
                 setPage(`
                     <section class="view">
-                        <h1 class="page-heading">Ваш профиль</h1>
-                        <article class="article-body profile-card">
-                            <form id="profile-form" class="discussion-form">
-                                <div class="profile-top">
-                                    <div>
-                                        <div class="profile-avatar-preview" id="avatar-preview">
-                                            ${avatarMarkup(selectedAvatarUrl, username, avatarZoom, avatarX, avatarY)}
+                        ${titleBlock("Ваш профиль", "Управляйте своим аккаунтом и настройками профиля.")}
+                        <div class="profile-layout">
+                            <aside class="profile-side profile-recent">
+                                <h2>Недавние обсуждения</h2>
+                                ${recentTopics.length ? recentTopics.map((topic) => `
+                                    <button class="profile-activity" type="button"
+                                        data-action="open-topic"
+                                        data-id="${escapeHtml(topic.id)}"
+                                        data-game="${escapeHtml(topic.game)}"
+                                        data-overview="false">
+                                        ${escapeHtml(topic.title)}
+                                        <small>${escapeHtml(gameNames[topic.game] || topic.game)} · ${escapeHtml(formatDate(topic.activityAt))}</small>
+                                    </button>
+                                `).join("") : `<p class="muted">Вы пока не участвовали в обсуждениях.</p>`}
+                            </aside>
+
+                            <article class="article-body profile-main">
+                                <form id="profile-form" class="discussion-form">
+                                    <div class="profile-top">
+                                        <div>
+                                            <div class="profile-avatar-preview" id="avatar-preview">
+                                                ${avatarMarkup(selectedAvatarUrl, username, avatarZoom, avatarX, avatarY)}
+                                            </div>
+
+                                            <div class="avatar-choices" aria-label="Предустановленные аватары">
+                                                ${avatarPresets.map((preset, index) => `
+                                                    <button class="avatar-choice ${selectedAvatarUrl === preset.url ? "selected" : ""}"
+                                                        type="button"
+                                                        data-avatar-index="${index}"
+                                                        title="${escapeHtml(preset.name)}"
+                                                        aria-label="Выбрать аватар ${escapeHtml(preset.name)}">
+                                                        <img src="${preset.url}" alt="${escapeHtml(preset.name)}">
+                                                    </button>
+                                                `).join("")}
+                                            </div>
+
+                                            <p class="muted">Выберите аватар или загрузите своё изображение.</p>
+                                            <label for="avatar-file">Загрузить изображение</label>
+                                            <input class="text-input" id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
+
+                                            <label for="avatar-zoom">Приближение</label>
+                                            <input id="avatar-zoom" type="range" min="1" max="2.5" step="0.05" value="${avatarZoom}">
+
+                                            <label for="avatar-x">Позиция по горизонтали</label>
+                                            <input id="avatar-x" type="range" min="-50" max="50" step="1" value="${avatarX}">
+
+                                            <label for="avatar-y">Позиция по вертикали</label>
+                                            <input id="avatar-y" type="range" min="-50" max="50" step="1" value="${avatarY}">
                                         </div>
 
-                                        <div class="avatar-choices" aria-label="Предустановленные аватары">
-                                            ${avatarPresets.map((preset, index) => `
-                                                <button class="avatar-choice ${selectedAvatarUrl === preset.url ? "selected" : ""}"
-                                                    type="button"
-                                                    data-avatar-index="${index}"
-                                                    title="${escapeHtml(preset.name)}"
-                                                    aria-label="Выбрать аватар ${escapeHtml(preset.name)}">
-                                                    <img src="${preset.url}" alt="${escapeHtml(preset.name)}">
-                                                </button>
-                                            `).join("")}
+                                        <div class="profile-identity">
+                                            <div class="profile-identity-row">
+                                                <div class="profile-identity-text">
+                                                    <p><strong>${escapeHtml(username)}</strong></p>
+                                                    <p class="online-label">На сайте</p>
+                                                    <p>Уровень ${level} · комментариев: ${count || 0}</p>
+                                                </div>
+                                                <button class="back-button profile-logout" type="button" data-action="logout">Выйти</button>
+                                            </div>
+
+                                            <label for="profile-username">Имя</label>
+                                            <input class="text-input" id="profile-username" name="username"
+                                                maxlength="40" value="${escapeHtml(username)}" required>
+
+                                            <label for="profile-bio">О себе</label>
+                                            <textarea class="text-area profile-bio" id="profile-bio" name="bio"
+                                                maxlength="500" placeholder="Расскажите о себе">${escapeHtml(profile?.bio || "")}</textarea>
                                         </div>
-
-                                        <p class="muted">Выберите аватар или загрузите своё изображение.</p>
-                                        <label for="avatar-file">Загрузить изображение</label>
-                                        <input class="text-input" id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
-
-                                        <label for="avatar-zoom">Приближение</label>
-                                        <input id="avatar-zoom" type="range" min="1" max="2.5" step="0.05" value="${avatarZoom}">
-
-                                        <label for="avatar-x">Позиция по горизонтали</label>
-                                        <input id="avatar-x" type="range" min="-50" max="50" step="1" value="${avatarX}">
-
-                                        <label for="avatar-y">Позиция по вертикали</label>
-                                        <input id="avatar-y" type="range" min="-50" max="50" step="1" value="${avatarY}">
                                     </div>
 
-                                    <div>
-                                        <p><strong>${escapeHtml(username)}</strong></p>
-                                        <p class="online-label">На сайте</p>
-                                        <p>Уровень ${level} · комментариев: ${count || 0}</p>
+                                    <button class="primary-button" type="submit">Сохранить профиль</button>
+                                    <p id="profile-message" class="muted" aria-live="polite"></p>
+                                </form>
+                            </article>
 
-                                        <label for="profile-username">Имя</label>
-                                        <input class="text-input" id="profile-username" name="username"
-                                            maxlength="40" value="${escapeHtml(username)}" required>
+                            <aside class="profile-side profile-friends">
+                                <h2>Друзья · онлайн ${onlineFriends}</h2>
+                                <form id="friend-form" class="discussion-form">
+                                    <input class="text-input" name="username" placeholder="Имя пользователя" required>
+                                    <button class="primary-button" type="submit">Отправить заявку</button>
+                                    <p id="friend-message" class="muted" aria-live="polite"></p>
+                                </form>
 
-                                        <label for="profile-bio">О себе</label>
-                                        <textarea class="text-area profile-bio" id="profile-bio" name="bio"
-                                            maxlength="500" placeholder="Расскажите о себе">${escapeHtml(profile?.bio || "")}</textarea>
-                                    </div>
-                                </div>
+                                ${incoming.length ? `
+                                    <h3>Входящие заявки</h3>
+                                    ${incoming.map((friend) => `
+                                        <div class="friend-row">
+                                            <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
+                                            <span class="friend-info">${escapeHtml(friend.username)}</span>
+                                            <button class="primary-button" type="button" data-accept="${escapeHtml(friend.request_id)}">Принять</button>
+                                            <button class="back-button" type="button" data-reject="${escapeHtml(friend.request_id)}">Отклонить</button>
+                                        </div>
+                                    `).join("")}
+                                ` : ""}
 
-                                <button class="primary-button" type="submit">Сохранить профиль</button>
-                                <p id="profile-message" class="muted" aria-live="polite"></p>
-                            </form>
+                                <h3>Ваши друзья</h3>
+                                ${friends.length ? friends.map((friend) => {
+                                    const online = onlineUserIds.has(friend.friend_id);
 
-                            <div class="profile-columns">
-                                <section class="profile-block">
-                                    <h2>Ваше участие в недавних обсуждениях</h2>
-                                    ${recentTopics.length ? recentTopics.map((topic) => `
-                                        <button class="profile-activity" type="button"
-                                            data-action="open-topic"
-                                            data-id="${escapeHtml(topic.id)}"
-                                            data-game="${escapeHtml(topic.game)}"
-                                            data-overview="false">
-                                            ${escapeHtml(topic.title)}
-                                            <small>${escapeHtml(gameNames[topic.game] || topic.game)} · ${escapeHtml(formatDate(topic.activityAt))}</small>
-                                        </button>
-                                    `).join("") : `<p class="muted">Вы пока не участвовали в обсуждениях.</p>`}
-                                </section>
-
-                                <section class="profile-block">
-                                    <h2>Ваши друзья · онлайн ${onlineFriends}</h2>
-                                    <form id="friend-form" class="discussion-form">
-                                        <input class="text-input" name="username" placeholder="Имя пользователя" required>
-                                        <button class="primary-button" type="submit">Отправить заявку в друзья</button>
-                                        <p id="friend-message" class="muted" aria-live="polite"></p>
-                                    </form>
-
-                                    ${incoming.length ? `
-                                        <h3>Входящие заявки</h3>
-                                        ${incoming.map((friend) => `
-                                            <div class="friend-row">
-                                                <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
-                                                <span class="friend-info">${escapeHtml(friend.username)}</span>
-                                                <button class="primary-button" type="button" data-accept="${escapeHtml(friend.request_id)}">Принять</button>
-                                                <button class="back-button" type="button" data-reject="${escapeHtml(friend.request_id)}">Отклонить</button>
-                                            </div>
-                                        `).join("")}
-                                    ` : ""}
-
-                                    <h3>Список друзей</h3>
-                                    ${friends.length ? friends.map((friend) => {
-                                        const online = onlineUserIds.has(friend.friend_id);
-
-                                        return `
-                                            <div class="friend-row">
-                                                <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
-                                                <span class="friend-info">
-                                                    ${escapeHtml(friend.username)}
-                                                    <span class="friend-status ${online ? "online" : ""}">${online ? "На сайте" : "Не в сети"}</span>
-                                                </span>
-                                            </div>
-                                        `;
-                                    }).join("") : `<p class="muted">У Вас пока нет друзей.</p>`}
-                                </section>
-                            </div>
-
-                            <button class="back-button" type="button" data-action="logout">Выйти из аккаунта</button>
-                        </article>
+                                    return `
+                                        <div class="friend-row">
+                                            <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
+                                            <span class="friend-info">
+                                                ${escapeHtml(friend.username)}
+                                                <span class="friend-status ${online ? "online" : ""}">${online ? "На сайте" : "Не в сети"}</span>
+                                            </span>
+                                        </div>
+                                    `;
+                                }).join("") : `<p class="muted">У Вас пока нет друзей.</p>`}
+                            </aside>
+                        </div>
                     </section>
                 `);
             } catch (error) {
                 console.error(error);
                 setPage(`
                     <section class="view">
-                        <h1 class="page-heading">Ваш профиль</h1>
+                        ${titleBlock("Ваш профиль", "Управляйте своим аккаунтом и настройками профиля.")}
                         <div class="empty-state">Не удалось загрузить профиль. Проверьте поля profiles и RPC-функцию get_friend_data.</div>
                     </section>
                 `);
@@ -2018,10 +2135,9 @@
 
             setPage(`
                 <section class="view">
-                    <h1 class="page-heading">Сотрудничество</h1>
+                    ${titleBlock("Сотрудничество", "Свяжитесь с командой TIME TO GAME по вопросам сотрудничества.")}
                     <article class="article-body">
-                        <p>По вопросам сотрудничества свяжитесь с командой TIME TO GAME.</p>
-                        <p class="muted">Добавьте сюда рабочий адрес почты или ссылку для связи.</p>
+                        <p>Добавьте сюда рабочий адрес почты или ссылку для связи.</p>
                     </article>
                 </section>
             `);
@@ -2229,7 +2345,7 @@
                 const message = document.getElementById("auth-message");
 
                 try {
-                    if (!supabaseClient) throw new Error("Supabase не подключён.");
+                    if (!supabaseClient) throw new Error("Подключение к Supabase недоступно.");
 
                     if (authMode === "register") {
                         const { data, error } = await supabaseClient.auth.signUp({
@@ -2246,7 +2362,7 @@
                         if (data.session) {
                             location.reload();
                         } else if (message) {
-                            message.textContent = "Аккаунт создан. Проверьте почту, подтвердите адрес, затем войдите.";
+                            message.textContent = "Регистрация прошла успешно. Проверьте почту, подтвердите адрес и затем войдите.";
                         }
                     } else {
                         const { error } = await supabaseClient.auth.signInWithPassword({
@@ -2306,7 +2422,6 @@
                     });
 
                     if (error) throw error;
-                    if (message) message.textContent = "Заявка отправлена.";
                     form.reset();
                     await renderProfile();
                 } catch (error) {
