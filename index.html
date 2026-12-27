@@ -842,14 +842,7 @@
         function avatarPreset(label, background, foreground) {
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="128" fill="${background}"/><text x="128" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="130" font-weight="700" fill="${foreground}">${label}</text></svg>`;
             return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-        }
-
-        const avatarPresets = [
-            avatarPreset("T", "#354d60", "#eaf5ff"),
-            avatarPreset("J", "#8c2540", "#fff0f2"),
-            avatarPreset("G", "#51406f", "#f1eaff"),
-            avatarPreset("★", "#937126", "#fff8dc")
-        ];
+        }        
 
         function getHexSize() {
             return window.innerWidth < 700 ? 43 : 62;
