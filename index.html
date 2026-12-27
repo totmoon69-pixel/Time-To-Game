@@ -927,58 +927,121 @@
         }
 
         function spawnRipple(now) {
-            if (!jesterTheme || ripples.length >= 20 || !hexagons.length) return;
+    if (!jesterTheme || ripples.length >= 12) return;
 
-            const origin = hexagons[Math.floor(Math.random() * hexagons.length)];
-            const spacing = Math.sqrt(3) * origin.size;
+    const margin = 110;
 
-            ripples.push({
-                x: origin.x,
-                y: origin.y,
-                started: now,
-                duration: 1900 + Math.random() * 1500,
-                maxRadius: spacing * (4 + Math.random() * 2),
-                width: spacing * .48
-            });
+    ripples.push({
+        x: margin + Math.random() * Math.max(1, canvasWidth - margin * 2),
+        y: margin + Math.random() * Math.max(1, canvasHeight - margin * 2),
+        started: now,
+        duration: 3000 + Math.random() * 2200,
+        maxRadius: 180 + Math.random() * 240,
+        puddleRadius: 45 + Math.random() * 65,
+        aspect: 0.62 + Math.random() * 0.75,
+        rotation: (Math.random() - 0.5) * 0.35,
+        seed: Math.random() * Math.PI * 2
+    });
+}
+
+function drawWaves(now, opacity) {
+    if (opacity <= 0.01) return;
+
+    const remaining = [];
+
+    hexContext.save();
+    hexContext.globalAlpha *= opacity;
+
+    if (jesterTheme && now >= nextRippleTime) {
+        spawnRipple(now);
+        nextRippleTime = now + 450 + Math.random() * 650;
+    }
+
+    for (const ripple of ripples) {
+        const progress = (now - ripple.started) / ripple.duration;
+
+        if (progress >= 1) continue;
+
+        remaining.push(ripple);
+
+        const fade = 1 - progress;
+        const pulse = 0.92 + Math.sin(now / 700 + ripple.seed) * 0.08;
+        const puddleAlpha = Math.min(1, progress * 7) * fade * 0.72;
+        const puddleRadius = ripple.puddleRadius * pulse;
+
+        hexContext.save();
+        hexContext.translate(ripple.x, ripple.y);
+        hexContext.rotate(ripple.rotation);
+        hexContext.scale(1, ripple.aspect);
+
+        const puddleGradient = hexContext.createRadialGradient(
+            -puddleRadius * 0.18,
+            -puddleRadius * 0.2,
+            puddleRadius * 0.04,
+            0,
+            0,
+            puddleRadius
+        );
+
+        puddleGradient.addColorStop(0, `rgba(170, 215, 240, ${puddleAlpha * 0.16})`);
+        puddleGradient.addColorStop(0.45, `rgba(115, 170, 205, ${puddleAlpha * 0.12})`);
+        puddleGradient.addColorStop(0.78, `rgba(75, 125, 160, ${puddleAlpha * 0.08})`);
+        puddleGradient.addColorStop(1, "rgba(55, 105, 140, 0)");
+
+        hexContext.beginPath();
+        hexContext.arc(0, 0, puddleRadius, 0, Math.PI * 2);
+        hexContext.fillStyle = puddleGradient;
+        hexContext.shadowColor = "rgba(150, 205, 235, 0.2)";
+        hexContext.shadowBlur = 24;
+        hexContext.fill();
+        hexContext.shadowBlur = 0;
+
+        const waveCount = 3;
+
+        for (let waveIndex = 0; waveIndex < waveCount; waveIndex++) {
+            const delay = waveIndex * 0.16;
+            const waveProgress = Math.max(0, Math.min(1, (progress - delay) / (1 - delay)));
+
+            if (waveProgress <= 0) continue;
+
+            const radius = ripple.maxRadius * waveProgress;
+            const waveFade = (1 - waveProgress) * fade;
+            const lineWidth = 1.2 + (1 - waveProgress) * 1.5;
+
+            hexContext.beginPath();
+            hexContext.arc(0, 0, radius, 0, Math.PI * 2);
+            hexContext.strokeStyle = `rgba(185, 225, 245, ${waveFade * (0.17 - waveIndex * 0.035)})`;
+            hexContext.lineWidth = lineWidth;
+            hexContext.shadowColor = "rgba(155, 210, 240, 0.35)";
+            hexContext.shadowBlur = 8;
+            hexContext.stroke();
+            hexContext.shadowBlur = 0;
         }
 
-        function drawHexes(now, opacity) {
-            if (opacity <= .01) return;
+        const highlightAlpha = puddleAlpha * 0.55;
 
-            hexContext.save();
-            hexContext.globalAlpha *= opacity;
+        hexContext.beginPath();
+        hexContext.ellipse(
+            -puddleRadius * 0.12,
+            -puddleRadius * 0.2,
+            puddleRadius * 0.48,
+            puddleRadius * 0.12,
+            -0.12,
+            Math.PI * 1.08,
+            Math.PI * 1.88
+        );
+        hexContext.strokeStyle = `rgba(220, 240, 250, ${highlightAlpha * 0.22})`;
+        hexContext.lineWidth = Math.max(1, puddleRadius * 0.035);
+        hexContext.shadowColor = "rgba(190, 225, 245, 0.25)";
+        hexContext.shadowBlur = 7;
+        hexContext.stroke();
 
-            for (const hex of hexagons) {
-                updateHex(hex, now);
-                const lift = hex.lift;
-                drawHexPath(hexContext, hex.x, hex.y - lift * 18, hex.size + lift * 3);
+        hexContext.restore();
+    }
 
-                if (lift > .01) {
-                    hexContext.save();
-                    hexContext.fillStyle = `rgba(255,23,56,${lift * .08})`;
-                    hexContext.fill();
-                    hexContext.shadowColor = "rgba(255,23,56,.9)";
-                    hexContext.shadowBlur = 10 + lift * 22;
-                    hexContext.strokeStyle = `rgba(255,20,50,${.25 + lift * .75})`;
-                    hexContext.lineWidth = 1 + lift * 1.5;
-                    hexContext.stroke();
-                    hexContext.restore();
-                } else {
-                    hexContext.strokeStyle = document.body.classList.contains("theme-jester")
-                        ? "rgba(190,215,235,.16)"
-                        : "rgba(65,61,66,.24)";
-                    hexContext.lineWidth = 1;
-                    hexContext.stroke();
-                }
-            }
-
-            hexContext.restore();
-
-            if (!jesterTheme && now >= nextHexTime) {
-                startRandomHex(now);
-                nextHexTime = now + 180 + Math.random() * 400;
-            }
-        }
+    ripples = remaining;
+    hexContext.restore();
+}
 
         function drawWaves(now, opacity) {
             if (opacity <= .01) return;
