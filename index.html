@@ -14,14 +14,19 @@
             --muted: #68636a;
             --border: #dedce0;
             --page-bg: #fff;
-            --panel-bg: rgba(255, 255, 255, .94);
-            --header-bg: rgba(255, 255, 255, .72);
+            --panel-bg: rgba(255, 255, 255, 0.94);
+            --header-bg: rgba(255, 255, 255, 0.72);
             --header-height: 350px;
             --compact-header-height: 138px;
         }
 
-        * { box-sizing: border-box; }
-        [hidden] { display: none !important; }
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
 
         html {
             min-height: 100%;
@@ -38,17 +43,17 @@
             background: var(--page-bg);
             font-family: Arial, sans-serif;
             line-height: 1.6;
-            transition: background-color .6s ease, color .6s ease;
+            transition: background-color 0.6s ease, color 0.6s ease;
         }
 
         body.theme-jester {
             color-scheme: dark;
             --text: #eef3f8;
             --muted: #aebdca;
-            --border: rgba(190, 215, 235, .22);
+            --border: rgba(190, 215, 235, 0.22);
             --page-bg: #080d13;
-            --panel-bg: rgba(15, 22, 30, .95);
-            --header-bg: rgba(8, 13, 19, .72);
+            --panel-bg: rgba(15, 22, 30, 0.95);
+            --header-bg: rgba(8, 13, 19, 0.72);
         }
 
         #hex-background,
@@ -60,8 +65,13 @@
             pointer-events: none;
         }
 
-        #hex-background { z-index: 0; }
-        #rain-background { z-index: 1; }
+        #hex-background {
+            z-index: 0;
+        }
+
+        #rain-background {
+            z-index: 1;
+        }
 
         .site-header,
         .header-spacer,
@@ -71,13 +81,22 @@
             z-index: 2;
         }
 
-        button, input, textarea { font: inherit; }
-        button { color: inherit; }
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            color: inherit;
+        }
 
         .site-header {
             position: fixed;
             z-index: 20;
-            inset: 0 0 auto;
+            top: 0;
+            left: 0;
+            width: 100%;
             height: var(--header-height);
             display: flex;
             flex-direction: column;
@@ -88,14 +107,14 @@
             background: var(--header-bg);
             border-bottom: 1px solid var(--border);
             backdrop-filter: blur(8px);
-            transition: height .35s ease, background .6s ease;
+            transition: height 0.35s ease, background 0.6s ease;
         }
 
         .site-header.compact {
             height: var(--compact-header-height);
             gap: 4px;
             padding: 5px 8px;
-            box-shadow: 0 4px 18px rgba(30, 20, 25, .12);
+            box-shadow: 0 4px 18px rgba(30, 20, 25, 0.12);
         }
 
         .logo-link {
@@ -106,7 +125,7 @@
             height: 215px;
             overflow: hidden;
             background: #fff;
-            transition: width .35s ease, height .35s ease;
+            transition: width 0.35s ease, height 0.35s ease;
         }
 
         .logo-link img {
@@ -122,7 +141,9 @@
             height: 54px;
         }
 
-        .header-spacer { height: var(--header-height); }
+        .header-spacer {
+            height: var(--header-height);
+        }
 
         .main-nav {
             display: flex;
@@ -142,14 +163,14 @@
             border: 1px solid var(--border);
             border-radius: 7px;
             cursor: pointer;
-            transition: background .2s, border-color .2s, color .2s, transform .2s;
+            transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
         }
 
         .main-nav button {
             min-width: 120px;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: .025em;
+            letter-spacing: 0.025em;
         }
 
         .site-header.compact .main-nav {
@@ -186,7 +207,9 @@
             border-color: #b9d8ef;
         }
 
-        button:hover { transform: translateY(-1px); }
+        button:hover {
+            transform: translateY(-1px);
+        }
 
         main {
             width: min(1100px, calc(100% - 32px));
@@ -194,11 +217,20 @@
             margin: 36px auto 70px;
         }
 
-        .view { animation: appear .25s ease; }
+        .view {
+            animation: appear 0.25s ease;
+        }
 
         @keyframes appear {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .page-heading {
@@ -232,7 +264,7 @@
             background: var(--panel-bg);
             border: 1px solid var(--border);
             border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(30, 20, 25, .06);
+            box-shadow: 0 5px 20px rgba(30, 20, 25, 0.06);
             backdrop-filter: blur(6px);
         }
 
@@ -246,7 +278,7 @@
         .news-card:hover,
         .topic-card:hover {
             border-color: #a7a1a8;
-            box-shadow: 0 8px 24px rgba(30, 20, 25, .13);
+            box-shadow: 0 8px 24px rgba(30, 20, 25, 0.13);
         }
 
         .news-date,
@@ -264,7 +296,9 @@
         }
 
         .news-card p,
-        .topic-card p { margin: 0; }
+        .topic-card p {
+            margin: 0;
+        }
 
         .game-grid {
             display: grid;
@@ -288,23 +322,23 @@
             border-radius: 10px;
             cursor: pointer;
             text-align: left;
-            transition: transform .2s, box-shadow .25s ease;
+            transition: transform 0.2s, box-shadow 0.25s ease;
         }
 
         .game-tile:hover {
             transform: scale(1.015);
-            box-shadow: 0 14px 32px rgba(20, 15, 20, .3);
+            box-shadow: 0 14px 32px rgba(20, 15, 20, 0.3);
         }
 
         .game-tile.jester {
             background-image:
-                linear-gradient(0deg, rgba(15, 11, 18, .92), rgba(15, 11, 18, .05)),
+                linear-gradient(0deg, rgba(15, 11, 18, 0.92), rgba(15, 11, 18, 0.05)),
                 url("https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/1d32cfcc-7107-4e92-8465-8af965c92308.png");
         }
 
         .game-tile.renovation {
             background-image:
-                linear-gradient(0deg, rgba(15, 11, 18, .88), rgba(15, 11, 18, .08)),
+                linear-gradient(0deg, rgba(15, 11, 18, 0.88), rgba(15, 11, 18, 0.08)),
                 url("https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/9eafba72-b7f7-4657-a059-fa06ad9d2d7f.jpg");
         }
 
@@ -316,10 +350,13 @@
             cursor: default;
             font-size: 24px;
             font-weight: 700;
-            letter-spacing: .1em;
+            letter-spacing: 0.1em;
         }
 
-        .game-tile.planned:hover { transform: none; box-shadow: none; }
+        .game-tile.planned:hover {
+            transform: none;
+            box-shadow: none;
+        }
 
         .game-tile-title {
             margin: 0;
@@ -372,8 +409,13 @@
             font-weight: 700;
         }
 
-        .discussion-game-content { padding-top: 14px; }
-        .accordion-arrow { transition: transform .2s ease; }
+        .discussion-game-content {
+            padding-top: 14px;
+        }
+
+        .accordion-arrow {
+            transition: transform 0.2s ease;
+        }
 
         .discussion-game-toggle[aria-expanded="true"] .accordion-arrow {
             transform: rotate(180deg);
@@ -400,10 +442,13 @@
         .text-input:focus,
         .text-area:focus {
             border-color: #8db9db;
-            box-shadow: 0 0 0 3px rgba(141, 185, 219, .16);
+            box-shadow: 0 0 0 3px rgba(141, 185, 219, 0.16);
         }
 
-        .text-area { min-height: 115px; resize: vertical; }
+        .text-area {
+            min-height: 115px;
+            resize: vertical;
+        }
 
         .discussion-form {
             display: grid;
@@ -421,7 +466,10 @@
             font-size: clamp(27px, 5vw, 40px);
         }
 
-        .article-text { color: var(--text); white-space: pre-line; }
+        .article-text {
+            color: var(--text);
+            white-space: pre-line;
+        }
 
         .topic-meta {
             display: flex;
@@ -441,7 +489,9 @@
             overflow-wrap: anywhere;
         }
 
-        .comment:last-child { border-bottom: 0; }
+        .comment:last-child {
+            border-bottom: 0;
+        }
 
         .comment-avatar {
             grid-column: 1;
@@ -468,7 +518,7 @@
             width: 100%;
             aspect-ratio: 1;
             overflow: hidden;
-            background: rgba(127, 127, 127, .16);
+            background: rgba(127, 127, 127, 0.16);
             border: 2px solid var(--border);
             border-radius: 50%;
             vertical-align: middle;
@@ -480,6 +530,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
+            transform-origin: center center;
         }
 
         .avatar-fallback {
@@ -538,7 +590,7 @@
 
         .avatar-choice.selected {
             border-color: #5c9ac5;
-            box-shadow: 0 0 0 3px rgba(92, 154, 197, .2);
+            box-shadow: 0 0 0 3px rgba(92, 154, 197, 0.2);
         }
 
         .avatar-choice img {
@@ -562,11 +614,32 @@
             text-align: left;
         }
 
-        button.profile-activity { cursor: pointer; }
-        .friend-avatar { flex: 0 0 38px; width: 38px; height: 38px; }
-        .friend-info { flex: 1; min-width: 0; }
-        .friend-status { color: #858585; font-size: 13px; }
-        .friend-status.online { color: #1b9b50; font-weight: 700; }
+        button.profile-activity {
+            cursor: pointer;
+        }
+
+        .friend-avatar {
+            flex: 0 0 38px;
+            width: 38px;
+            height: 38px;
+        }
+
+        .friend-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .friend-status {
+            display: block;
+            color: #858585;
+            font-size: 13px;
+        }
+
+        .friend-status.online,
+        .online-label {
+            color: #1b9b50;
+            font-weight: 700;
+        }
 
         .site-footer {
             padding: 24px 16px;
@@ -582,10 +655,24 @@
                 --compact-header-height: 138px;
             }
 
-            .site-header.compact { gap: 3px; padding: 4px; }
-            .logo-link { width: min(330px, 84vw); height: 205px; }
-            .site-header.compact .logo-link { width: 82px; height: 46px; }
-            .main-nav { gap: 4px; }
+            .site-header.compact {
+                gap: 3px;
+                padding: 4px;
+            }
+
+            .logo-link {
+                width: min(330px, 84vw);
+                height: 205px;
+            }
+
+            .site-header.compact .logo-link {
+                width: 82px;
+                height: 46px;
+            }
+
+            .main-nav {
+                gap: 4px;
+            }
 
             .main-nav button {
                 min-width: 0;
@@ -600,20 +687,45 @@
                 font-size: 8px;
             }
 
-            .game-grid { grid-template-columns: 1fr; }
-            .game-tile { min-height: 210px; }
-            .section-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .section-nav button { min-height: 82px; padding: 10px; font-size: 14px; }
-            .discussion-tools { grid-template-columns: 1fr; }
-            .profile-top { grid-template-columns: 1fr; }
-            .profile-avatar-preview { width: 140px; height: 140px; }
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-tile {
+                min-height: 210px;
+            }
+
+            .section-nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .section-nav button {
+                min-height: 82px;
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .discussion-tools {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-top {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-avatar-preview {
+                width: 140px;
+                height: 140px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
+            *,
+            *::before,
+            *::after {
                 scroll-behavior: auto !important;
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
@@ -644,7 +756,7 @@
     <script>
         if (!window.supabase) {
             document.getElementById("app").innerHTML =
-                '<div class="empty-state">Не удалось загрузить библиотеку Supabase. Обнови страницу или проверь блокировщик скриптов.</div>';
+                '<div class="empty-state">Не удалось загрузить Supabase. Проверь подключение к интернету и блокировщик скриптов.</div>';
             throw new Error("Supabase SDK не загрузился");
         }
 
@@ -729,6 +841,7 @@
         let avatarX = 0;
         let avatarY = 0;
         let presenceChannel = null;
+        let realtimeChannel = null;
         let onlineUserIds = new Set();
 
         let canvasWidth = 0;
@@ -757,11 +870,14 @@
 
         function formatDate(value) {
             const date = new Date(value);
-            return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("ru-RU", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
+
+            return Number.isNaN(date.getTime())
+                ? ""
+                : date.toLocaleDateString("ru-RU", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
         }
 
         function setPage(markup) {
@@ -804,7 +920,7 @@
                 return `<span class="avatar-frame ${className}"><span class="avatar-fallback">${escapeHtml(initial)}</span></span>`;
             }
 
-            return `<span class="avatar-frame ${className}"><img src="${escapeHtml(url)}" alt="Аватар ${escapeHtml(username)}" style="object-position:calc(50% + ${safeX}%) calc(50% + ${safeY}%);transform:scale(${safeZoom})"></span>`;
+            return `<span class="avatar-frame ${className}"><img src="${escapeHtml(url)}" alt="Аватар ${escapeHtml(username)}" style="transform:translate(${safeX}%, ${safeY}%) scale(${safeZoom})"></span>`;
         }
 
         function resizeCanvases() {
@@ -830,6 +946,7 @@
             const stepY = 1.5 * size;
             const rows = Math.ceil(canvasHeight / stepY) + 2;
             const columns = Math.ceil(canvasWidth / stepX) + 2;
+
             hexagons = [];
 
             for (let row = -1; row < rows; row++) {
@@ -856,246 +973,243 @@
 
             for (let side = 0; side < 6; side++) {
                 const angle = Math.PI / 3 * side + Math.PI / 6;
-                const px = x + Math.cos(angle) * size;
-                const py = y + Math.sin(angle) * size;
-                if (side === 0) context.moveTo(px, py);
-                else context.lineTo(px, py);
+                const pointX = x + Math.cos(angle) * size;
+                const pointY = y + Math.sin(angle) * size;
+
+                if (side === 0) context.moveTo(pointX, pointY);
+                else context.lineTo(pointX, pointY);
             }
 
             context.closePath();
         }
 
         function ease(value) {
-            return value < .5
+            return value < 0.5
                 ? 4 * value * value * value
                 : 1 - Math.pow(-2 * value + 2, 3) / 2;
         }
 
-        function startHex(hex, now) {
-            hex.phase = "rising";
-            hex.started = now;
-            hex.rise = 900 + Math.random() * 1800;
-            hex.glow = 900 + Math.random() * 1800;
-            hex.lower = 900 + Math.random() * 1800;
-            hex.lift = 0;
+        function startHex(hexagon, now) {
+            hexagon.phase = "rising";
+            hexagon.started = now;
+            hexagon.rise = 900 + Math.random() * 1800;
+            hexagon.glow = 900 + Math.random() * 1800;
+            hexagon.lower = 900 + Math.random() * 1800;
+            hexagon.lift = 0;
         }
 
-        function updateHex(hex, now) {
-            if (hex.phase === "idle") return;
+        function updateHex(hexagon, now) {
+            if (hexagon.phase === "idle") return;
 
-            const duration = hex.phase === "rising"
-                ? hex.rise
-                : hex.phase === "glowing"
-                    ? hex.glow
-                    : hex.lower;
-            const progress = Math.min(1, (now - hex.started) / duration);
+            const duration = hexagon.phase === "rising"
+                ? hexagon.rise
+                : hexagon.phase === "glowing"
+                    ? hexagon.glow
+                    : hexagon.lower;
 
-            if (hex.phase === "rising") {
-                hex.lift = ease(progress);
+            const progress = Math.min(1, (now - hexagon.started) / duration);
+
+            if (hexagon.phase === "rising") {
+                hexagon.lift = ease(progress);
+
                 if (progress >= 1) {
-                    hex.phase = "glowing";
-                    hex.started = now;
+                    hexagon.phase = "glowing";
+                    hexagon.started = now;
                 }
-            } else if (hex.phase === "glowing") {
-                hex.lift = 1;
+            } else if (hexagon.phase === "glowing") {
+                hexagon.lift = 1;
+
                 if (progress >= 1) {
-                    hex.phase = "lowering";
-                    hex.started = now;
+                    hexagon.phase = "lowering";
+                    hexagon.started = now;
                 }
             } else {
-                hex.lift = 1 - ease(progress);
+                hexagon.lift = 1 - ease(progress);
+
                 if (progress >= 1) {
-                    hex.phase = "idle";
-                    hex.lift = 0;
+                    hexagon.phase = "idle";
+                    hexagon.lift = 0;
                 }
             }
         }
 
         function startRandomHex(now) {
-            const active = hexagons.filter((hex) => hex.phase !== "idle");
-            if (active.length >= 20) return;
+            const activeHexagons = hexagons.filter((hexagon) => hexagon.phase !== "idle");
+            if (activeHexagons.length >= 20) return;
 
-            const spacing = Math.sqrt(3) * (window.innerWidth < 700 ? 43 : 62);
-            const available = hexagons.filter((hex) =>
-                hex.phase === "idle"
-                && !active.some((other) => Math.hypot(hex.x - other.x, hex.y - other.y) < spacing * 1.05)
-            );
+            const size = window.innerWidth < 700 ? 43 : 62;
+            const spacing = Math.sqrt(3) * size;
+
+            const available = hexagons.filter((hexagon) => {
+                if (hexagon.phase !== "idle") return false;
+
+                return !activeHexagons.some((active) =>
+                    Math.hypot(hexagon.x - active.x, hexagon.y - active.y) < spacing * 1.05
+                );
+            });
 
             if (available.length) {
                 startHex(available[Math.floor(Math.random() * available.length)], now);
             }
         }
 
-        function spawnRipple(now) {
-    if (!jesterTheme || ripples.length >= 12) return;
+        function drawHexes(now, opacity) {
+            if (opacity <= 0.01) return;
 
-    const margin = 110;
+            const darkTheme = document.body.classList.contains("theme-jester");
 
-    ripples.push({
-        x: margin + Math.random() * Math.max(1, canvasWidth - margin * 2),
-        y: margin + Math.random() * Math.max(1, canvasHeight - margin * 2),
-        started: now,
-        duration: 3000 + Math.random() * 2200,
-        maxRadius: 180 + Math.random() * 240,
-        puddleRadius: 45 + Math.random() * 65,
-        aspect: 0.62 + Math.random() * 0.75,
-        rotation: (Math.random() - 0.5) * 0.35,
-        seed: Math.random() * Math.PI * 2
-    });
-}
-
-function drawWaves(now, opacity) {
-    if (opacity <= 0.01) return;
-
-    const remaining = [];
-
-    hexContext.save();
-    hexContext.globalAlpha *= opacity;
-
-    if (jesterTheme && now >= nextRippleTime) {
-        spawnRipple(now);
-        nextRippleTime = now + 450 + Math.random() * 650;
-    }
-
-    for (const ripple of ripples) {
-        const progress = (now - ripple.started) / ripple.duration;
-
-        if (progress >= 1) continue;
-
-        remaining.push(ripple);
-
-        const fade = 1 - progress;
-        const pulse = 0.92 + Math.sin(now / 700 + ripple.seed) * 0.08;
-        const puddleAlpha = Math.min(1, progress * 7) * fade * 0.72;
-        const puddleRadius = ripple.puddleRadius * pulse;
-
-        hexContext.save();
-        hexContext.translate(ripple.x, ripple.y);
-        hexContext.rotate(ripple.rotation);
-        hexContext.scale(1, ripple.aspect);
-
-        const puddleGradient = hexContext.createRadialGradient(
-            -puddleRadius * 0.18,
-            -puddleRadius * 0.2,
-            puddleRadius * 0.04,
-            0,
-            0,
-            puddleRadius
-        );
-
-        puddleGradient.addColorStop(0, `rgba(170, 215, 240, ${puddleAlpha * 0.16})`);
-        puddleGradient.addColorStop(0.45, `rgba(115, 170, 205, ${puddleAlpha * 0.12})`);
-        puddleGradient.addColorStop(0.78, `rgba(75, 125, 160, ${puddleAlpha * 0.08})`);
-        puddleGradient.addColorStop(1, "rgba(55, 105, 140, 0)");
-
-        hexContext.beginPath();
-        hexContext.arc(0, 0, puddleRadius, 0, Math.PI * 2);
-        hexContext.fillStyle = puddleGradient;
-        hexContext.shadowColor = "rgba(150, 205, 235, 0.2)";
-        hexContext.shadowBlur = 24;
-        hexContext.fill();
-        hexContext.shadowBlur = 0;
-
-        const waveCount = 3;
-
-        for (let waveIndex = 0; waveIndex < waveCount; waveIndex++) {
-            const delay = waveIndex * 0.16;
-            const waveProgress = Math.max(0, Math.min(1, (progress - delay) / (1 - delay)));
-
-            if (waveProgress <= 0) continue;
-
-            const radius = ripple.maxRadius * waveProgress;
-            const waveFade = (1 - waveProgress) * fade;
-            const lineWidth = 1.2 + (1 - waveProgress) * 1.5;
-
-            hexContext.beginPath();
-            hexContext.arc(0, 0, radius, 0, Math.PI * 2);
-            hexContext.strokeStyle = `rgba(185, 225, 245, ${waveFade * (0.17 - waveIndex * 0.035)})`;
-            hexContext.lineWidth = lineWidth;
-            hexContext.shadowColor = "rgba(155, 210, 240, 0.35)";
-            hexContext.shadowBlur = 8;
-            hexContext.stroke();
-            hexContext.shadowBlur = 0;
-        }
-
-        const highlightAlpha = puddleAlpha * 0.55;
-
-        hexContext.beginPath();
-        hexContext.ellipse(
-            -puddleRadius * 0.12,
-            -puddleRadius * 0.2,
-            puddleRadius * 0.48,
-            puddleRadius * 0.12,
-            -0.12,
-            Math.PI * 1.08,
-            Math.PI * 1.88
-        );
-        hexContext.strokeStyle = `rgba(220, 240, 250, ${highlightAlpha * 0.22})`;
-        hexContext.lineWidth = Math.max(1, puddleRadius * 0.035);
-        hexContext.shadowColor = "rgba(190, 225, 245, 0.25)";
-        hexContext.shadowBlur = 7;
-        hexContext.stroke();
-
-        hexContext.restore();
-    }
-
-    ripples = remaining;
-    hexContext.restore();
-}
-
-        function drawWaves(now, opacity) {
-            if (opacity <= .01) return;
-
-            const remaining = [];
             hexContext.save();
             hexContext.globalAlpha *= opacity;
 
-            for (const hex of hexagons) {
-                drawHexPath(hexContext, hex.x, hex.y, hex.size);
-                hexContext.strokeStyle = "rgba(190,215,235,.16)";
-                hexContext.stroke();
+            for (const hexagon of hexagons) {
+                updateHex(hexagon, now);
+
+                const lift = hexagon.lift;
+                drawHexPath(
+                    hexContext,
+                    hexagon.x,
+                    hexagon.y - lift * 18,
+                    hexagon.size + lift * 3
+                );
+
+                if (lift > 0.01) {
+                    hexContext.save();
+                    hexContext.fillStyle = `rgba(255, 23, 56, ${lift * 0.08})`;
+                    hexContext.fill();
+                    hexContext.shadowColor = "rgba(255, 23, 56, 0.9)";
+                    hexContext.shadowBlur = 10 + lift * 22;
+                    hexContext.strokeStyle = `rgba(255, 20, 50, ${0.25 + lift * 0.75})`;
+                    hexContext.lineWidth = 1 + lift * 1.5;
+                    hexContext.stroke();
+                    hexContext.restore();
+                } else {
+                    hexContext.strokeStyle = darkTheme
+                        ? "rgba(190, 215, 235, 0.16)"
+                        : "rgba(65, 61, 66, 0.24)";
+                    hexContext.lineWidth = 1;
+                    hexContext.stroke();
+                }
             }
+
+            hexContext.restore();
+
+            if (!jesterTheme && now >= nextHexTime) {
+                startRandomHex(now);
+                nextHexTime = now + 180 + Math.random() * 400;
+            }
+        }
+
+        function spawnRipple(now) {
+            if (!jesterTheme || ripples.length >= 12) return;
+
+            const margin = 100;
+
+            ripples.push({
+                x: margin + Math.random() * Math.max(1, canvasWidth - margin * 2),
+                y: margin + Math.random() * Math.max(1, canvasHeight - margin * 2),
+                started: now,
+                duration: 3000 + Math.random() * 2200,
+                maxRadius: 180 + Math.random() * 240,
+                puddleRadius: 45 + Math.random() * 65,
+                aspect: 0.62 + Math.random() * 0.75,
+                rotation: (Math.random() - 0.5) * 0.35,
+                seed: Math.random() * Math.PI * 2
+            });
+        }
+
+        function drawWaves(now, opacity) {
+            if (opacity <= 0.01) return;
+
+            const remainingRipples = [];
+
+            hexContext.save();
+            hexContext.globalAlpha *= opacity;
 
             if (jesterTheme && now >= nextRippleTime) {
                 spawnRipple(now);
-                nextRippleTime = now + 300 + Math.random() * 450;
+                nextRippleTime = now + 450 + Math.random() * 650;
             }
 
             for (const ripple of ripples) {
                 const progress = (now - ripple.started) / ripple.duration;
                 if (progress >= 1) continue;
 
-                remaining.push(ripple);
-                const radius = ripple.maxRadius * progress;
+                remainingRipples.push(ripple);
+
                 const fade = 1 - progress;
+                const pulse = 0.92 + Math.sin(now / 700 + ripple.seed) * 0.08;
+                const puddleAlpha = Math.min(1, progress * 7) * fade * 0.72;
+                const puddleRadius = ripple.puddleRadius * pulse;
 
-                for (const hex of hexagons) {
-                    const distance = Math.hypot(hex.x - ripple.x, hex.y - ripple.y);
-                    const diff = Math.abs(distance - radius);
-                    const strength = Math.exp(-(diff * diff) / (2 * ripple.width * ripple.width));
-                    if (strength < .08) continue;
+                hexContext.save();
+                hexContext.translate(ripple.x, ripple.y);
+                hexContext.rotate(ripple.rotation);
+                hexContext.scale(1, ripple.aspect);
 
-                    const intensity = Math.min(1, strength * fade * 1.5);
-                    drawHexPath(hexContext, hex.x, hex.y - intensity * 4, hex.size + intensity * 2);
-                    hexContext.save();
-                    hexContext.fillStyle = `rgba(177,216,245,${intensity * .09})`;
-                    hexContext.fill();
-                    hexContext.strokeStyle = `rgba(190,225,250,${intensity * .78})`;
-                    hexContext.lineWidth = 1 + intensity * 1.5;
-                    hexContext.shadowColor = "rgba(170,215,250,.55)";
-                    hexContext.shadowBlur = 3 + intensity * 9;
+                const gradient = hexContext.createRadialGradient(
+                    -puddleRadius * 0.18,
+                    -puddleRadius * 0.2,
+                    puddleRadius * 0.04,
+                    0,
+                    0,
+                    puddleRadius
+                );
+
+                gradient.addColorStop(0, `rgba(170, 215, 240, ${puddleAlpha * 0.16})`);
+                gradient.addColorStop(0.45, `rgba(115, 170, 205, ${puddleAlpha * 0.12})`);
+                gradient.addColorStop(0.78, `rgba(75, 125, 160, ${puddleAlpha * 0.08})`);
+                gradient.addColorStop(1, "rgba(55, 105, 140, 0)");
+
+                hexContext.beginPath();
+                hexContext.arc(0, 0, puddleRadius, 0, Math.PI * 2);
+                hexContext.fillStyle = gradient;
+                hexContext.shadowColor = "rgba(150, 205, 235, 0.2)";
+                hexContext.shadowBlur = 24;
+                hexContext.fill();
+                hexContext.shadowBlur = 0;
+
+                for (let waveIndex = 0; waveIndex < 3; waveIndex++) {
+                    const delay = waveIndex * 0.16;
+                    const waveProgress = Math.max(
+                        0,
+                        Math.min(1, (progress - delay) / (1 - delay))
+                    );
+
+                    if (waveProgress <= 0) continue;
+
+                    const radius = ripple.maxRadius * waveProgress;
+                    const waveFade = (1 - waveProgress) * fade;
+
+                    hexContext.beginPath();
+                    hexContext.arc(0, 0, radius, 0, Math.PI * 2);
+                    hexContext.strokeStyle = `rgba(185, 225, 245, ${waveFade * (0.17 - waveIndex * 0.035)})`;
+                    hexContext.lineWidth = 1.2 + (1 - waveProgress) * 1.5;
+                    hexContext.shadowColor = "rgba(155, 210, 240, 0.35)";
+                    hexContext.shadowBlur = 8;
                     hexContext.stroke();
-                    hexContext.restore();
+                    hexContext.shadowBlur = 0;
                 }
 
                 hexContext.beginPath();
-                hexContext.arc(ripple.x, ripple.y, radius, 0, Math.PI * 2);
-                hexContext.strokeStyle = `rgba(190,225,250,${fade * .26})`;
-                hexContext.lineWidth = 1.2;
+                hexContext.ellipse(
+                    -puddleRadius * 0.12,
+                    -puddleRadius * 0.2,
+                    puddleRadius * 0.48,
+                    puddleRadius * 0.12,
+                    -0.12,
+                    Math.PI * 1.08,
+                    Math.PI * 1.88
+                );
+                hexContext.strokeStyle = `rgba(220, 240, 250, ${puddleAlpha * 0.55 * 0.22})`;
+                hexContext.lineWidth = Math.max(1, puddleRadius * 0.035);
+                hexContext.shadowColor = "rgba(190, 225, 245, 0.25)";
+                hexContext.shadowBlur = 7;
                 hexContext.stroke();
+
+                hexContext.restore();
             }
 
-            ripples = remaining;
+            ripples = remainingRipples;
             hexContext.restore();
         }
 
@@ -1104,46 +1218,60 @@ function drawWaves(now, opacity) {
                 x: Math.random() * canvasWidth,
                 y: -30 - Math.random() * canvasHeight,
                 length: 20 + Math.random() * 34,
+                width: 0.9 + Math.random() * 1.3,
                 speed: 560 + Math.random() * 760,
                 drift: -55 + Math.random() * 110,
-                opacity: .22 + Math.random() * .38
+                opacity: 0.22 + Math.random() * 0.38
             };
         }
 
-        function drawRain(delta, now, opacity) {
+        function drawRain(deltaTime, now, opacity) {
             rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
 
-            if (opacity <= .01) {
+            if (opacity <= 0.01) {
                 raindrops = [];
                 return;
             }
 
-            if (jesterTheme && raindrops.length < 180 && now >= nextRainTime) {
-                for (let i = 0; i < 3 && raindrops.length < 180; i++) {
+            const maxDrops = Math.floor(180 * opacity);
+
+            if (jesterTheme && raindrops.length < maxDrops && now >= nextRainTime) {
+                for (let index = 0; index < 3 && raindrops.length < maxDrops; index++) {
                     raindrops.push(createRaindrop());
                 }
-                nextRainTime = now + 40;
+
+                nextRainTime = now + 40 + Math.random() * 45;
             }
+
+            const deltaSeconds = Math.min(deltaTime / 1000, 0.04);
 
             rainContext.save();
             rainContext.globalAlpha *= opacity;
+            rainContext.lineCap = "round";
 
-            for (let i = raindrops.length - 1; i >= 0; i--) {
-                const drop = raindrops[i];
-                const seconds = Math.min(delta / 1000, .04);
-                drop.y += drop.speed * seconds;
-                drop.x += drop.drift * seconds;
+            for (let index = raindrops.length - 1; index >= 0; index--) {
+                const drop = raindrops[index];
 
-                if (drop.y - drop.length > canvasHeight || drop.x < -60 || drop.x > canvasWidth + 60) {
-                    raindrops.splice(i, 1);
+                drop.y += drop.speed * deltaSeconds;
+                drop.x += drop.drift * deltaSeconds;
+
+                if (
+                    drop.y - drop.length > canvasHeight
+                    || drop.x < -60
+                    || drop.x > canvasWidth + 60
+                ) {
+                    raindrops.splice(index, 1);
                     continue;
                 }
 
                 rainContext.beginPath();
                 rainContext.moveTo(drop.x, drop.y);
-                rainContext.lineTo(drop.x + drop.drift * .035, drop.y - drop.length);
-                rainContext.strokeStyle = `rgba(207,226,242,${drop.opacity})`;
-                rainContext.lineWidth = 1.2;
+                rainContext.lineTo(
+                    drop.x + drop.drift * 0.035,
+                    drop.y - drop.length
+                );
+                rainContext.strokeStyle = `rgba(207, 226, 242, ${drop.opacity})`;
+                rainContext.lineWidth = drop.width;
                 rainContext.stroke();
             }
 
@@ -1151,16 +1279,19 @@ function drawWaves(now, opacity) {
         }
 
         function animate(now) {
-            const delta = previousFrameTime ? now - previousFrameTime : 16;
+            const deltaTime = previousFrameTime ? now - previousFrameTime : 16;
             previousFrameTime = now;
 
-            effectProgress += (effectTarget - effectProgress) * Math.min(1, delta / 850);
-            if (Math.abs(effectTarget - effectProgress) < .003) effectProgress = effectTarget;
+            effectProgress += (effectTarget - effectProgress) * Math.min(1, deltaTime / 850);
+
+            if (Math.abs(effectTarget - effectProgress) < 0.003) {
+                effectProgress = effectTarget;
+            }
 
             hexContext.clearRect(0, 0, canvasWidth, canvasHeight);
             drawHexes(now, 1 - effectProgress);
             drawWaves(now, effectProgress);
-            drawRain(delta, now, effectProgress);
+            drawRain(deltaTime, now, effectProgress);
 
             requestAnimationFrame(animate);
         }
@@ -1187,11 +1318,12 @@ function drawWaves(now, opacity) {
             if (error) throw error;
             if (!topics.length) return [];
 
-            const ids = topics.map((topic) => topic.id);
+            const topicIds = topics.map((topic) => topic.id);
+
             const { data: comments, error: commentsError } = await supabaseClient
                 .from("comments")
                 .select("id, topic_id, user_id, body, created_at")
-                .in("topic_id", ids)
+                .in("topic_id", topicIds)
                 .order("created_at", { ascending: true });
 
             if (commentsError) throw commentsError;
@@ -1279,7 +1411,9 @@ function drawWaves(now, opacity) {
 
                 list.innerHTML = data.length
                     ? data.map((article) => `
-                        <button class="news-card" type="button" data-action="open-news-article" data-id="${escapeHtml(article.id)}">
+                        <button class="news-card" type="button"
+                            data-action="open-news-article"
+                            data-id="${escapeHtml(article.id)}">
                             <span class="news-date">${escapeHtml(formatDate(article.published_at))}</span>
                             <h2>${escapeHtml(article.title)}</h2>
                             <p>${escapeHtml(article.excerpt)}</p>
@@ -1289,7 +1423,10 @@ function drawWaves(now, opacity) {
             } catch (error) {
                 console.error(error);
                 const list = app.querySelector(".news-list");
-                if (list) list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверь таблицу news и RLS.</div>`;
+
+                if (list) {
+                    list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверь таблицу news и RLS.</div>`;
+                }
             }
         }
 
@@ -1298,25 +1435,31 @@ function drawWaves(now, opacity) {
             setTheme(null);
             setActive("open-home");
 
-            const { data, error } = await supabaseClient
-                .from("news")
-                .select("title, content, published_at")
-                .eq("id", id)
-                .eq("published", true)
-                .maybeSingle();
+            try {
+                const { data, error } = await supabaseClient
+                    .from("news")
+                    .select("title, content, published_at")
+                    .eq("id", id)
+                    .eq("published", true)
+                    .maybeSingle();
 
-            if (error || !data) return renderHome();
+                if (error) throw error;
+                if (!data) return renderHome();
 
-            setPage(`
-                <section class="view">
-                    <button class="back-button" type="button" data-action="open-home">Назад к новостям</button>
-                    <article class="article-body" style="margin-top:18px">
-                        <span class="news-date">${escapeHtml(formatDate(data.published_at))}</span>
-                        <h2>${escapeHtml(data.title)}</h2>
-                        <p class="article-text">${escapeHtml(data.content)}</p>
-                    </article>
-                </section>
-            `);
+                setPage(`
+                    <section class="view">
+                        <button class="back-button" type="button" data-action="open-home">Назад к новостям</button>
+                        <article class="article-body" style="margin-top:18px">
+                            <span class="news-date">${escapeHtml(formatDate(data.published_at))}</span>
+                            <h2>${escapeHtml(data.title)}</h2>
+                            <p class="article-text">${escapeHtml(data.content)}</p>
+                        </article>
+                    </section>
+                `);
+            } catch (error) {
+                console.error(error);
+                setPage(`<section class="view"><div class="empty-state">Не удалось загрузить новость.</div></section>`);
+            }
         }
 
         function renderGames() {
@@ -1329,8 +1472,12 @@ function drawWaves(now, opacity) {
                     <h1 class="page-heading">Игры</h1>
                     <p class="page-intro">Выбери проект, чтобы посмотреть информацию и материалы.</p>
                     <div class="game-grid">
-                        <button class="game-tile jester" type="button" data-action="open-game" data-game="jester"><h2 class="game-tile-title">JESTER</h2></button>
-                        <button class="game-tile renovation" type="button" data-action="open-game" data-game="renovation"><h2 class="game-tile-title">RENOVATION: OLD WORLD</h2></button>
+                        <button class="game-tile jester" type="button" data-action="open-game" data-game="jester">
+                            <h2 class="game-tile-title">JESTER</h2>
+                        </button>
+                        <button class="game-tile renovation" type="button" data-action="open-game" data-game="renovation">
+                            <h2 class="game-tile-title">RENOVATION: OLD WORLD</h2>
+                        </button>
                         <div class="game-tile planned">В ПЛАНАХ</div>
                         <div class="game-tile planned">В ПЛАНАХ</div>
                     </div>
@@ -1339,6 +1486,8 @@ function drawWaves(now, opacity) {
         }
 
         function renderGame(game, category = "ОБ ИГРЕ") {
+            if (!gameSections[game]) return renderGames();
+
             state.page = "game";
             state.game = game;
             state.category = category;
@@ -1351,23 +1500,33 @@ function drawWaves(now, opacity) {
                 <section class="view">
                     <button class="back-button" type="button" data-action="open-games">Назад к играм</button>
                     <h1 class="page-heading" style="margin-top:20px">${escapeHtml(gameNames[game])}</h1>
-                    <p class="page-intro">${game === "jester" ? "Новости, главы и материалы разработки Jester." : "Новости, лор и материалы разработки Renovation: Old World."}</p>
+                    <p class="page-intro">${game === "jester"
+                        ? "Новости, главы и материалы разработки Jester."
+                        : "Новости, лор и материалы разработки Renovation: Old World."}</p>
                     <nav class="section-nav" aria-label="Разделы игры">
                         ${gameSections[game].map((name) => `
-                            <button type="button" class="${name === category ? "active" : ""}"
-                                data-action="select-game-category" data-game="${game}" data-category="${escapeHtml(name)}">${escapeHtml(name)}</button>
+                            <button type="button"
+                                class="${name === category ? "active" : ""}"
+                                data-action="select-game-category"
+                                data-game="${game}"
+                                data-category="${escapeHtml(name)}">${escapeHtml(name)}</button>
                         `).join("")}
                     </nav>
                     <h2>${escapeHtml(category)}</h2>
                     <div class="news-list">
                         ${articles.map((article, index) => `
-                            <button class="news-card" type="button" data-action="open-game-article"
-                                data-game="${game}" data-category="${escapeHtml(category)}" data-index="${index}">
-                                <h2>${escapeHtml(article[0])}</h2><p>${escapeHtml(article[1])}</p>
+                            <button class="news-card" type="button"
+                                data-action="open-game-article"
+                                data-game="${game}"
+                                data-category="${escapeHtml(category)}"
+                                data-index="${index}">
+                                <h2>${escapeHtml(article[0])}</h2>
+                                <p>${escapeHtml(article[1])}</p>
                             </button>
                         `).join("") || `<div class="empty-state">Пока здесь нет материалов.</div>`}
                     </div>
-                    <button class="discussion-button" type="button" data-action="open-game-discussion" data-game="${game}">ОБСУЖДЕНИЕ ИГРЫ</button>
+                    <button class="discussion-button" type="button"
+                        data-action="open-game-discussion" data-game="${game}">ОБСУЖДЕНИЕ ИГРЫ</button>
                 </section>
             `);
         }
@@ -1382,7 +1541,10 @@ function drawWaves(now, opacity) {
 
             setPage(`
                 <section class="view">
-                    <button class="back-button" type="button" data-action="back-game-category" data-game="${game}" data-category="${escapeHtml(category)}">Назад к списку</button>
+                    <button class="back-button" type="button"
+                        data-action="back-game-category"
+                        data-game="${game}"
+                        data-category="${escapeHtml(category)}">Назад к списку</button>
                     <article class="article-body" style="margin-top:18px">
                         <h2>${escapeHtml(article[0])}</h2>
                         <p class="article-text">${escapeHtml(article[1])}</p>
@@ -1405,7 +1567,9 @@ function drawWaves(now, opacity) {
                 <div class="topic-list">
                     ${topics.length ? topics.map((topic) => `
                         <button class="topic-card" type="button" data-action="open-topic"
-                            data-id="${escapeHtml(topic.id)}" data-game="${game}" data-overview="${overview}">
+                            data-id="${escapeHtml(topic.id)}"
+                            data-game="${game}"
+                            data-overview="${overview}">
                             <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
                             <h2>${escapeHtml(topic.title)}</h2>
                             <div class="topic-meta"><span>Комментариев: ${topic.messages.length}</span></div>
@@ -1454,11 +1618,15 @@ function drawWaves(now, opacity) {
                     <div class="discussion-games">
                         ${["jester", "renovation"].map((game) => {
                             const open = expanded === game;
+
                             return `
                                 <section class="discussion-game-panel">
-                                    <button class="discussion-game-toggle" type="button" data-action="toggle-discussion-game"
-                                        data-game="${game}" aria-expanded="${open}">
-                                        <span>${escapeHtml(gameNames[game])}</span><span class="accordion-arrow">▼</span>
+                                    <button class="discussion-game-toggle" type="button"
+                                        data-action="toggle-discussion-game"
+                                        data-game="${game}"
+                                        aria-expanded="${open}">
+                                        <span>${escapeHtml(gameNames[game])}</span>
+                                        <span class="accordion-arrow">▼</span>
                                     </button>
                                     <div class="discussion-game-content" ${open ? "" : "hidden"}>
                                         ${open ? topicsMarkup(game, topics, true) : ""}
@@ -1482,6 +1650,7 @@ function drawWaves(now, opacity) {
 
             try {
                 const topics = await fetchTopics(game);
+
                 setPage(`
                     <section class="view">
                         <button class="back-button" type="button" data-action="back-game" data-game="${game}">Назад к игре</button>
@@ -1511,13 +1680,15 @@ function drawWaves(now, opacity) {
 
                 setPage(`
                     <section class="view">
-                        <button class="back-button" type="button" data-action="back-discussion-list"
-                            data-game="${game}" data-overview="${fromOverview}">Назад к темам</button>
+                        <button class="back-button" type="button"
+                            data-action="back-discussion-list"
+                            data-game="${game}"
+                            data-overview="${fromOverview}">Назад к темам</button>
                         <article class="discussion-box" style="margin-top:18px">
                             <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
                             <h1 class="page-heading" style="margin-top:10px">${escapeHtml(topic.title)}</h1>
                             <div class="messages">
-                                ${topic.messages.map((message) => `
+                                ${topic.messages.length ? topic.messages.map((message) => `
                                     <div class="comment">
                                         <span class="comment-avatar">${avatarMarkup(
                                             message.profile?.avatar_url,
@@ -1529,7 +1700,7 @@ function drawWaves(now, opacity) {
                                         <strong class="comment-author">${escapeHtml(message.author)}</strong>
                                         <p class="comment-text">${escapeHtml(message.text)}</p>
                                     </div>
-                                `).join("")}
+                                `).join("") : `<p class="muted">Сообщений пока нет.</p>`}
                             </div>
                             <form class="discussion-form" id="reply-form">
                                 <textarea class="text-area" name="message" maxlength="3000" placeholder="Напишите комментарий" required></textarea>
@@ -1540,7 +1711,7 @@ function drawWaves(now, opacity) {
                 `);
             } catch (error) {
                 console.error(error);
-                setPage(`<section class="view"><div class="empty-state">Не удалось загрузить обсуждение. Проверь доступы и RPC-функцию get_public_profiles.</div></section>`);
+                setPage(`<section class="view"><div class="empty-state">Не удалось загрузить обсуждение. Проверь доступы и RPC get_public_profiles.</div></section>`);
             }
         }
 
@@ -1556,7 +1727,9 @@ function drawWaves(now, opacity) {
                     <h1 class="page-heading">${authMode === "register" ? "Регистрация" : "Вход"}</h1>
                     <article class="article-body">
                         <form class="discussion-form" id="auth-form">
-                            ${authMode === "register" ? `<input class="text-input" name="username" maxlength="40" placeholder="Имя пользователя" required>` : ""}
+                            ${authMode === "register"
+                                ? `<input class="text-input" name="username" maxlength="40" placeholder="Имя пользователя" required>`
+                                : ""}
                             <input class="text-input" name="email" type="email" autocomplete="email" placeholder="Электронная почта" required>
                             <input class="text-input" name="password" type="password" minlength="6"
                                 autocomplete="${authMode === "register" ? "new-password" : "current-password"}"
@@ -1624,16 +1797,20 @@ function drawWaves(now, opacity) {
                 if (ownTopicsError) throw ownTopicsError;
 
                 const activity = new Map();
-                for (const topic of ownTopics) activity.set(topic.id, topic.created_at);
+
+                for (const topic of ownTopics) {
+                    activity.set(topic.id, topic.created_at);
+                }
 
                 for (const comment of ownComments) {
                     const previous = activity.get(comment.topic_id);
+
                     if (!previous || new Date(comment.created_at) > new Date(previous)) {
                         activity.set(comment.topic_id, comment.created_at);
                     }
                 }
 
-                let recent = [];
+                let recentTopics = [];
                 const recentIds = [...activity.keys()];
 
                 if (recentIds.length) {
@@ -1644,9 +1821,9 @@ function drawWaves(now, opacity) {
 
                     if (error) throw error;
 
-                    recent = data
+                    recentTopics = data
                         .map((topic) => ({ ...topic, activityAt: activity.get(topic.id) }))
-                        .sort((a, b) => new Date(b.activityAt) - new Date(a.activityAt))
+                        .sort((first, second) => new Date(second.activityAt) - new Date(first.activityAt))
                         .slice(0, 5);
                 }
 
@@ -1657,7 +1834,9 @@ function drawWaves(now, opacity) {
                 const incoming = friendRows.filter((friend) =>
                     friend.request_status === "pending" && friend.incoming
                 );
-                const onlineFriends = friends.filter((friend) => onlineUserIds.has(friend.friend_id)).length;
+                const onlineFriends = friends.filter((friend) =>
+                    onlineUserIds.has(friend.friend_id)
+                ).length;
                 const level = 1 + Math.floor((count || 0) / 10);
 
                 setPage(`
@@ -1671,10 +1850,12 @@ function drawWaves(now, opacity) {
                                             ${avatarMarkup(selectedAvatarUrl, username, avatarZoom, avatarX, avatarY)}
                                         </div>
 
-                                        <div class="avatar-choices" aria-label="Аватары">
+                                        <div class="avatar-choices" aria-label="Предустановленные аватары">
                                             ${avatarPresets.map((preset, index) => `
                                                 <button class="avatar-choice ${selectedAvatarUrl === preset.url ? "selected" : ""}"
-                                                    type="button" data-avatar-index="${index}" title="${escapeHtml(preset.name)}"
+                                                    type="button"
+                                                    data-avatar-index="${index}"
+                                                    title="${escapeHtml(preset.name)}"
                                                     aria-label="Выбрать аватар ${escapeHtml(preset.name)}">
                                                     <img src="${preset.url}" alt="${escapeHtml(preset.name)}">
                                                 </button>
@@ -1686,9 +1867,11 @@ function drawWaves(now, opacity) {
                                         <input class="text-input" id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
 
                                         <label for="avatar-zoom">Приближение</label>
-                                        <input id="avatar-zoom" type="range" min="1" max="2.5" step=".05" value="${avatarZoom}">
+                                        <input id="avatar-zoom" type="range" min="1" max="2.5" step="0.05" value="${avatarZoom}">
+
                                         <label for="avatar-x">Позиция по горизонтали</label>
                                         <input id="avatar-x" type="range" min="-50" max="50" step="1" value="${avatarX}">
+
                                         <label for="avatar-y">Позиция по вертикали</label>
                                         <input id="avatar-y" type="range" min="-50" max="50" step="1" value="${avatarY}">
                                     </div>
@@ -1703,8 +1886,8 @@ function drawWaves(now, opacity) {
                                             maxlength="40" value="${escapeHtml(username)}" required>
 
                                         <label for="profile-bio">О себе</label>
-                                        <textarea class="text-area" id="profile-bio" name="bio" maxlength="500"
-                                            placeholder="Кратко расскажи о себе">${escapeHtml(profile?.bio || "")}</textarea>
+                                        <textarea class="text-area" id="profile-bio" name="bio"
+                                            maxlength="500" placeholder="Кратко расскажи о себе">${escapeHtml(profile?.bio || "")}</textarea>
                                     </div>
                                 </div>
 
@@ -1735,6 +1918,7 @@ function drawWaves(now, opacity) {
                                 <h3>Список друзей</h3>
                                 ${friends.length ? friends.map((friend) => {
                                     const online = onlineUserIds.has(friend.friend_id);
+
                                     return `
                                         <div class="friend-row">
                                             <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
@@ -1749,9 +1933,12 @@ function drawWaves(now, opacity) {
 
                             <section>
                                 <h2>Участие в недавних обсуждениях</h2>
-                                ${recent.length ? recent.map((topic) => `
-                                    <button class="profile-activity" type="button" data-action="open-topic"
-                                        data-id="${escapeHtml(topic.id)}" data-game="${escapeHtml(topic.game)}" data-overview="false">
+                                ${recentTopics.length ? recentTopics.map((topic) => `
+                                    <button class="profile-activity" type="button"
+                                        data-action="open-topic"
+                                        data-id="${escapeHtml(topic.id)}"
+                                        data-game="${escapeHtml(topic.game)}"
+                                        data-overview="false">
                                         ${escapeHtml(topic.title)}
                                         <small>${escapeHtml(gameNames[topic.game] || topic.game)} · ${escapeHtml(formatDate(topic.activityAt))}</small>
                                     </button>
@@ -1764,7 +1951,12 @@ function drawWaves(now, opacity) {
                 `);
             } catch (error) {
                 console.error(error);
-                setPage(`<section class="view"><h1 class="page-heading">Профиль</h1><div class="empty-state">Не удалось загрузить профиль. Проверь структуру таблиц и RPC-функции Supabase.</div></section>`);
+                setPage(`
+                    <section class="view">
+                        <h1 class="page-heading">Профиль</h1>
+                        <div class="empty-state">Не удалось загрузить профиль. Проверь структуру таблиц и RPC-функцию get_friend_data.</div>
+                    </section>
+                `);
             }
         }
 
@@ -1772,6 +1964,7 @@ function drawWaves(now, opacity) {
             state.page = "cooperation";
             setTheme(null);
             setActive("open-cooperation");
+
             setPage(`
                 <section class="view">
                     <h1 class="page-heading">Сотрудничество</h1>
@@ -1820,56 +2013,17 @@ function drawWaves(now, opacity) {
                 canvas.height = Math.max(1, Math.round(image.height * scale));
                 canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
 
-                return canvas.toDataURL("image/jpeg", .78);
+                return canvas.toDataURL("image/jpeg", 0.78);
             } finally {
                 URL.revokeObjectURL(objectUrl);
             }
         }
 
-        async function refreshCurrentView() {
-            if (state.page === "home") await renderHome();
-            else if (state.page === "discussions") await renderDiscussions(state.expandedGame);
-            else if (state.page === "game-discussions") await renderGameDiscussions(state.discussionScope);
-            else if (state.page === "topic" && state.topicId) {
-                await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
-            } else if (state.page === "profile") await renderProfile();
-        }
-
-        function startPresence() {
-            if (!currentUser) return;
-
-            if (presenceChannel) supabaseClient.removeChannel(presenceChannel);
-
-            presenceChannel = supabaseClient
-                .channel("time-to-game-presence", {
-                    config: { presence: { key: currentUser.id } }
-                })
-                .on("presence", { event: "sync" }, () => {
-                    const presence = presenceChannel.presenceState();
-                    onlineUserIds = new Set(
-                        Object.values(presence)
-                            .flat()
-                            .map((entry) => entry.user_id)
-                            .filter(Boolean)
-                    );
-
-                    if (state.page === "profile") renderProfile();
-                })
-                .subscribe(async (status) => {
-                    if (status === "SUBSCRIBED") {
-                        await presenceChannel.track({
-                            user_id: currentUser.id,
-                            online_at: new Date().toISOString()
-                        });
-                    }
-                });
-        }
-
         async function handleClick(event) {
-            const preset = event.target.closest("[data-avatar-index]");
+            const presetButton = event.target.closest("[data-avatar-index]");
 
-            if (preset) {
-                const index = Number(preset.dataset.avatarIndex);
+            if (presetButton) {
+                const index = Number(presetButton.dataset.avatarIndex);
                 selectedAvatarUrl = avatarPresets[index].url;
 
                 document.querySelectorAll(".avatar-choice").forEach((button, buttonIndex) => {
@@ -1880,17 +2034,23 @@ function drawWaves(now, opacity) {
                 return;
             }
 
-            const accept = event.target.closest("[data-accept]");
-            const reject = event.target.closest("[data-reject]");
+            const acceptButton = event.target.closest("[data-accept]");
+            const rejectButton = event.target.closest("[data-reject]");
 
-            if (accept || reject) {
+            if (acceptButton || rejectButton) {
                 const { error } = await supabaseClient.rpc("respond_friend_request", {
-                    p_request_id: accept ? accept.dataset.accept : reject.dataset.reject,
-                    p_accept: Boolean(accept)
+                    p_request_id: acceptButton
+                        ? acceptButton.dataset.accept
+                        : rejectButton.dataset.reject,
+                    p_accept: Boolean(acceptButton)
                 });
 
-                if (error) alert(error.message);
-                else await renderProfile();
+                if (error) {
+                    alert(error.message);
+                } else {
+                    await renderProfile();
+                }
+
                 return;
             }
 
@@ -1900,13 +2060,18 @@ function drawWaves(now, opacity) {
             event.preventDefault();
             const action = button.dataset.action;
 
-            if (action === "open-home") await renderHome();
-            else if (action === "open-games") renderGames();
-            else if (action === "open-discussions") await renderDiscussions();
-            else if (action === "open-cooperation") renderCooperation();
-            else if (action === "open-auth") {
-                if (currentUser) await renderProfile();
-                else {
+            if (action === "open-home") {
+                await renderHome();
+            } else if (action === "open-games") {
+                renderGames();
+            } else if (action === "open-discussions") {
+                await renderDiscussions();
+            } else if (action === "open-cooperation") {
+                renderCooperation();
+            } else if (action === "open-auth") {
+                if (currentUser) {
+                    await renderProfile();
+                } else {
                     authMode = "register";
                     await renderAuth();
                 }
@@ -1915,6 +2080,7 @@ function drawWaves(now, opacity) {
                 await renderAuth();
             } else if (action === "logout") {
                 const { error } = await supabaseClient.auth.signOut();
+
                 if (error) alert(error.message);
                 else location.reload();
             } else if (action === "open-news-article") {
@@ -1946,8 +2112,11 @@ function drawWaves(now, opacity) {
                     button.dataset.overview === "true"
                 );
             } else if (action === "back-discussion-list") {
-                if (button.dataset.overview === "true") await renderDiscussions(button.dataset.game);
-                else await renderGameDiscussions(button.dataset.game);
+                if (button.dataset.overview === "true") {
+                    await renderDiscussions(button.dataset.game);
+                } else {
+                    await renderGameDiscussions(button.dataset.game);
+                }
             }
         }
 
@@ -1962,7 +2131,9 @@ function drawWaves(now, opacity) {
             if (event.target.id === "avatar-file") {
                 try {
                     selectedAvatarUrl = await uploadAvatar(event.target.files[0]);
-                    document.querySelectorAll(".avatar-choice").forEach((button) => button.classList.remove("selected"));
+                    document.querySelectorAll(".avatar-choice").forEach((button) => {
+                        button.classList.remove("selected");
+                    });
                     updateAvatarPreview();
                 } catch (error) {
                     alert(error.message || "Не удалось обработать изображение.");
@@ -2022,7 +2193,11 @@ function drawWaves(now, opacity) {
                             message.textContent = "Аккаунт создан. Проверь почту, подтверди адрес и затем войди.";
                         }
                     } else {
-                        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                        const { error } = await supabaseClient.auth.signInWithPassword({
+                            email,
+                            password
+                        });
+
                         if (error) throw error;
                         location.reload();
                     }
@@ -2076,6 +2251,7 @@ function drawWaves(now, opacity) {
 
                     if (error) throw error;
                     if (message) message.textContent = "Заявка отправлена.";
+                    form.reset();
                     await renderProfile();
                 } catch (error) {
                     if (message) message.textContent = error.message || "Не удалось отправить заявку.";
@@ -2086,7 +2262,11 @@ function drawWaves(now, opacity) {
 
             if (form.matches(".discussion-form[data-form-game]")) {
                 event.preventDefault();
-                if (!currentUser) return renderAuth();
+
+                if (!currentUser) {
+                    await renderAuth();
+                    return;
+                }
 
                 const values = new FormData(form);
                 const game = form.dataset.formGame;
@@ -2125,7 +2305,11 @@ function drawWaves(now, opacity) {
 
             if (form.id === "reply-form") {
                 event.preventDefault();
-                if (!currentUser) return renderAuth();
+
+                if (!currentUser) {
+                    await renderAuth();
+                    return;
+                }
 
                 try {
                     const { error } = await supabaseClient
@@ -2137,7 +2321,12 @@ function drawWaves(now, opacity) {
                         });
 
                     if (error) throw error;
-                    await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
+
+                    await renderTopic(
+                        state.topicId,
+                        state.discussionScope,
+                        state.topicFromOverview
+                    );
                 } catch (error) {
                     console.error(error);
                     alert(error.message || "Не удалось отправить комментарий.");
@@ -2145,10 +2334,30 @@ function drawWaves(now, opacity) {
             }
         });
 
+        async function refreshCurrentView() {
+            if (state.page === "home") {
+                await renderHome();
+            } else if (state.page === "discussions") {
+                await renderDiscussions(state.expandedGame);
+            } else if (state.page === "game-discussions") {
+                await renderGameDiscussions(state.discussionScope);
+            } else if (state.page === "topic" && state.topicId) {
+                await renderTopic(
+                    state.topicId,
+                    state.discussionScope,
+                    state.topicFromOverview
+                );
+            } else if (state.page === "profile") {
+                await renderProfile();
+            }
+        }
+
         function startPresence() {
             if (!currentUser) return;
 
-            if (presenceChannel) supabaseClient.removeChannel(presenceChannel);
+            if (presenceChannel) {
+                supabaseClient.removeChannel(presenceChannel);
+            }
 
             presenceChannel = supabaseClient
                 .channel("time-to-game-presence", {
@@ -2156,6 +2365,7 @@ function drawWaves(now, opacity) {
                 })
                 .on("presence", { event: "sync" }, () => {
                     const presence = presenceChannel.presenceState();
+
                     onlineUserIds = new Set(
                         Object.values(presence)
                             .flat()
@@ -2176,36 +2386,58 @@ function drawWaves(now, opacity) {
         }
 
         function startRealtime() {
-            supabaseClient
+            if (realtimeChannel) {
+                supabaseClient.removeChannel(realtimeChannel);
+            }
+
+            realtimeChannel = supabaseClient
                 .channel("time-to-game-updates")
-                .on("postgres_changes", { event: "*", schema: "public", table: "topics" }, () => {
-                    refreshCurrentView();
-                })
-                .on("postgres_changes", { event: "*", schema: "public", table: "comments" }, () => {
-                    refreshCurrentView();
-                })
-                .on("postgres_changes", { event: "*", schema: "public", table: "news" }, () => {
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "topics"
+                }, () => refreshCurrentView())
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "comments"
+                }, () => refreshCurrentView())
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "news"
+                }, () => {
                     if (state.page === "home") renderHome();
                 })
                 .subscribe();
         }
 
+        window.addEventListener("resize", resizeCanvases);
+
+        window.addEventListener("scroll", () => {
+            siteHeader.classList.toggle("compact", window.scrollY > 60);
+        }, { passive: true });
+
         supabaseClient.auth.onAuthStateChange((_event, session) => {
             currentUser = session?.user || null;
             updateAuthButton();
 
-            if (currentUser) startPresence();
+            if (currentUser) {
+                startPresence();
+            } else if (presenceChannel) {
+                supabaseClient.removeChannel(presenceChannel);
+                presenceChannel = null;
+                onlineUserIds = new Set();
+            }
 
             window.setTimeout(() => {
-                if (state.page === "profile" && currentUser) renderProfile();
-                else if (state.page === "discussions" && !currentUser) renderDiscussions();
+                if (state.page === "profile" && currentUser) {
+                    renderProfile();
+                } else if (state.page === "discussions" && !currentUser) {
+                    renderDiscussions();
+                }
             }, 0);
         });
-
-        window.addEventListener("resize", resizeCanvases);
-        window.addEventListener("scroll", () => {
-            siteHeader.classList.toggle("compact", window.scrollY > 60);
-        }, { passive: true });
 
         async function initialize() {
             resizeCanvases();
