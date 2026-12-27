@@ -694,10 +694,9 @@
     <main id="app"></main>
     <footer class="site-footer">TIME TO GAME</footer>
 
-    <script type="module">
-        import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-        const supabaseClient = createClient(
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script>
+        const supabaseClient = window.supabase.createClient(
             "https://xllhnlpahqukrlafxqjd.supabase.co",
             "sb_publishable_jI6BqluJZPtuWNPWSlXAhA_63lYd9k3"
         );
