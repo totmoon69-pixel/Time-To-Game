@@ -15,10 +15,10 @@
             --border: #dedce0;
             --page-bg: #fff;
             --panel-bg: rgba(255, 255, 255, 0.94);
-            --header-bg: rgba(255, 255, 255, 0.86);
+            --header-bg: rgba(255, 255, 255, 0.82);
             --accent: #29252a;
-            --header-height: 300px;
-            --compact-header-height: 118px;
+            --header-height: 350px;
+            --compact-header-height: 138px;
         }
 
         * {
@@ -36,6 +36,8 @@
         }
 
         body {
+            position: relative;
+            isolation: isolate;
             min-height: 100vh;
             margin: 0;
             color: var(--text);
@@ -54,13 +56,38 @@
             --muted: #aebdca;
             --border: rgba(190, 215, 235, 0.22);
             --page-bg: #080d13;
-            --panel-bg: rgba(15, 22, 30, 0.96);
-            --header-bg: rgba(8, 13, 19, 0.9);
+            --panel-bg: rgba(15, 22, 30, 0.95);
+            --header-bg: rgba(8, 13, 19, 0.82);
             --accent: #354d60;
             background:
                 radial-gradient(circle at 15% 20%, rgba(40, 65, 85, 0.22), transparent 32%),
                 radial-gradient(circle at 85% 70%, rgba(28, 43, 57, 0.3), transparent 34%),
                 var(--page-bg);
+        }
+
+        #hex-background,
+        #rain-background {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #hex-background {
+            z-index: 0;
+        }
+
+        #rain-background {
+            z-index: 1;
+        }
+
+        .site-header,
+        .header-spacer,
+        main,
+        .site-footer {
+            position: relative;
+            z-index: 2;
         }
 
         button,
@@ -84,29 +111,30 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 10px;
             padding: 14px;
             background: var(--header-bg);
             border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(10px);
-            transition: height 0.3s ease, background 0.3s ease;
+            backdrop-filter: blur(8px);
+            transition: height 0.35s ease, background 0.4s ease;
         }
 
         .site-header.compact {
             height: var(--compact-header-height);
-            gap: 5px;
-            padding: 5px 10px;
+            gap: 4px;
+            padding: 5px 8px;
             box-shadow: 0 4px 18px rgba(30, 20, 25, 0.12);
         }
 
         .logo-link {
             display: grid;
+            flex: 0 1 auto;
             place-items: center;
             width: min(360px, 78vw);
             height: 215px;
             overflow: hidden;
             background: #fff;
-            transition: width 0.3s ease, height 0.3s ease;
+            transition: width 0.35s ease, height 0.35s ease;
         }
 
         .logo-link img {
@@ -117,6 +145,7 @@
         }
 
         .site-header.compact .logo-link {
+            flex: 0 0 auto;
             width: 100px;
             height: 58px;
         }
@@ -161,8 +190,8 @@
         .site-header.compact .main-nav button {
             min-width: 0;
             min-height: 34px;
-            padding: 5px 9px;
-            font-size: 11px;
+            padding: 5px 8px;
+            font-size: 10px;
         }
 
         .main-nav button:hover,
@@ -181,22 +210,21 @@
         }
 
         main {
-            position: relative;
-            z-index: 2;
             width: min(1100px, calc(100% - 32px));
             min-height: 65vh;
-            margin: 34px auto 70px;
+            margin: 36px auto 70px;
         }
 
         .view {
-            animation: appear 0.22s ease;
+            animation: appear 0.24s ease;
         }
 
         @keyframes appear {
             from {
                 opacity: 0;
-                transform: translateY(7px);
+                transform: translateY(8px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -279,7 +307,7 @@
         }
 
         .game-tile {
-            min-height: 230px;
+            min-height: 250px;
             display: flex;
             align-items: flex-end;
             padding: 22px;
@@ -292,7 +320,7 @@
             border-radius: 10px;
             cursor: pointer;
             text-align: left;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.25s ease;
         }
 
         .game-tile:hover {
@@ -318,9 +346,9 @@
             background: #111;
             color: #ccc;
             cursor: default;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.1em;
         }
 
         .game-tile.planned:hover {
@@ -467,8 +495,7 @@
             white-space: pre-line;
         }
 
-        .empty-state,
-        .status-message {
+        .empty-state {
             padding: 18px;
             color: var(--muted);
             background: var(--panel-bg);
@@ -477,8 +504,6 @@
         }
 
         .site-footer {
-            position: relative;
-            z-index: 2;
             padding: 24px 16px;
             color: var(--muted);
             text-align: center;
@@ -486,20 +511,182 @@
             border-top: 1px solid var(--border);
         }
 
+        .profile-drawer-toggle {
+            position: fixed;
+            z-index: 42;
+            top: 50%;
+            left: 0;
+            padding: 14px 9px;
+            color: var(--text);
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-left: 0;
+            border-radius: 0 9px 9px 0;
+            cursor: pointer;
+            writing-mode: vertical-rl;
+            transform: translateY(-50%);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+        }
+
+        .profile-drawer-toggle:hover {
+            transform: translateY(-50%);
+        }
+
+        .profile-overlay {
+            position: fixed;
+            z-index: 40;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.42);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s, visibility 0.25s;
+        }
+
+        .profile-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .profile-drawer {
+            position: fixed;
+            z-index: 41;
+            inset: 0 auto 0 0;
+            width: min(370px, 88vw);
+            padding: 24px 20px;
+            overflow-y: auto;
+            color: var(--text);
+            background: var(--panel-bg);
+            border-right: 1px solid var(--border);
+            box-shadow: 8px 0 32px rgba(0, 0, 0, 0.2);
+            transform: translateX(-105%);
+            transition: transform 0.28s ease;
+            backdrop-filter: blur(12px);
+        }
+
+        .profile-drawer.open {
+            transform: translateX(0);
+        }
+
+        .profile-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .profile-drawer-header h2 {
+            margin: 0;
+            font-family: Georgia, serif;
+        }
+
+        .profile-close {
+            min-width: 40px;
+            min-height: 40px;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        .profile-summary {
+            display: grid;
+            justify-items: center;
+            gap: 8px;
+            padding: 20px 12px;
+            background: rgba(127, 127, 127, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .profile-avatar,
+        .profile-avatar-fallback {
+            width: 92px;
+            height: 92px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-avatar-fallback {
+            display: grid;
+            place-items: center;
+            color: var(--text);
+            background: rgba(127, 127, 127, 0.16);
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .profile-name {
+            margin: 2px 0 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .profile-level {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .profile-section {
+            margin-top: 22px;
+        }
+
+        .profile-section h3 {
+            margin: 0 0 10px;
+            font-family: Georgia, serif;
+        }
+
+        .profile-bio {
+            color: var(--muted);
+            white-space: pre-line;
+        }
+
+        .profile-recent-topic {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 11px 12px;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .profile-recent-topic:hover {
+            background: rgba(127, 127, 127, 0.12);
+        }
+
+        .profile-recent-topic small {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+        }
+
         @media (max-width: 700px) {
             :root {
-                --header-height: 280px;
-                --compact-header-height: 112px;
+                --header-height: 350px;
+                --compact-header-height: 138px;
+            }
+
+            .site-header.compact {
+                gap: 4px;
+                padding: 5px 6px;
             }
 
             .logo-link {
-                width: min(330px, 84vw);
-                height: 190px;
+                width: min(360px, 84vw);
+                height: 205px;
             }
 
             .site-header.compact .logo-link {
-                width: 90px;
-                height: 52px;
+                width: 100px;
+                height: 58px;
             }
 
             .main-nav {
@@ -508,14 +695,15 @@
 
             .main-nav button {
                 min-width: 0;
-                min-height: 38px;
+                min-height: 40px;
                 padding: 7px 9px;
                 font-size: 11px;
             }
 
             .site-header.compact .main-nav button {
-                padding: 5px 7px;
-                font-size: 10px;
+                min-height: 36px;
+                padding: 5px 6px;
+                font-size: 9px;
             }
 
             .game-grid {
@@ -523,7 +711,7 @@
             }
 
             .game-tile {
-                min-height: 200px;
+                min-height: 210px;
             }
 
             .section-nav {
@@ -553,6 +741,9 @@
     </style>
 </head>
 <body>
+    <canvas id="hex-background" aria-hidden="true"></canvas>
+    <canvas id="rain-background" aria-hidden="true"></canvas>
+
     <header class="site-header" id="site-header">
         <a class="logo-link" href="#" data-action="open-home" aria-label="TIME TO GAME — на главную">
             <img
@@ -570,6 +761,26 @@
     </header>
 
     <div class="header-spacer"></div>
+
+    <button class="profile-drawer-toggle" id="profile-drawer-toggle"
+        type="button" aria-controls="profile-drawer" aria-expanded="false">
+        ПРОФИЛЬ
+    </button>
+
+    <div class="profile-overlay" id="profile-overlay"></div>
+
+    <aside class="profile-drawer" id="profile-drawer"
+        aria-label="Профиль пользователя" aria-hidden="true">
+        <div class="profile-drawer-header">
+            <h2>Профиль</h2>
+            <button class="profile-close" id="profile-close" type="button"
+                aria-label="Закрыть профиль">×</button>
+        </div>
+        <div id="profile-drawer-content">
+            <div class="empty-state">Загрузка профиля...</div>
+        </div>
+    </aside>
+
     <main id="app"></main>
     <footer class="site-footer">TIME TO GAME</footer>
 
@@ -581,8 +792,26 @@
             "sb_publishable_jI6BqluJZPtuWNPWSlXAhA_63lYd9k3"
         );
 
+        const hexCanvas = document.getElementById("hex-background");
+        const hexContext = hexCanvas.getContext("2d");
+        const rainCanvas = document.getElementById("rain-background");
+        const rainContext = rainCanvas.getContext("2d");
         const siteHeader = document.getElementById("site-header");
         const app = document.getElementById("app");
+
+        let canvasWidth = 0;
+        let canvasHeight = 0;
+        let pixelRatio = 1;
+        let hexagons = [];
+        let ripples = [];
+        let raindrops = [];
+        let nextLegacyHexTime = 0;
+        let nextRippleTime = 0;
+        let nextRainTime = 0;
+        let previousFrameTime = 0;
+        let jesterEffectProgress = 0;
+        let jesterEffectTarget = 0;
+        let requestedJesterTheme = false;
 
         const gameSections = {
             jester: ["ОБ ИГРЕ", "ПЕРВАЯ ГЛАВА", "ВТОРАЯ ГЛАВА", "ТРЕТЬЯ ГЛАВА", "ЧЕТВЁРТАЯ ГЛАВА", "ПЯТАЯ ГЛАВА"],
@@ -597,42 +826,48 @@
         const gameArticleData = {
             jester: {
                 "ОБ ИГРЕ": [
-                    ["jester-about", "Об игре Jester", "Краткое знакомство с игрой и её историей.", "Здесь можно рассказать о жанре, сюжете, главных персонажах и особенностях проекта."]
+                    ["jester-about", "Об игре Jester", "Краткое знакомство с игрой и её историей.", "Это тестовое описание игры Jester. Здесь можно рассказать о жанре, сюжете, главных персонажах и особенностях проекта."]
                 ],
                 "ПЕРВАЯ ГЛАВА": [
-                    ["jester-chapter-one", "Первая глава: начало истории", "Знакомство с главным героем и завязкой сюжета.", "Здесь можно рассказать, где начинается первая глава и с какими событиями сталкивается герой."]
+                    ["jester-chapter-one-intro", "Первая глава: начало истории", "Знакомство с главным героем и завязкой сюжета.", "Здесь можно рассказать, где начинается первая глава и что запускает историю."],
+                    ["jester-chapter-one-art", "Новые концепты первой главы", "Наброски локаций и персонажей.", "Здесь можно описать, как создавались концепты, какие варианты рассматривались и что изменилось."],
+                    ["jester-chapter-one-progress", "Дневник разработки первой главы", "Короткий отчёт о проделанной работе.", "Здесь можно рассказать о сценах, диалогах, спрайтах и других результатах."]
                 ],
                 "ВТОРАЯ ГЛАВА": [
-                    ["jester-chapter-two", "Работа над второй главой", "Новости и планы по следующей главе.", "Здесь можно опубликовать новости разработки второй главы."]
+                    ["jester-chapter-two-news", "Работа над второй главой", "Первые новости и планы.", "Здесь можно рассказать о текущих задачах и планах."],
+                    ["jester-chapter-two-location", "Новая локация", "Описание места действия второй главы.", "Здесь можно рассказать об атмосфере и роли локации."]
                 ],
                 "ТРЕТЬЯ ГЛАВА": [
-                    ["jester-chapter-three", "Планы на третью главу", "Заметка о будущей главе.", "Здесь можно рассказать о планах на третью главу."]
+                    ["jester-chapter-three", "Планы на третью главу", "Заметка о будущей главе.", "Здесь можно опубликовать планы на третью главу."]
                 ],
                 "ЧЕТВЁРТАЯ ГЛАВА": [
-                    ["jester-chapter-four", "Заметки к четвёртой главе", "Материалы разработки.", "Здесь можно разместить заметки к четвёртой главе."]
+                    ["jester-chapter-four", "Заметки к четвёртой главе", "Пример публикации.", "Здесь можно разместить заметки к четвёртой главе."]
                 ],
                 "ПЯТАЯ ГЛАВА": [
-                    ["jester-chapter-five", "Черновой план пятой главы", "Планы разработки.", "Здесь можно разместить черновой план пятой главы."]
+                    ["jester-chapter-five", "Черновой план пятой главы", "Примерная заметка.", "Здесь можно разместить черновой план пятой главы."]
                 ]
             },
             renovation: {
                 "ОБ ИГРЕ": [
-                    ["renovation-about", "Об игре Renovation: Old World", "Краткое знакомство с проектом.", "Здесь можно рассказать об идее игры, её жанре и главных особенностях."]
+                    ["renovation-about", "Об игре Renovation: Old World", "Краткое знакомство с проектом.", "Здесь можно рассказать об идее игры, её жанре и особенностях."]
                 ],
                 "ЛОР": [
-                    ["renovation-lore", "История Старого мира", "Введение в историю игрового мира.", "Здесь можно описать события прошлого и то, как они повлияли на мир игры."]
+                    ["renovation-lore-world", "История Старого мира", "Введение в историю игрового мира.", "Здесь можно описать события прошлого и их влияние на мир игры."],
+                    ["renovation-lore-factions", "Почему появились фракции", "История возникновения противостоящих групп.", "Здесь можно рассказать, как появились фракции и почему между ними возник конфликт."]
                 ],
                 "МЕХАНИКИ": [
-                    ["renovation-mechanics", "Игровые механики", "Описание игровых систем.", "Здесь можно рассказать о механиках и доступных игроку действиях."]
+                    ["renovation-mechanics-combat", "Боевая система", "Описание боевой механики.", "Здесь можно объяснить, как работает бой и какие действия доступны игроку."],
+                    ["renovation-mechanics-exploration", "Исследование мира", "Как игрок изучает игровые локации.", "Здесь можно рассказать, какие места доступны и что игрок может найти."]
                 ],
                 "КОНЦЕПТЫ": [
-                    ["renovation-concepts", "Концепты проекта", "Материалы визуальной разработки.", "Здесь можно разместить концепты и рассказать, как создавался их облик."]
+                    ["renovation-concepts-city", "Концепт города", "Материал о внешнем виде города.", "Здесь можно показать концепт и рассказать, как создавался его облик."]
                 ],
                 "МУЗЫКА": [
-                    ["renovation-music", "Музыкальная тема", "Заметка о музыке проекта.", "Здесь можно рассказать о настроении композиции и инструментах."]
+                    ["renovation-music-theme", "Главная музыкальная тема", "Заметка о композиции.", "Здесь можно описать настроение музыки и инструменты."]
                 ],
                 "ФРАКЦИИ": [
-                    ["renovation-factions", "Фракции Старого мира", "Знакомство со сторонами конфликта.", "Здесь можно описать историю и цели фракций."]
+                    ["renovation-factions-first", "Первая фракция", "Знакомство с одной из сторон конфликта.", "Здесь можно описать историю, цели и символику фракции."],
+                    ["renovation-factions-second", "Вторая фракция", "Знакомство с другой стороной конфликта.", "Здесь можно описать историю и цели второй фракции."]
                 ]
             }
         };
@@ -651,6 +886,377 @@
         let authMode = "login";
         let realtimeChannel = null;
 
+        function getHexSize() {
+            return window.innerWidth < 700 ? 43 : 62;
+        }
+
+        function randomDuration() {
+            return 1000 + Math.random() * 2000;
+        }
+
+        function resizeCanvases() {
+            pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+            canvasWidth = window.innerWidth;
+            canvasHeight = window.innerHeight;
+
+            for (const canvas of [hexCanvas, rainCanvas]) {
+                canvas.width = Math.round(canvasWidth * pixelRatio);
+                canvas.height = Math.round(canvasHeight * pixelRatio);
+                canvas.style.width = `${canvasWidth}px`;
+                canvas.style.height = `${canvasHeight}px`;
+            }
+
+            hexContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            rainContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            createHexagons();
+        }
+
+        function createHexagons() {
+            const size = getHexSize();
+            const horizontalStep = Math.sqrt(3) * size;
+            const verticalStep = 1.5 * size;
+            const rows = Math.ceil(canvasHeight / verticalStep) + 2;
+            const columns = Math.ceil(canvasWidth / horizontalStep) + 2;
+
+            hexagons = [];
+
+            for (let row = -1; row < rows; row++) {
+                for (let column = -1; column < columns; column++) {
+                    hexagons.push({
+                        x: column * horizontalStep + (row % 2) * horizontalStep / 2,
+                        y: row * verticalStep,
+                        size,
+                        phase: "idle",
+                        phaseStarted: 0,
+                        riseDuration: 0,
+                        glowDuration: 0,
+                        lowerDuration: 0,
+                        lift: 0
+                    });
+                }
+            }
+
+            nextLegacyHexTime = performance.now() + 250;
+            nextRippleTime = performance.now() + 300;
+        }
+
+        function easeInOut(value) {
+            return value < 0.5
+                ? 4 * value * value * value
+                : 1 - Math.pow(-2 * value + 2, 3) / 2;
+        }
+
+        function activeLegacyHexagonCount() {
+            return hexagons.filter((hexagon) => hexagon.phase !== "idle").length;
+        }
+
+        function activateRandomLegacyHexagon(now) {
+            if (activeLegacyHexagonCount() >= 20) return false;
+
+            const spacing = Math.sqrt(3) * getHexSize();
+            const available = hexagons.filter((hexagon) => {
+                if (hexagon.phase !== "idle") return false;
+
+                return !hexagons.some((other) => {
+                    if (other.phase === "idle") return false;
+                    return Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05;
+                });
+            });
+
+            if (!available.length) return false;
+
+            const hexagon = available[Math.floor(Math.random() * available.length)];
+            hexagon.phase = "rising";
+            hexagon.phaseStarted = now;
+            hexagon.riseDuration = randomDuration();
+            hexagon.glowDuration = randomDuration();
+            hexagon.lowerDuration = randomDuration();
+            hexagon.lift = 0;
+            return true;
+        }
+
+        function updateLegacyHexagon(hexagon, now) {
+            if (hexagon.phase === "idle") return;
+
+            const duration = hexagon.phase === "rising"
+                ? hexagon.riseDuration
+                : hexagon.phase === "glowing"
+                    ? hexagon.glowDuration
+                    : hexagon.lowerDuration;
+
+            const progress = Math.min(1, (now - hexagon.phaseStarted) / duration);
+
+            if (hexagon.phase === "rising") {
+                hexagon.lift = easeInOut(progress);
+                if (progress >= 1) {
+                    hexagon.phase = "glowing";
+                    hexagon.phaseStarted = now;
+                }
+            } else if (hexagon.phase === "glowing") {
+                hexagon.lift = 1;
+                if (progress >= 1) {
+                    hexagon.phase = "lowering";
+                    hexagon.phaseStarted = now;
+                }
+            } else {
+                hexagon.lift = 1 - easeInOut(progress);
+                if (progress >= 1) {
+                    hexagon.phase = "idle";
+                    hexagon.lift = 0;
+                }
+            }
+        }
+
+        function drawHexagonPath(context, x, y, size) {
+            context.beginPath();
+
+            for (let side = 0; side < 6; side++) {
+                const angle = Math.PI / 3 * side + Math.PI / 6;
+                const pointX = x + Math.cos(angle) * size;
+                const pointY = y + Math.sin(angle) * size;
+
+                if (side === 0) context.moveTo(pointX, pointY);
+                else context.lineTo(pointX, pointY);
+            }
+
+            context.closePath();
+        }
+
+        function drawLegacyHexagons(now, opacity) {
+            const darkTheme = document.body.classList.contains("theme-jester");
+
+            hexContext.save();
+            hexContext.globalAlpha *= opacity;
+
+            for (const hexagon of hexagons) {
+                updateLegacyHexagon(hexagon, now);
+
+                const lift = hexagon.lift;
+                drawHexagonPath(
+                    hexContext,
+                    hexagon.x,
+                    hexagon.y - lift * 18,
+                    hexagon.size + lift * 3
+                );
+
+                if (lift > 0.01) {
+                    hexContext.save();
+                    hexContext.fillStyle = `rgba(255, 23, 56, ${lift * 0.08})`;
+                    hexContext.fill();
+                    hexContext.shadowColor = "rgba(255, 23, 56, 0.9)";
+                    hexContext.shadowBlur = 10 + lift * 22;
+                    hexContext.strokeStyle = `rgba(255, 20, 50, ${0.25 + lift * 0.75})`;
+                    hexContext.lineWidth = 1 + lift * 1.5;
+                    hexContext.stroke();
+                    hexContext.restore();
+                } else {
+                    hexContext.strokeStyle = darkTheme
+                        ? "rgba(190, 215, 235, 0.16)"
+                        : "rgba(65, 61, 66, 0.24)";
+                    hexContext.lineWidth = 1;
+                    hexContext.stroke();
+                }
+            }
+
+            hexContext.restore();
+
+            if (!requestedJesterTheme && opacity > 0.05 && now >= nextLegacyHexTime) {
+                nextLegacyHexTime = activateRandomLegacyHexagon(now)
+                    ? now + 120 + Math.random() * 420
+                    : now + 200;
+            }
+        }
+
+        function spawnRipple(now) {
+            if (!requestedJesterTheme || ripples.length >= 20 || !hexagons.length) return false;
+
+            const spacing = Math.sqrt(3) * getHexSize();
+            const minimumDistance = spacing * 2.4;
+            const available = hexagons.filter((hexagon) =>
+                !ripples.some((ripple) =>
+                    Math.hypot(hexagon.x - ripple.x, hexagon.y - ripple.y) < minimumDistance
+                )
+            );
+
+            if (!available.length) return false;
+
+            const origin = available[Math.floor(Math.random() * available.length)];
+
+            ripples.push({
+                x: origin.x,
+                y: origin.y,
+                startedAt: now,
+                duration: 1800 + Math.random() * 1700,
+                maxRadius: spacing * (4 + Math.random() * 2),
+                waveWidth: spacing * 0.48
+            });
+
+            return true;
+        }
+
+        function drawJesterWaves(now, opacity) {
+            if (opacity <= 0.01) return;
+
+            const remainingRipples = [];
+
+            hexContext.save();
+            hexContext.globalAlpha *= opacity;
+            hexContext.lineWidth = 1;
+
+            for (const hexagon of hexagons) {
+                drawHexagonPath(hexContext, hexagon.x, hexagon.y, hexagon.size);
+                hexContext.strokeStyle = "rgba(190, 215, 235, 0.16)";
+                hexContext.stroke();
+            }
+
+            if (requestedJesterTheme && now >= nextRippleTime) {
+                spawnRipple(now);
+                nextRippleTime = now + 240 + Math.random() * 500;
+            }
+
+            for (const ripple of ripples) {
+                const progress = (now - ripple.startedAt) / ripple.duration;
+                if (progress >= 1) continue;
+
+                remainingRipples.push(ripple);
+
+                const radius = ripple.maxRadius * progress;
+                const fade = 1 - progress;
+
+                for (const hexagon of hexagons) {
+                    const distance = Math.hypot(hexagon.x - ripple.x, hexagon.y - ripple.y);
+                    const distanceFromWave = Math.abs(distance - radius);
+                    const waveStrength = Math.exp(
+                        -(distanceFromWave * distanceFromWave)
+                        / (2 * ripple.waveWidth * ripple.waveWidth)
+                    );
+
+                    if (waveStrength < 0.08) continue;
+
+                    const intensity = Math.min(1, waveStrength * fade * 1.5);
+
+                    drawHexagonPath(
+                        hexContext,
+                        hexagon.x,
+                        hexagon.y - intensity * 4,
+                        hexagon.size + intensity * 2
+                    );
+
+                    hexContext.save();
+                    hexContext.fillStyle = `rgba(177, 216, 245, ${intensity * 0.09})`;
+                    hexContext.fill();
+                    hexContext.strokeStyle = `rgba(190, 225, 250, ${intensity * 0.78})`;
+                    hexContext.lineWidth = 1 + intensity * 1.5;
+                    hexContext.shadowColor = "rgba(170, 215, 250, 0.55)";
+                    hexContext.shadowBlur = 3 + intensity * 9;
+                    hexContext.stroke();
+                    hexContext.restore();
+                }
+
+                hexContext.save();
+                hexContext.beginPath();
+                hexContext.arc(ripple.x, ripple.y, radius, 0, Math.PI * 2);
+                hexContext.strokeStyle = `rgba(190, 225, 250, ${fade * 0.26})`;
+                hexContext.lineWidth = 1.2;
+                hexContext.shadowColor = "rgba(170, 215, 250, 0.35)";
+                hexContext.shadowBlur = 5;
+                hexContext.stroke();
+                hexContext.restore();
+            }
+
+            ripples = remainingRipples;
+            hexContext.restore();
+        }
+
+        function createRaindrop() {
+            return {
+                x: Math.random() * canvasWidth,
+                y: -30 - Math.random() * canvasHeight,
+                length: 20 + Math.random() * 34,
+                width: 0.9 + Math.random() * 1.3,
+                speed: 560 + Math.random() * 760,
+                drift: -55 + Math.random() * 110,
+                opacity: 0.22 + Math.random() * 0.38
+            };
+        }
+
+        function drawRain(deltaTime, now, opacity) {
+            rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            if (opacity <= 0.01) {
+                raindrops = [];
+                return;
+            }
+
+            const maxDrops = Math.floor(200 * opacity);
+
+            if (requestedJesterTheme && raindrops.length < maxDrops && now >= nextRainTime) {
+                const amount = Math.min(3, maxDrops - raindrops.length);
+                for (let index = 0; index < amount; index++) raindrops.push(createRaindrop());
+                nextRainTime = now + 35 + Math.random() * 50;
+            }
+
+            const deltaSeconds = Math.min(deltaTime / 1000, 0.04);
+
+            rainContext.save();
+            rainContext.globalAlpha *= opacity;
+            rainContext.lineCap = "round";
+
+            for (let index = raindrops.length - 1; index >= 0; index--) {
+                const drop = raindrops[index];
+                drop.y += drop.speed * deltaSeconds;
+                drop.x += drop.drift * deltaSeconds;
+
+                if (drop.y - drop.length > canvasHeight || drop.x < -60 || drop.x > canvasWidth + 60) {
+                    raindrops.splice(index, 1);
+                    continue;
+                }
+
+                rainContext.beginPath();
+                rainContext.moveTo(drop.x, drop.y);
+                rainContext.lineTo(drop.x + drop.drift * 0.035, drop.y - drop.length);
+                rainContext.strokeStyle = `rgba(207, 226, 242, ${drop.opacity})`;
+                rainContext.lineWidth = drop.width;
+                rainContext.stroke();
+            }
+
+            rainContext.restore();
+        }
+
+        function animate(now) {
+            const deltaTime = previousFrameTime ? now - previousFrameTime : 16;
+            previousFrameTime = now;
+
+            const easing = Math.min(1, deltaTime / 850);
+            jesterEffectProgress += (jesterEffectTarget - jesterEffectProgress) * easing;
+
+            if (Math.abs(jesterEffectTarget - jesterEffectProgress) < 0.003) {
+                jesterEffectProgress = jesterEffectTarget;
+            }
+
+            hexContext.clearRect(0, 0, canvasWidth, canvasHeight);
+            drawLegacyHexagons(now, 1 - jesterEffectProgress);
+            drawJesterWaves(now, jesterEffectProgress);
+            drawRain(deltaTime, now, jesterEffectProgress);
+
+            requestAnimationFrame(animate);
+        }
+
+        function setTheme(game) {
+            const useJesterTheme = game === "jester";
+
+            if (useJesterTheme === requestedJesterTheme) return;
+
+            requestedJesterTheme = useJesterTheme;
+            document.body.classList.toggle("theme-jester", useJesterTheme);
+            jesterEffectTarget = useJesterTheme ? 1 : 0;
+
+            if (useJesterTheme) {
+                nextRainTime = performance.now() + 100;
+                nextRippleTime = performance.now() + 220;
+            }
+        }
+
         function escapeHtml(value) {
             return String(value ?? "").replace(/[&<>"']/g, (character) => {
                 const replacements = {
@@ -668,19 +1274,13 @@
         function formatDate(value) {
             const date = new Date(value);
 
-            if (Number.isNaN(date.getTime())) {
-                return "";
-            }
+            if (Number.isNaN(date.getTime())) return "";
 
             return date.toLocaleDateString("ru-RU", {
                 day: "numeric",
                 month: "long",
                 year: "numeric"
             });
-        }
-
-        function setTheme(game) {
-            document.body.classList.toggle("theme-jester", game === "jester");
         }
 
         function setMainNavActive(action) {
@@ -695,10 +1295,7 @@
 
         function updateAuthButton() {
             const button = document.getElementById("auth-nav-button");
-
-            if (button) {
-                button.textContent = currentUser ? "МОЙ АККАУНТ" : "АККАУНТ";
-            }
+            if (button) button.textContent = currentUser ? "МОЙ АККАУНТ" : "АККАУНТ";
         }
 
         async function registerUser(email, password, username) {
@@ -707,7 +1304,7 @@
                 password,
                 options: {
                     data: { username },
-                    emailRedirectTo: window.location.href
+                    emailRedirectTo: `${window.location.origin}${window.location.pathname}`
                 }
             });
 
@@ -727,16 +1324,12 @@
 
         async function logoutUser() {
             const { error } = await supabaseClient.auth.signOut();
-
             if (error) throw error;
         }
 
         async function getProfileNames(userIds) {
             const ids = [...new Set(userIds.filter(Boolean))];
-
-            if (!ids.length) {
-                return new Map();
-            }
+            if (!ids.length) return new Map();
 
             const { data, error } = await supabaseClient
                 .from("profiles")
@@ -744,7 +1337,6 @@
                 .in("id", ids);
 
             if (error) throw error;
-
             return new Map(data.map((profile) => [profile.id, profile.username]));
         }
 
@@ -860,7 +1452,6 @@
                 });
 
             if (commentError) throw commentError;
-
             return topic;
         }
 
@@ -928,9 +1519,8 @@
             } catch (error) {
                 console.error(error);
                 const list = app.querySelector(".news-list");
-
                 if (list) {
-                    list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте таблицу news и настройки RLS.</div>`;
+                    list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте таблицу news и RLS в Supabase.</div>`;
                 }
             }
         }
@@ -949,7 +1539,6 @@
                     .maybeSingle();
 
                 if (error) throw error;
-
                 if (!article) {
                     await renderHome();
                     return;
@@ -1247,11 +1836,8 @@
                 const topic = await fetchTopic(topicId, scope);
 
                 if (!topic) {
-                    if (fromOverview) {
-                        await renderDiscussions(scope);
-                    } else {
-                        await renderGameDiscussions(scope);
-                    }
+                    if (fromOverview) await renderDiscussions(scope);
+                    else await renderGameDiscussions(scope);
                     return;
                 }
 
@@ -1307,9 +1893,7 @@
                     .eq("id", currentUser.id)
                     .maybeSingle();
 
-                if (!error && profile?.username) {
-                    username = profile.username;
-                }
+                if (!error && profile?.username) username = profile.username;
 
                 setPage(`
                     <section class="view">
@@ -1318,7 +1902,6 @@
                             <p>Вы вошли как <strong>${escapeHtml(username)}</strong>.</p>
                             <p class="muted">${escapeHtml(currentUser.email || "")}</p>
                             <button class="primary-button" type="button" data-action="logout">Выйти</button>
-                            <p id="auth-message" class="muted" aria-live="polite"></p>
                         </article>
                     </section>
                 `);
@@ -1348,7 +1931,215 @@
             `);
         }
 
+        function setProfileDrawerOpen(open) {
+            const drawer = document.getElementById("profile-drawer");
+            const overlay = document.getElementById("profile-overlay");
+            const toggle = document.getElementById("profile-drawer-toggle");
+
+            drawer.classList.toggle("open", open);
+            overlay.classList.toggle("open", open);
+            drawer.setAttribute("aria-hidden", String(!open));
+            toggle.setAttribute("aria-expanded", String(open));
+
+            if (open) loadProfileDrawer();
+        }
+
+        async function loadProfileDrawer() {
+            const content = document.getElementById("profile-drawer-content");
+            if (!content) return;
+
+            if (!currentUser) {
+                content.innerHTML = `
+                    <div class="empty-state">Войдите в аккаунт, чтобы увидеть профиль и недавние обсуждения.</div>
+                    <button class="primary-button" type="button" data-action="open-auth">Войти или зарегистрироваться</button>
+                `;
+                return;
+            }
+
+            content.innerHTML = `<div class="empty-state">Загружаю профиль...</div>`;
+
+            try {
+                const { data: profile, error: profileError } = await supabaseClient
+                    .from("profiles")
+                    .select("username, avatar_url, bio")
+                    .eq("id", currentUser.id)
+                    .maybeSingle();
+
+                if (profileError) throw profileError;
+
+                const { count: commentCount, error: countError } = await supabaseClient
+                    .from("comments")
+                    .select("id", { count: "exact", head: true })
+                    .eq("user_id", currentUser.id);
+
+                if (countError) throw countError;
+
+                const { data: comments, error: commentsError } = await supabaseClient
+                    .from("comments")
+                    .select("topic_id, created_at")
+                    .eq("user_id", currentUser.id)
+                    .order("created_at", { ascending: false })
+                    .limit(50);
+
+                if (commentsError) throw commentsError;
+
+                const { data: createdTopics, error: createdTopicsError } = await supabaseClient
+                    .from("topics")
+                    .select("id, created_at")
+                    .eq("user_id", currentUser.id)
+                    .order("created_at", { ascending: false })
+                    .limit(50);
+
+                if (createdTopicsError) throw createdTopicsError;
+
+                const activityByTopic = new Map();
+
+                for (const topic of createdTopics) {
+                    activityByTopic.set(topic.id, topic.created_at);
+                }
+
+                for (const comment of comments) {
+                    const previous = activityByTopic.get(comment.topic_id);
+
+                    if (!previous || new Date(comment.created_at) > new Date(previous)) {
+                        activityByTopic.set(comment.topic_id, comment.created_at);
+                    }
+                }
+
+                const topicIds = [...activityByTopic.keys()];
+                let recentTopics = [];
+
+                if (topicIds.length) {
+                    const { data: topicRows, error: topicsError } = await supabaseClient
+                        .from("topics")
+                        .select("id, title, game")
+                        .in("id", topicIds);
+
+                    if (topicsError) throw topicsError;
+
+                    recentTopics = topicRows
+                        .map((topic) => ({
+                            ...topic,
+                            activityAt: activityByTopic.get(topic.id)
+                        }))
+                        .sort((first, second) =>
+                            new Date(second.activityAt) - new Date(first.activityAt)
+                        )
+                        .slice(0, 5);
+                }
+
+                const username = profile?.username
+                    || currentUser.user_metadata?.username
+                    || currentUser.email
+                    || "Пользователь";
+
+                const initials = username.trim().slice(0, 1).toUpperCase() || "?";
+                const level = 1 + Math.floor((commentCount || 0) / 10);
+
+                const avatarMarkup = profile?.avatar_url
+                    ? `<img class="profile-avatar" src="${escapeHtml(profile.avatar_url)}" alt="Аватар ${escapeHtml(username)}" onerror="this.outerHTML='<div class=&quot;profile-avatar-fallback&quot;>${escapeHtml(initials)}</div>'">`
+                    : `<div class="profile-avatar-fallback">${escapeHtml(initials)}</div>`;
+
+                content.innerHTML = `
+                    <div class="profile-summary">
+                        ${avatarMarkup}
+                        <p class="profile-name">${escapeHtml(username)}</p>
+                        <div class="profile-level">Уровень ${level} · комментариев: ${commentCount || 0}</div>
+                    </div>
+                    <section class="profile-section">
+                        <h3>О себе</h3>
+                        <div class="profile-bio">${escapeHtml(profile?.bio || "Описание пока не добавлено.")}</div>
+                    </section>
+                    <section class="profile-section">
+                        <h3>Недавние обсуждения</h3>
+                        ${recentTopics.length
+                            ? recentTopics.map((topic) => `
+                                <button class="profile-recent-topic" type="button"
+                                    data-profile-topic="${escapeHtml(topic.id)}"
+                                    data-profile-game="${escapeHtml(topic.game)}">
+                                    ${escapeHtml(topic.title)}
+                                    <small>${escapeHtml(gameNames[topic.game] || topic.game)} · ${escapeHtml(formatDate(topic.activityAt))}</small>
+                                </button>
+                            `).join("")
+                            : `<p class="muted">Пока нет тем и комментариев.</p>`
+                        }
+                    </section>
+                `;
+            } catch (error) {
+                console.error("Ошибка загрузки профиля:", error);
+                content.innerHTML = `
+                    <div class="empty-state">
+                        Не удалось загрузить профиль. Проверьте поля avatar_url и bio в profiles, а также RLS-политики.
+                    </div>
+                `;
+            }
+        }
+
+        async function refreshCurrentView() {
+            if (state.page === "home") {
+                await renderHome();
+            } else if (state.page === "discussions") {
+                await renderDiscussions(state.expandedGame);
+            } else if (state.page === "game-discussions") {
+                await renderGameDiscussions(state.discussionScope);
+            } else if (state.page === "topic" && state.topicId && state.discussionScope) {
+                await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
+            }
+
+            const drawer = document.getElementById("profile-drawer");
+            if (drawer?.classList.contains("open")) {
+                await loadProfileDrawer();
+            }
+        }
+
+        function startRealtime() {
+            if (realtimeChannel) {
+                supabaseClient.removeChannel(realtimeChannel);
+            }
+
+            realtimeChannel = supabaseClient
+                .channel("time-to-game-live-updates")
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "topics"
+                }, () => {
+                    refreshCurrentView();
+                })
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "comments"
+                }, () => {
+                    refreshCurrentView();
+                })
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "news"
+                }, () => {
+                    if (state.page === "home") refreshCurrentView();
+                })
+                .subscribe((status) => {
+                    if (status === "CHANNEL_ERROR") {
+                        console.error("Не удалось подключить Supabase Realtime.");
+                    }
+                });
+        }
+
         document.addEventListener("click", async (event) => {
+            const profileTopic = event.target.closest("[data-profile-topic]");
+
+            if (profileTopic) {
+                setProfileDrawerOpen(false);
+                await renderTopic(
+                    profileTopic.dataset.profileTopic,
+                    profileTopic.dataset.profileGame,
+                    false
+                );
+                return;
+            }
+
             const button = event.target.closest("[data-action]");
             if (!button) return;
 
@@ -1368,10 +2159,13 @@
                 await renderAuth();
             } else if (action === "logout") {
                 try {
-                    await logoutUser();
+                    await supabaseClient.auth.signOut();
                     currentUser = null;
                     updateAuthButton();
                     await renderAuth();
+                    if (document.getElementById("profile-drawer").classList.contains("open")) {
+                        await loadProfileDrawer();
+                    }
                 } catch (error) {
                     console.error(error);
                     alert(error.message || "Не удалось выйти.");
@@ -1446,10 +2240,6 @@
 
                 try {
                     if (authMode === "register") {
-                        if (!username) {
-                            throw new Error("Введите имя пользователя.");
-                        }
-
                         const data = await registerUser(email, password, username);
 
                         if (data.session) {
@@ -1467,9 +2257,7 @@
                     }
                 } catch (error) {
                     console.error(error);
-                    if (message) {
-                        message.textContent = error.message || "Не удалось выполнить действие.";
-                    }
+                    if (message) message.textContent = error.message || "Не удалось выполнить действие.";
                 }
 
                 return;
@@ -1507,11 +2295,7 @@
 
                 try {
                     await addComment(state.topicId, message);
-                    await renderTopic(
-                        state.topicId,
-                        state.discussionScope,
-                        state.topicFromOverview
-                    );
+                    await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
                 } catch (error) {
                     console.error(error);
                     alert(error.message || "Не удалось отправить комментарий.");
@@ -1519,62 +2303,27 @@
             }
         });
 
+        document.getElementById("profile-drawer-toggle").addEventListener("click", () => {
+            setProfileDrawerOpen(true);
+        });
+
+        document.getElementById("profile-close").addEventListener("click", () => {
+            setProfileDrawerOpen(false);
+        });
+
+        document.getElementById("profile-overlay").addEventListener("click", () => {
+            setProfileDrawerOpen(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") setProfileDrawerOpen(false);
+        });
+
+        window.addEventListener("resize", resizeCanvases);
+
         window.addEventListener("scroll", () => {
             siteHeader.classList.toggle("compact", window.scrollY > 60);
         }, { passive: true });
-
-        async function refreshCurrentView() {
-            if (state.page === "home") {
-                await renderHome();
-            } else if (state.page === "discussions") {
-                await renderDiscussions(state.expandedGame);
-            } else if (state.page === "game-discussions") {
-                await renderGameDiscussions(state.discussionScope);
-            } else if (state.page === "topic" && state.topicId && state.discussionScope) {
-                await renderTopic(
-                    state.topicId,
-                    state.discussionScope,
-                    state.topicFromOverview
-                );
-            }
-        }
-
-        function startRealtime() {
-            if (realtimeChannel) {
-                supabaseClient.removeChannel(realtimeChannel);
-            }
-
-            realtimeChannel = supabaseClient
-                .channel("time-to-game-live-updates")
-                .on("postgres_changes", {
-                    event: "*",
-                    schema: "public",
-                    table: "topics"
-                }, () => {
-                    refreshCurrentView();
-                })
-                .on("postgres_changes", {
-                    event: "*",
-                    schema: "public",
-                    table: "comments"
-                }, () => {
-                    refreshCurrentView();
-                })
-                .on("postgres_changes", {
-                    event: "*",
-                    schema: "public",
-                    table: "news"
-                }, () => {
-                    if (state.page === "home") {
-                        refreshCurrentView();
-                    }
-                })
-                .subscribe((status) => {
-                    if (status === "CHANNEL_ERROR") {
-                        console.error("Не удалось подключить Supabase Realtime.");
-                    }
-                });
-        }
 
         supabaseClient.auth.onAuthStateChange((_event, session) => {
             currentUser = session?.user || null;
@@ -1587,14 +2336,21 @@
             ) {
                 window.setTimeout(() => refreshCurrentView(), 0);
             }
+
+            const drawer = document.getElementById("profile-drawer");
+            if (drawer?.classList.contains("open")) {
+                window.setTimeout(() => loadProfileDrawer(), 0);
+            }
         });
 
         async function initializeSite() {
+            resizeCanvases();
+            siteHeader.classList.toggle("compact", window.scrollY > 60);
+            requestAnimationFrame(animate);
+
             const { data, error } = await supabaseClient.auth.getSession();
 
-            if (error) {
-                console.error(error);
-            }
+            if (error) console.error(error);
 
             currentUser = data?.session?.user || null;
             updateAuthButton();
