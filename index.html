@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Новости и обсуждения игр TIME TO GAME">
+    <meta name="description" content="Новости и игры TIME TO GAME">
     <title>TIME TO GAME</title>
     <link rel="icon" type="image/png" href="https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/8c7b256d-4dd9-4c30-86b9-b2954d9b3fad.png">
 
@@ -15,8 +15,7 @@
             --border: #dedce0;
             --page-bg: #fff;
             --panel-bg: rgba(255, 255, 255, 0.94);
-            --header-bg: rgba(255, 255, 255, 0.82);
-            --accent: #29252a;
+            --header-bg: rgba(255, 255, 255, 0.5);
             --header-height: 350px;
             --compact-header-height: 138px;
         }
@@ -41,13 +40,10 @@
             min-height: 100vh;
             margin: 0;
             color: var(--text);
-            background:
-                radial-gradient(circle at 15% 20%, rgba(230, 225, 232, 0.45), transparent 30%),
-                radial-gradient(circle at 85% 70%, rgba(224, 231, 238, 0.4), transparent 34%),
-                var(--page-bg);
+            background: var(--page-bg);
             font-family: Arial, sans-serif;
             line-height: 1.6;
-            transition: background-color 0.4s ease, color 0.4s ease;
+            transition: background-color 0.6s ease, color 0.6s ease;
         }
 
         body.theme-jester {
@@ -57,12 +53,7 @@
             --border: rgba(190, 215, 235, 0.22);
             --page-bg: #080d13;
             --panel-bg: rgba(15, 22, 30, 0.95);
-            --header-bg: rgba(8, 13, 19, 0.82);
-            --accent: #354d60;
-            background:
-                radial-gradient(circle at 15% 20%, rgba(40, 65, 85, 0.22), transparent 32%),
-                radial-gradient(circle at 85% 70%, rgba(28, 43, 57, 0.3), transparent 34%),
-                var(--page-bg);
+            --header-bg: rgba(8, 13, 19, 0.72);
         }
 
         #hex-background,
@@ -111,12 +102,12 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 14px;
+            gap: 9px;
+            padding: 12px;
             background: var(--header-bg);
             border-bottom: 1px solid var(--border);
             backdrop-filter: blur(8px);
-            transition: height 0.35s ease, background 0.4s ease;
+            transition: height 0.35s ease, background 0.6s ease;
         }
 
         .site-header.compact {
@@ -146,8 +137,8 @@
 
         .site-header.compact .logo-link {
             flex: 0 0 auto;
-            width: 100px;
-            height: 58px;
+            width: 95px;
+            height: 54px;
         }
 
         .header-spacer {
@@ -158,15 +149,15 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
         }
 
         .main-nav button,
         .section-nav button,
         .back-button,
         .primary-button {
-            min-height: 44px;
-            padding: 10px 17px;
+            min-height: 43px;
+            padding: 9px 15px;
             color: var(--text);
             background: var(--panel-bg);
             border: 1px solid var(--border);
@@ -176,21 +167,21 @@
         }
 
         .main-nav button {
-            min-width: 145px;
-            font-size: 14px;
+            min-width: 125px;
+            font-size: 13px;
             font-weight: 700;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.035em;
         }
 
         .site-header.compact .main-nav {
             flex-wrap: nowrap;
-            gap: 5px;
+            gap: 4px;
         }
 
         .site-header.compact .main-nav button {
             min-width: 0;
             min-height: 34px;
-            padding: 5px 8px;
+            padding: 5px 7px;
             font-size: 10px;
         }
 
@@ -201,8 +192,19 @@
         .back-button:hover,
         .primary-button:hover {
             color: #fff;
-            background: var(--accent);
-            border-color: var(--accent);
+            background: #29252a;
+            border-color: #29252a;
+        }
+
+        body.theme-jester .main-nav button:hover,
+        body.theme-jester .main-nav button.active,
+        body.theme-jester .section-nav button:hover,
+        body.theme-jester .section-nav button.active,
+        body.theme-jester .back-button:hover,
+        body.theme-jester .primary-button:hover {
+            color: #fff;
+            background: #354d60;
+            border-color: #b9d8ef;
         }
 
         button:hover {
@@ -216,7 +218,7 @@
         }
 
         .view {
-            animation: appear 0.24s ease;
+            animation: appear 0.25s ease;
         }
 
         @keyframes appear {
@@ -388,7 +390,6 @@
             cursor: pointer;
             font-size: 17px;
             font-weight: 700;
-            letter-spacing: 0.06em;
         }
 
         .discussion-game-toggle {
@@ -397,7 +398,6 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
             padding: 16px 20px;
             color: var(--text);
             background: var(--panel-bg);
@@ -503,109 +503,21 @@
             border-radius: 8px;
         }
 
-        .site-footer {
-            padding: 24px 16px;
-            color: var(--muted);
-            text-align: center;
-            background: var(--header-bg);
-            border-top: 1px solid var(--border);
+        .profile-card {
+            max-width: 760px;
         }
 
-        .profile-drawer-toggle {
-            position: fixed;
-            z-index: 42;
-            top: 50%;
-            left: 0;
-            padding: 14px 9px;
-            color: var(--text);
-            background: var(--panel-bg);
-            border: 1px solid var(--border);
-            border-left: 0;
-            border-radius: 0 9px 9px 0;
-            cursor: pointer;
-            writing-mode: vertical-rl;
-            transform: translateY(-50%);
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
-        }
-
-        .profile-drawer-toggle:hover {
-            transform: translateY(-50%);
-        }
-
-        .profile-overlay {
-            position: fixed;
-            z-index: 40;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.42);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.25s, visibility 0.25s;
-        }
-
-        .profile-overlay.open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .profile-drawer {
-            position: fixed;
-            z-index: 41;
-            inset: 0 auto 0 0;
-            width: min(370px, 88vw);
-            padding: 24px 20px;
-            overflow-y: auto;
-            color: var(--text);
-            background: var(--panel-bg);
-            border-right: 1px solid var(--border);
-            box-shadow: 8px 0 32px rgba(0, 0, 0, 0.2);
-            transform: translateX(-105%);
-            transition: transform 0.28s ease;
-            backdrop-filter: blur(12px);
-        }
-
-        .profile-drawer.open {
-            transform: translateX(0);
-        }
-
-        .profile-drawer-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .profile-drawer-header h2 {
-            margin: 0;
-            font-family: Georgia, serif;
-        }
-
-        .profile-close {
-            min-width: 40px;
-            min-height: 40px;
-            color: var(--text);
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 22px;
-        }
-
-        .profile-summary {
+        .profile-top {
             display: grid;
-            justify-items: center;
-            gap: 8px;
-            padding: 20px 12px;
-            background: rgba(127, 127, 127, 0.08);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            text-align: center;
+            grid-template-columns: 150px 1fr;
+            gap: 24px;
+            align-items: start;
         }
 
         .profile-avatar,
         .profile-avatar-fallback {
-            width: 92px;
-            height: 92px;
+            width: 140px;
+            height: 140px;
             border: 2px solid var(--border);
             border-radius: 50%;
             object-fit: cover;
@@ -614,38 +526,41 @@
         .profile-avatar-fallback {
             display: grid;
             place-items: center;
-            color: var(--text);
-            background: rgba(127, 127, 127, 0.16);
-            font-size: 32px;
+            background: rgba(127, 127, 127, 0.14);
+            font-size: 52px;
             font-weight: 700;
         }
 
-        .profile-name {
-            margin: 2px 0 0;
-            font-size: 20px;
-            font-weight: 700;
+        .avatar-choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0;
         }
 
-        .profile-level {
-            color: var(--muted);
-            font-size: 14px;
+        .avatar-choice {
+            width: 52px;
+            height: 52px;
+            padding: 0;
+            overflow: hidden;
+            background: transparent;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            cursor: pointer;
         }
 
-        .profile-section {
-            margin-top: 22px;
+        .avatar-choice.selected {
+            border-color: #5c9ac5;
+            box-shadow: 0 0 0 3px rgba(92, 154, 197, 0.22);
         }
 
-        .profile-section h3 {
-            margin: 0 0 10px;
-            font-family: Georgia, serif;
+        .avatar-choice img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        .profile-bio {
-            color: var(--muted);
-            white-space: pre-line;
-        }
-
-        .profile-recent-topic {
+        .profile-activity {
             display: block;
             width: 100%;
             margin: 8px 0;
@@ -658,14 +573,18 @@
             text-align: left;
         }
 
-        .profile-recent-topic:hover {
-            background: rgba(127, 127, 127, 0.12);
-        }
-
-        .profile-recent-topic small {
+        .profile-activity small {
             display: block;
             margin-top: 3px;
             color: var(--muted);
+        }
+
+        .site-footer {
+            padding: 24px 16px;
+            color: var(--muted);
+            text-align: center;
+            background: var(--header-bg);
+            border-top: 1px solid var(--border);
         }
 
         @media (max-width: 700px) {
@@ -675,35 +594,35 @@
             }
 
             .site-header.compact {
-                gap: 4px;
-                padding: 5px 6px;
+                gap: 3px;
+                padding: 4px;
             }
 
             .logo-link {
-                width: min(360px, 84vw);
+                width: min(330px, 84vw);
                 height: 205px;
             }
 
             .site-header.compact .logo-link {
-                width: 100px;
-                height: 58px;
+                width: 82px;
+                height: 46px;
             }
 
             .main-nav {
-                gap: 6px;
+                gap: 5px;
             }
 
             .main-nav button {
                 min-width: 0;
-                min-height: 40px;
-                padding: 7px 9px;
-                font-size: 11px;
+                min-height: 39px;
+                padding: 6px 7px;
+                font-size: 10px;
             }
 
             .site-header.compact .main-nav button {
-                min-height: 36px;
-                padding: 5px 6px;
-                font-size: 9px;
+                min-height: 34px;
+                padding: 4px 5px;
+                font-size: 8px;
             }
 
             .game-grid {
@@ -726,6 +645,16 @@
 
             .discussion-tools {
                 grid-template-columns: 1fr;
+            }
+
+            .profile-top {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-avatar,
+            .profile-avatar-fallback {
+                width: 112px;
+                height: 112px;
             }
         }
 
@@ -756,31 +685,12 @@
             <button type="button" data-action="open-home">НОВОСТИ</button>
             <button type="button" data-action="open-games">ИГРЫ</button>
             <button type="button" data-action="open-discussions">ОБСУЖДЕНИЕ</button>
-            <button type="button" data-action="open-auth" id="auth-nav-button">АККАУНТ</button>
+            <button type="button" data-action="open-cooperation">СОТРУДНИЧЕСТВО</button>
+            <button type="button" data-action="open-auth" id="auth-nav-button">РЕГИСТРАЦИЯ</button>
         </nav>
     </header>
 
     <div class="header-spacer"></div>
-
-    <button class="profile-drawer-toggle" id="profile-drawer-toggle"
-        type="button" aria-controls="profile-drawer" aria-expanded="false">
-        ПРОФИЛЬ
-    </button>
-
-    <div class="profile-overlay" id="profile-overlay"></div>
-
-    <aside class="profile-drawer" id="profile-drawer"
-        aria-label="Профиль пользователя" aria-hidden="true">
-        <div class="profile-drawer-header">
-            <h2>Профиль</h2>
-            <button class="profile-close" id="profile-close" type="button"
-                aria-label="Закрыть профиль">×</button>
-        </div>
-        <div id="profile-drawer-content">
-            <div class="empty-state">Загрузка профиля...</div>
-        </div>
-    </aside>
-
     <main id="app"></main>
     <footer class="site-footer">TIME TO GAME</footer>
 
@@ -826,65 +736,121 @@
         const gameArticleData = {
             jester: {
                 "ОБ ИГРЕ": [
-                    ["jester-about", "Об игре Jester", "Краткое знакомство с игрой и её историей.", "Это тестовое описание игры Jester. Здесь можно рассказать о жанре, сюжете, главных персонажах и особенностях проекта."]
+                    ["jester-about", "Об игре Jester", "Краткое знакомство с игрой и её историей.", "Здесь можно рассказать о жанре, сюжете, персонажах и особенностях проекта."]
                 ],
                 "ПЕРВАЯ ГЛАВА": [
-                    ["jester-chapter-one-intro", "Первая глава: начало истории", "Знакомство с главным героем и завязкой сюжета.", "Здесь можно рассказать, где начинается первая глава и что запускает историю."],
-                    ["jester-chapter-one-art", "Новые концепты первой главы", "Наброски локаций и персонажей.", "Здесь можно описать, как создавались концепты, какие варианты рассматривались и что изменилось."],
-                    ["jester-chapter-one-progress", "Дневник разработки первой главы", "Короткий отчёт о проделанной работе.", "Здесь можно рассказать о сценах, диалогах, спрайтах и других результатах."]
+                    ["jester-chapter-one", "Первая глава: начало истории", "Знакомство с главным героем и завязкой сюжета.", "Здесь можно рассказать, где начинается первая глава и что запускает историю."]
                 ],
                 "ВТОРАЯ ГЛАВА": [
-                    ["jester-chapter-two-news", "Работа над второй главой", "Первые новости и планы.", "Здесь можно рассказать о текущих задачах и планах."],
-                    ["jester-chapter-two-location", "Новая локация", "Описание места действия второй главы.", "Здесь можно рассказать об атмосфере и роли локации."]
+                    ["jester-chapter-two", "Работа над второй главой", "Новости и планы по следующей главе.", "Здесь можно опубликовать новости разработки второй главы."]
                 ],
                 "ТРЕТЬЯ ГЛАВА": [
-                    ["jester-chapter-three", "Планы на третью главу", "Заметка о будущей главе.", "Здесь можно опубликовать планы на третью главу."]
+                    ["jester-chapter-three", "Планы на третью главу", "Заметка о будущей главе.", "Здесь можно рассказать о планах на третью главу."]
                 ],
                 "ЧЕТВЁРТАЯ ГЛАВА": [
-                    ["jester-chapter-four", "Заметки к четвёртой главе", "Пример публикации.", "Здесь можно разместить заметки к четвёртой главе."]
+                    ["jester-chapter-four", "Заметки к четвёртой главе", "Материалы разработки.", "Здесь можно разместить заметки к четвёртой главе."]
                 ],
                 "ПЯТАЯ ГЛАВА": [
-                    ["jester-chapter-five", "Черновой план пятой главы", "Примерная заметка.", "Здесь можно разместить черновой план пятой главы."]
+                    ["jester-chapter-five", "Черновой план пятой главы", "Планы разработки.", "Здесь можно разместить черновой план пятой главы."]
                 ]
             },
             renovation: {
                 "ОБ ИГРЕ": [
-                    ["renovation-about", "Об игре Renovation: Old World", "Краткое знакомство с проектом.", "Здесь можно рассказать об идее игры, её жанре и особенностях."]
+                    ["renovation-about", "Об игре Renovation: Old World", "Краткое знакомство с проектом.", "Здесь можно рассказать об идее игры, жанре и главных особенностях."]
                 ],
                 "ЛОР": [
-                    ["renovation-lore-world", "История Старого мира", "Введение в историю игрового мира.", "Здесь можно описать события прошлого и их влияние на мир игры."],
-                    ["renovation-lore-factions", "Почему появились фракции", "История возникновения противостоящих групп.", "Здесь можно рассказать, как появились фракции и почему между ними возник конфликт."]
+                    ["renovation-lore", "История Старого мира", "Введение в историю игрового мира.", "Здесь можно описать события прошлого и их влияние на мир игры."]
                 ],
                 "МЕХАНИКИ": [
-                    ["renovation-mechanics-combat", "Боевая система", "Описание боевой механики.", "Здесь можно объяснить, как работает бой и какие действия доступны игроку."],
-                    ["renovation-mechanics-exploration", "Исследование мира", "Как игрок изучает игровые локации.", "Здесь можно рассказать, какие места доступны и что игрок может найти."]
+                    ["renovation-mechanics", "Игровые механики", "Описание игровых систем.", "Здесь можно рассказать о механиках и доступных игроку действиях."]
                 ],
                 "КОНЦЕПТЫ": [
-                    ["renovation-concepts-city", "Концепт города", "Материал о внешнем виде города.", "Здесь можно показать концепт и рассказать, как создавался его облик."]
+                    ["renovation-concepts", "Концепты проекта", "Материалы визуальной разработки.", "Здесь можно разместить концепты и рассказать, как создавался их облик."]
                 ],
                 "МУЗЫКА": [
-                    ["renovation-music-theme", "Главная музыкальная тема", "Заметка о композиции.", "Здесь можно описать настроение музыки и инструменты."]
+                    ["renovation-music", "Музыкальная тема", "Заметка о музыке проекта.", "Здесь можно рассказать о настроении композиции и инструментах."]
                 ],
                 "ФРАКЦИИ": [
-                    ["renovation-factions-first", "Первая фракция", "Знакомство с одной из сторон конфликта.", "Здесь можно описать историю, цели и символику фракции."],
-                    ["renovation-factions-second", "Вторая фракция", "Знакомство с другой стороной конфликта.", "Здесь можно описать историю и цели второй фракции."]
+                    ["renovation-factions", "Фракции Старого мира", "Знакомство со сторонами конфликта.", "Здесь можно описать историю и цели фракций."]
                 ]
             }
         };
 
         const state = {
+            page: "home",
             game: null,
             category: null,
             discussionScope: null,
             topicId: null,
             expandedGame: null,
-            topicFromOverview: false,
-            page: "home"
+            topicFromOverview: false
         };
 
         let currentUser = null;
-        let authMode = "login";
+        let authMode = "register";
         let realtimeChannel = null;
+        let selectedAvatarUrl = "";
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, (character) => {
+                const replacements = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    "\"": "&quot;",
+                    "'": "&#039;"
+                };
+                return replacements[character];
+            });
+        }
+
+        function formatDate(value) {
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return "";
+
+            return date.toLocaleDateString("ru-RU", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        function setPage(markup) {
+            app.innerHTML = markup;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function setMainNavActive(action) {
+            document.querySelectorAll(".main-nav button").forEach((button) => {
+                button.classList.toggle("active", button.dataset.action === action);
+            });
+        }
+
+        function setTheme(game) {
+            const useJesterTheme = game === "jester";
+            if (useJesterTheme === requestedJesterTheme) return;
+
+            requestedJesterTheme = useJesterTheme;
+            document.body.classList.toggle("theme-jester", useJesterTheme);
+            jesterEffectTarget = useJesterTheme ? 1 : 0;
+
+            if (useJesterTheme) {
+                nextRainTime = performance.now() + 100;
+                nextRippleTime = performance.now() + 220;
+            }
+        }
+
+        function avatarPreset(label, background, foreground) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="128" fill="${background}"/><text x="128" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="130" font-weight="700" fill="${foreground}">${label}</text></svg>`;
+            return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+        }
+
+        const avatarPresets = [
+            avatarPreset("T", "#354d60", "#eaf5ff"),
+            avatarPreset("J", "#8c2540", "#fff0f2"),
+            avatarPreset("G", "#51406f", "#f1eaff"),
+            avatarPreset("★", "#937126", "#fff8dc")
+        ];
 
         function getHexSize() {
             return window.innerWidth < 700 ? 43 : 62;
@@ -1242,60 +1208,27 @@
             requestAnimationFrame(animate);
         }
 
-        function setTheme(game) {
-            const useJesterTheme = game === "jester";
+        function makeAvatar(label, background, foreground) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="128" fill="${background}"/><text x="128" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="130" font-weight="700" fill="${foreground}">${label}</text></svg>`;
+            return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+        }
 
-            if (useJesterTheme === requestedJesterTheme) return;
+        const avatarPresets = [
+            makeAvatar("T", "#354d60", "#eaf5ff"),
+            makeAvatar("J", "#8c2540", "#fff0f2"),
+            makeAvatar("G", "#51406f", "#f1eaff"),
+            makeAvatar("★", "#937126", "#fff8dc")
+        ];
 
-            requestedJesterTheme = useJesterTheme;
-            document.body.classList.toggle("theme-jester", useJesterTheme);
-            jesterEffectTarget = useJesterTheme ? 1 : 0;
+        let selectedAvatarUrl = "";
 
-            if (useJesterTheme) {
-                nextRainTime = performance.now() + 100;
-                nextRippleTime = performance.now() + 220;
+        function avatarPreviewMarkup(url, username) {
+            if (url) {
+                return `<img class="profile-avatar" src="${escapeHtml(url)}" alt="Аватар ${escapeHtml(username)}">`;
             }
-        }
 
-        function escapeHtml(value) {
-            return String(value ?? "").replace(/[&<>"']/g, (character) => {
-                const replacements = {
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    "\"": "&quot;",
-                    "'": "&#039;"
-                };
-
-                return replacements[character];
-            });
-        }
-
-        function formatDate(value) {
-            const date = new Date(value);
-
-            if (Number.isNaN(date.getTime())) return "";
-
-            return date.toLocaleDateString("ru-RU", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-        }
-
-        function setMainNavActive(action) {
-            document.querySelectorAll(".main-nav button").forEach((button) => {
-                button.classList.toggle("active", button.dataset.action === action);
-            });
-        }
-
-        function setPage(markup) {
-            app.innerHTML = markup;
-        }
-
-        function updateAuthButton() {
-            const button = document.getElementById("auth-nav-button");
-            if (button) button.textContent = currentUser ? "МОЙ АККАУНТ" : "АККАУНТ";
+            const initial = String(username || "?").trim().slice(0, 1).toUpperCase() || "?";
+            return `<div class="profile-avatar-fallback">${escapeHtml(initial)}</div>`;
         }
 
         async function registerUser(email, password, username) {
@@ -1322,57 +1255,48 @@
             return data;
         }
 
-        async function logoutUser() {
-            const { error } = await supabaseClient.auth.signOut();
-            if (error) throw error;
-        }
-
-        async function getProfileNames(userIds) {
+        async function getAuthorNames(userIds) {
             const ids = [...new Set(userIds.filter(Boolean))];
             if (!ids.length) return new Map();
 
-            const { data, error } = await supabaseClient
-                .from("profiles")
-                .select("id, username")
-                .in("id", ids);
+            const { data, error } = await supabaseClient.rpc("get_usernames", {
+                user_ids: ids
+            });
 
             if (error) throw error;
-            return new Map(data.map((profile) => [profile.id, profile.username]));
+            return new Map(data.map((row) => [row.id, row.username]));
         }
 
-        async function fetchTopics(scope) {
-            const { data: topicRows, error: topicError } = await supabaseClient
+        async function fetchTopics(game) {
+            const { data: topicRows, error: topicsError } = await supabaseClient
                 .from("topics")
                 .select("id, game, title, user_id, created_at")
-                .eq("game", scope)
+                .eq("game", game)
                 .order("created_at", { ascending: false });
 
-            if (topicError) throw topicError;
+            if (topicsError) throw topicsError;
             if (!topicRows.length) return [];
 
             const topicIds = topicRows.map((topic) => topic.id);
 
-            const { data: commentRows, error: commentError } = await supabaseClient
+            const { data: comments, error: commentsError } = await supabaseClient
                 .from("comments")
                 .select("id, topic_id, user_id, body, created_at")
                 .in("topic_id", topicIds)
                 .order("created_at", { ascending: true });
 
-            if (commentError) throw commentError;
+            if (commentsError) throw commentsError;
 
-            const names = await getProfileNames([
+            const names = await getAuthorNames([
                 ...topicRows.map((topic) => topic.user_id),
-                ...commentRows.map((comment) => comment.user_id)
+                ...comments.map((comment) => comment.user_id)
             ]);
 
             return topicRows.map((topic) => ({
-                id: topic.id,
+                ...topic,
                 scope: topic.game,
-                title: topic.title,
-                userId: topic.user_id,
                 author: names.get(topic.user_id) || "Пользователь",
-                createdAt: topic.created_at,
-                messages: commentRows
+                messages: comments
                     .filter((comment) => comment.topic_id === topic.id)
                     .map((comment) => ({
                         id: comment.id,
@@ -1384,37 +1308,34 @@
             }));
         }
 
-        async function fetchTopic(topicId, scope) {
+        async function fetchTopic(topicId, game) {
             const { data: topic, error: topicError } = await supabaseClient
                 .from("topics")
                 .select("id, game, title, user_id, created_at")
                 .eq("id", topicId)
-                .eq("game", scope)
+                .eq("game", game)
                 .maybeSingle();
 
             if (topicError) throw topicError;
             if (!topic) return null;
 
-            const { data: comments, error: commentError } = await supabaseClient
+            const { data: comments, error: commentsError } = await supabaseClient
                 .from("comments")
                 .select("id, topic_id, user_id, body, created_at")
                 .eq("topic_id", topicId)
                 .order("created_at", { ascending: true });
 
-            if (commentError) throw commentError;
+            if (commentsError) throw commentsError;
 
-            const names = await getProfileNames([
+            const names = await getAuthorNames([
                 topic.user_id,
                 ...comments.map((comment) => comment.user_id)
             ]);
 
             return {
-                id: topic.id,
+                ...topic,
                 scope: topic.game,
-                title: topic.title,
-                userId: topic.user_id,
                 author: names.get(topic.user_id) || "Пользователь",
-                createdAt: topic.created_at,
                 messages: comments.map((comment) => ({
                     id: comment.id,
                     userId: comment.user_id,
@@ -1426,17 +1347,14 @@
         }
 
         async function createTopic(game, title, message) {
-            const { data: sessionData, error: sessionError } = await supabaseClient.auth.getUser();
-
-            if (sessionError) throw sessionError;
-            if (!sessionData.user) throw new Error("Для создания темы войдите в аккаунт.");
+            if (!currentUser) throw new Error("Войди в аккаунт, чтобы создать тему.");
 
             const { data: topic, error: topicError } = await supabaseClient
                 .from("topics")
                 .insert({
                     game,
                     title,
-                    user_id: sessionData.user.id
+                    user_id: currentUser.id
                 })
                 .select("id")
                 .single();
@@ -1448,7 +1366,7 @@
                 .insert({
                     topic_id: topic.id,
                     body: message,
-                    user_id: sessionData.user.id
+                    user_id: currentUser.id
                 });
 
             if (commentError) throw commentError;
@@ -1456,37 +1374,21 @@
         }
 
         async function addComment(topicId, body) {
-            const { data: sessionData, error: sessionError } = await supabaseClient.auth.getUser();
-
-            if (sessionError) throw sessionError;
-            if (!sessionData.user) throw new Error("Для комментария войдите в аккаунт.");
+            if (!currentUser) throw new Error("Войди в аккаунт, чтобы оставить комментарий.");
 
             const { error } = await supabaseClient
                 .from("comments")
                 .insert({
                     topic_id: topicId,
                     body,
-                    user_id: sessionData.user.id
+                    user_id: currentUser.id
                 });
 
             if (error) throw error;
         }
 
-        async function loadNews() {
-            const { data, error } = await supabaseClient
-                .from("news")
-                .select("id, title, excerpt, content, published_at")
-                .eq("published", true)
-                .order("published_at", { ascending: false });
-
-            if (error) throw error;
-            return data;
-        }
-
         async function renderHome() {
             state.page = "home";
-            state.game = null;
-            state.category = null;
             state.topicId = null;
             setTheme(null);
             setMainNavActive("open-home");
@@ -1500,9 +1402,15 @@
             `);
 
             try {
-                const articles = await loadNews();
-                const list = app.querySelector(".news-list");
+                const { data: articles, error } = await supabaseClient
+                    .from("news")
+                    .select("id, title, excerpt, content, published_at")
+                    .eq("published", true)
+                    .order("published_at", { ascending: false });
 
+                if (error) throw error;
+
+                const list = app.querySelector(".news-list");
                 if (!list || state.page !== "home") return;
 
                 list.innerHTML = articles.length
@@ -1520,12 +1428,12 @@
                 console.error(error);
                 const list = app.querySelector(".news-list");
                 if (list) {
-                    list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте таблицу news и RLS в Supabase.</div>`;
+                    list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверь таблицу news и RLS.</div>`;
                 }
             }
         }
 
-        async function renderNewsArticle(articleId) {
+        async function renderNewsArticle(id) {
             state.page = "news-article";
             setTheme(null);
             setMainNavActive("open-home");
@@ -1534,20 +1442,17 @@
                 const { data: article, error } = await supabaseClient
                     .from("news")
                     .select("id, title, content, published_at")
-                    .eq("id", articleId)
+                    .eq("id", id)
                     .eq("published", true)
                     .maybeSingle();
 
                 if (error) throw error;
-                if (!article) {
-                    await renderHome();
-                    return;
-                }
+                if (!article) return renderHome();
 
                 setPage(`
                     <section class="view">
                         <button class="back-button" type="button" data-action="open-home">Назад к новостям</button>
-                        <article class="article-body" style="margin-top: 18px;">
+                        <article class="article-body" style="margin-top:18px">
                             <span class="news-date">${escapeHtml(formatDate(article.published_at))}</span>
                             <h2>${escapeHtml(article.title)}</h2>
                             <p class="article-text">${escapeHtml(article.content)}</p>
@@ -1562,8 +1467,6 @@
 
         function renderGames() {
             state.page = "games";
-            state.game = null;
-            state.category = null;
             state.topicId = null;
             setTheme(null);
             setMainNavActive("open-games");
@@ -1571,7 +1474,7 @@
             setPage(`
                 <section class="view">
                     <h1 class="page-heading">Игры</h1>
-                    <p class="page-intro">Выбери проект, чтобы посмотреть его материалы.</p>
+                    <p class="page-intro">Выбери проект, чтобы посмотреть информацию и материалы.</p>
                     <div class="game-grid">
                         <button class="game-tile jester" type="button" data-action="open-game" data-game="jester">
                             <h2 class="game-tile-title">JESTER</h2>
@@ -1591,16 +1494,12 @@
                 id,
                 title,
                 excerpt,
-                content,
-                date: "Материалы проекта"
+                content
             }));
         }
 
         function renderGame(game, category = "ОБ ИГРЕ") {
-            if (!gameSections[game]) {
-                renderGames();
-                return;
-            }
+            if (!gameSections[game]) return renderGames();
 
             state.page = "game";
             state.game = game;
@@ -1612,7 +1511,7 @@
             setPage(`
                 <section class="view">
                     <button class="back-button" type="button" data-action="open-games">Назад к играм</button>
-                    <h1 class="page-heading" style="margin-top: 20px;">${escapeHtml(gameNames[game])}</h1>
+                    <h1 class="page-heading" style="margin-top:20px">${escapeHtml(gameNames[game])}</h1>
                     <p class="page-intro">
                         ${game === "jester"
                             ? "Новости, главы и материалы разработки Jester."
@@ -1628,9 +1527,7 @@
                         `).join("")}
                     </nav>
                     <button class="discussion-button" type="button"
-                        data-action="open-game-discussion" data-game="${game}">
-                        ОБСУЖДЕНИЕ ИГРЫ
-                    </button>
+                        data-action="open-game-discussion" data-game="${game}">ОБСУЖДЕНИЕ ИГРЫ</button>
                     <div id="game-category-content"></div>
                 </section>
             `);
@@ -1654,7 +1551,6 @@
                                 data-game="${game}"
                                 data-category="${escapeHtml(category)}"
                                 data-id="${escapeHtml(article.id)}">
-                                <span class="news-date">${escapeHtml(article.date)}</span>
                                 <h2>${escapeHtml(article.title)}</h2>
                                 <p>${escapeHtml(article.excerpt)}</p>
                             </button>
@@ -1668,15 +1564,10 @@
         function renderGameArticle(game, category, articleId) {
             const article = getArticles(game, category).find((item) => item.id === articleId);
 
-            if (!article) {
-                renderGame(game, category);
-                return;
-            }
+            if (!article) return renderGame(game, category);
 
             state.page = "game-article";
             setTheme(game);
-            state.game = game;
-            state.category = category;
             setMainNavActive("open-games");
 
             setPage(`
@@ -1685,8 +1576,7 @@
                         data-action="back-game-category"
                         data-game="${game}"
                         data-category="${escapeHtml(category)}">Назад к списку</button>
-                    <article class="article-body" style="margin-top: 18px;">
-                        <span class="news-date">${escapeHtml(article.date)}</span>
+                    <article class="article-body" style="margin-top:18px">
                         <h2>${escapeHtml(article.title)}</h2>
                         <p class="article-text">${escapeHtml(article.content)}</p>
                     </article>
@@ -1694,11 +1584,11 @@
             `);
         }
 
-        function renderTopicsMarkup(scope, topicRows, overview) {
-            const topicsMarkup = topicRows.length
-                ? topicRows.map((topic) => {
+        function renderTopicsMarkup(game, topics, overview) {
+            const topicMarkup = topics.length
+                ? topics.map((topic) => {
                     const participants = new Set([
-                        topic.userId,
+                        topic.user_id,
                         ...topic.messages.map((message) => message.userId)
                     ]);
 
@@ -1706,9 +1596,9 @@
                         <button class="topic-card" type="button"
                             data-action="open-topic"
                             data-id="${escapeHtml(topic.id)}"
-                            data-scope="${scope}"
+                            data-game="${game}"
                             data-overview="${overview}">
-                            <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.createdAt))}</span>
+                            <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
                             <h2>${escapeHtml(topic.title)}</h2>
                             <div class="topic-meta">
                                 <span>Участников: ${participants.size}</span>
@@ -1722,122 +1612,121 @@
             return `
                 <div class="discussion-tools">
                     <input class="text-input topic-search" type="search"
-                        data-search-scope="${scope}"
-                        placeholder="Поиск по темам"
-                        aria-label="Поиск по темам">
-                    ${currentUser
-                        ? `<button class="primary-button" type="button"
-                            data-action="show-create-topic"
-                            data-scope="${scope}">Создать тему</button>`
-                        : `<button class="primary-button" type="button" data-action="open-auth">Войти, чтобы создать тему</button>`
-                    }
+                        placeholder="Поиск по темам" aria-label="Поиск по темам">
+                    <button class="primary-button" type="button" data-action="show-create-topic" data-game="${game}">Создать тему</button>
                 </div>
-                ${currentUser ? `
-                    <form class="discussion-form" data-form-scope="${scope}" data-overview="${overview}" hidden>
-                        <input class="text-input" name="title" maxlength="100" placeholder="Название темы" required>
-                        <textarea class="text-area" name="message" maxlength="3000" placeholder="Первое сообщение" required></textarea>
-                        <button class="primary-button" type="submit">Опубликовать тему</button>
-                    </form>
-                ` : ""}
-                <div class="topic-list">${topicsMarkup}</div>
+                <form class="discussion-form" data-form-game="${game}" data-overview="${overview}" hidden>
+                    <input class="text-input" name="title" maxlength="100" placeholder="Название темы" required>
+                    <textarea class="text-area" name="message" maxlength="3000" placeholder="Первое сообщение" required></textarea>
+                    <button class="primary-button" type="submit">Опубликовать тему</button>
+                </form>
+                <div class="topic-list">${topicMarkup}</div>
             `;
         }
 
         async function renderDiscussions(expandedGame = null) {
             state.page = "discussions";
-            state.game = null;
-            state.category = null;
-            state.topicId = null;
-            state.discussionScope = null;
             state.expandedGame = expandedGame;
+            state.topicId = null;
             setTheme(null);
             setMainNavActive("open-discussions");
 
-            let topicRows = [];
+            if (!currentUser) {
+                setPage(`
+                    <section class="view">
+                        <h1 class="page-heading">Обсуждение</h1>
+                        <div class="article-body">
+                            <p>Раздел обсуждений доступен только зарегистрированным пользователям.</p>
+                            <button class="primary-button" type="button" data-action="open-auth">Войти или зарегистрироваться</button>
+                        </div>
+                    </section>
+                `);
+                return;
+            }
 
-            if (expandedGame && gameNames[expandedGame]) {
+            let topics = [];
+
+            if (expandedGame) {
                 try {
-                    topicRows = await fetchTopics(expandedGame);
+                    topics = await fetchTopics(expandedGame);
                 } catch (error) {
                     console.error(error);
-                    setPage(`
-                        <section class="view">
-                            <h1 class="page-heading">Обсуждения игр</h1>
-                            <div class="empty-state">Не удалось загрузить темы. Проверьте таблицы и RLS в Supabase.</div>
-                        </section>
-                    `);
+                    setPage(`<section class="view"><div class="empty-state">Не удалось загрузить темы. Проверь таблицы и RLS.</div></section>`);
                     return;
                 }
             }
 
-            const panels = ["jester", "renovation"].map((game) => {
-                const expanded = expandedGame === game;
-
-                return `
-                    <section class="discussion-game-panel">
-                        <button class="discussion-game-toggle" type="button"
-                            data-action="toggle-discussion-game"
-                            data-game="${game}"
-                            aria-expanded="${expanded}">
-                            <span>${escapeHtml(gameNames[game])}</span>
-                            <span class="accordion-arrow" aria-hidden="true">▼</span>
-                        </button>
-                        <div class="discussion-game-content" ${expanded ? "" : "hidden"}>
-                            ${expanded ? renderTopicsMarkup(game, topicRows, true) : ""}
-                        </div>
-                    </section>
-                `;
-            }).join("");
-
             setPage(`
                 <section class="view">
                     <h1 class="page-heading">Обсуждения игр</h1>
-                    <p class="page-intro">Выбери игру, чтобы раскрыть список её тем.</p>
-                    <div class="discussion-games">${panels}</div>
+                    <p class="page-intro">Выбери игру, чтобы раскрыть её темы.</p>
+                    <div class="discussion-games">
+                        ${["jester", "renovation"].map((game) => {
+                            const expanded = expandedGame === game;
+
+                            return `
+                                <section class="discussion-game-panel">
+                                    <button class="discussion-game-toggle" type="button"
+                                        data-action="toggle-discussion-game"
+                                        data-game="${game}"
+                                        aria-expanded="${expanded}">
+                                        <span>${escapeHtml(gameNames[game])}</span>
+                                        <span class="accordion-arrow" aria-hidden="true">▼</span>
+                                    </button>
+                                    <div class="discussion-game-content" ${expanded ? "" : "hidden"}>
+                                        ${expanded ? renderTopicsMarkup(game, topics, true) : ""}
+                                    </div>
+                                </section>
+                            `;
+                        }).join("")}
+                    </div>
                 </section>
             `);
         }
 
         async function renderGameDiscussions(game) {
+            if (!currentUser) return renderDiscussions();
+
             state.page = "game-discussions";
             state.game = game;
-            state.category = null;
-            state.topicId = null;
             state.discussionScope = game;
+            state.topicId = null;
             setTheme(game);
             setMainNavActive("open-games");
 
             try {
-                const topicRows = await fetchTopics(game);
+                const topics = await fetchTopics(game);
 
                 setPage(`
                     <section class="view">
                         <button class="back-button" type="button" data-action="back-game" data-game="${game}">Назад к игре</button>
-                        <h1 class="page-heading" style="margin-top: 20px;">Обсуждение: ${escapeHtml(gameNames[game])}</h1>
+                        <h1 class="page-heading" style="margin-top:20px">Обсуждение: ${escapeHtml(gameNames[game])}</h1>
                         <p class="page-intro">Темы обсуждения игры.</p>
-                        <div id="scoped-topics">${renderTopicsMarkup(game, topicRows, false)}</div>
+                        <div id="scoped-topics">${renderTopicsMarkup(game, topics, false)}</div>
                     </section>
                 `);
             } catch (error) {
                 console.error(error);
-                setPage(`<section class="view"><div class="empty-state">Не удалось загрузить темы. Проверьте таблицы и RLS в Supabase.</div></section>`);
+                setPage(`<section class="view"><div class="empty-state">Не удалось загрузить темы. Проверь таблицы и RLS.</div></section>`);
             }
         }
 
-        async function renderTopic(topicId, scope, fromOverview) {
+        async function renderTopic(topicId, game, fromOverview) {
+            if (!currentUser) return renderDiscussions();
+
             state.page = "topic";
             state.topicId = topicId;
-            state.discussionScope = scope;
+            state.discussionScope = game;
             state.topicFromOverview = fromOverview;
-            setTheme(scope === "jester" ? "jester" : null);
+            setTheme(game);
             setMainNavActive(fromOverview ? "open-discussions" : "open-games");
 
             try {
-                const topic = await fetchTopic(topicId, scope);
+                const topic = await fetchTopic(topicId, game);
 
                 if (!topic) {
-                    if (fromOverview) await renderDiscussions(scope);
-                    else await renderGameDiscussions(scope);
+                    if (fromOverview) await renderDiscussions(game);
+                    else await renderGameDiscussions(game);
                     return;
                 }
 
@@ -1845,11 +1734,11 @@
                     <section class="view">
                         <button class="back-button" type="button"
                             data-action="back-discussion-list"
-                            data-scope="${scope}"
+                            data-game="${game}"
                             data-overview="${fromOverview}">Назад к темам</button>
-                        <article class="discussion-box" style="margin-top: 18px;">
-                            <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.createdAt))}</span>
-                            <h1 class="page-heading" style="margin-top: 10px;">${escapeHtml(topic.title)}</h1>
+                        <article class="discussion-box" style="margin-top:18px">
+                            <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
+                            <h1 class="page-heading" style="margin-top:10px">${escapeHtml(topic.title)}</h1>
                             <div class="messages">
                                 ${topic.messages.length
                                     ? topic.messages.map((message) => `
@@ -1859,23 +1748,19 @@
                                             <span class="news-date">${escapeHtml(formatDate(message.date))}</span>
                                         </div>
                                     `).join("")
-                                    : `<p class="muted">В этой теме пока нет сообщений.</p>`
+                                    : `<p class="muted">Сообщений пока нет.</p>`
                                 }
                             </div>
-                            ${currentUser
-                                ? `<form class="discussion-form" id="reply-form">
-                                    <textarea class="text-area" name="message" maxlength="3000" placeholder="Напишите комментарий" required></textarea>
-                                    <button class="primary-button" type="submit">Отправить</button>
-                                </form>`
-                                : `<p class="muted">Чтобы комментировать, войдите в аккаунт.</p>
-                                   <button class="primary-button" type="button" data-action="open-auth">Войти или зарегистрироваться</button>`
-                            }
+                            <form class="discussion-form" id="reply-form">
+                                <textarea class="text-area" name="message" maxlength="3000" placeholder="Напишите комментарий" required></textarea>
+                                <button class="primary-button" type="submit">Отправить</button>
+                            </form>
                         </article>
                     </section>
                 `);
             } catch (error) {
                 console.error(error);
-                setPage(`<section class="view"><div class="empty-state">Не удалось загрузить обсуждение. Проверьте подключение и RLS.</div></section>`);
+                setPage(`<section class="view"><div class="empty-state">Не удалось загрузить обсуждение. Проверь RLS и функцию get_usernames.</div></section>`);
             }
         }
 
@@ -1884,29 +1769,7 @@
             setTheme(null);
             setMainNavActive("");
 
-            if (currentUser) {
-                let username = currentUser.user_metadata?.username || currentUser.email || "Пользователь";
-
-                const { data: profile, error } = await supabaseClient
-                    .from("profiles")
-                    .select("username")
-                    .eq("id", currentUser.id)
-                    .maybeSingle();
-
-                if (!error && profile?.username) username = profile.username;
-
-                setPage(`
-                    <section class="view">
-                        <h1 class="page-heading">Аккаунт</h1>
-                        <article class="article-body">
-                            <p>Вы вошли как <strong>${escapeHtml(username)}</strong>.</p>
-                            <p class="muted">${escapeHtml(currentUser.email || "")}</p>
-                            <button class="primary-button" type="button" data-action="logout">Выйти</button>
-                        </article>
-                    </section>
-                `);
-                return;
-            }
+            if (currentUser) return renderProfile();
 
             setPage(`
                 <section class="view">
@@ -1919,7 +1782,7 @@
                             <input class="text-input" name="email" type="email" autocomplete="email" placeholder="Электронная почта" required>
                             <input class="text-input" name="password" type="password"
                                 autocomplete="${authMode === "register" ? "new-password" : "current-password"}"
-                                minlength="6" placeholder="Пароль, не менее 6 символов" required>
+                                minlength="6" placeholder="Пароль, минимум 6 символов" required>
                             <button class="primary-button" type="submit">${authMode === "register" ? "Создать аккаунт" : "Войти"}</button>
                         </form>
                         <button class="back-button" type="button" data-action="toggle-auth-mode">
@@ -1931,32 +1794,16 @@
             `);
         }
 
-        function setProfileDrawerOpen(open) {
-            const drawer = document.getElementById("profile-drawer");
-            const overlay = document.getElementById("profile-overlay");
-            const toggle = document.getElementById("profile-drawer-toggle");
-
-            drawer.classList.toggle("open", open);
-            overlay.classList.toggle("open", open);
-            drawer.setAttribute("aria-hidden", String(!open));
-            toggle.setAttribute("aria-expanded", String(open));
-
-            if (open) loadProfileDrawer();
-        }
-
-        async function loadProfileDrawer() {
-            const content = document.getElementById("profile-drawer-content");
-            if (!content) return;
-
+        async function renderProfile() {
             if (!currentUser) {
-                content.innerHTML = `
-                    <div class="empty-state">Войдите в аккаунт, чтобы увидеть профиль и недавние обсуждения.</div>
-                    <button class="primary-button" type="button" data-action="open-auth">Войти или зарегистрироваться</button>
-                `;
-                return;
+                authMode = "register";
+                return renderAuth();
             }
 
-            content.innerHTML = `<div class="empty-state">Загружаю профиль...</div>`;
+            state.page = "profile";
+            setTheme(null);
+            setMainNavActive("open-auth");
+            selectedAvatarUrl = "";
 
             try {
                 const { data: profile, error: profileError } = await supabaseClient
@@ -1967,6 +1814,13 @@
 
                 if (profileError) throw profileError;
 
+                const username = profile?.username
+                    || currentUser.user_metadata?.username
+                    || currentUser.email
+                    || "Пользователь";
+
+                selectedAvatarUrl = profile?.avatar_url || "";
+
                 const { count: commentCount, error: countError } = await supabaseClient
                     .from("comments")
                     .select("id", { count: "exact", head: true })
@@ -1974,7 +1828,7 @@
 
                 if (countError) throw countError;
 
-                const { data: comments, error: commentsError } = await supabaseClient
+                const { data: userComments, error: commentsError } = await supabaseClient
                     .from("comments")
                     .select("topic_id, created_at")
                     .eq("user_id", currentUser.id)
@@ -1992,151 +1846,171 @@
 
                 if (createdTopicsError) throw createdTopicsError;
 
-                const activityByTopic = new Map();
+                const activity = new Map();
 
                 for (const topic of createdTopics) {
-                    activityByTopic.set(topic.id, topic.created_at);
+                    activity.set(topic.id, topic.created_at);
                 }
 
-                for (const comment of comments) {
-                    const previous = activityByTopic.get(comment.topic_id);
-
-                    if (!previous || new Date(comment.created_at) > new Date(previous)) {
-                        activityByTopic.set(comment.topic_id, comment.created_at);
+                for (const comment of userComments) {
+                    const oldDate = activity.get(comment.topic_id);
+                    if (!oldDate || new Date(comment.created_at) > new Date(oldDate)) {
+                        activity.set(comment.topic_id, comment.created_at);
                     }
                 }
 
-                const topicIds = [...activityByTopic.keys()];
+                const topicIds = [...activity.keys()];
                 let recentTopics = [];
 
                 if (topicIds.length) {
-                    const { data: topicRows, error: topicsError } = await supabaseClient
+                    const { data, error } = await supabaseClient
                         .from("topics")
                         .select("id, title, game")
                         .in("id", topicIds);
 
-                    if (topicsError) throw topicsError;
+                    if (error) throw error;
 
-                    recentTopics = topicRows
-                        .map((topic) => ({
-                            ...topic,
-                            activityAt: activityByTopic.get(topic.id)
-                        }))
-                        .sort((first, second) =>
-                            new Date(second.activityAt) - new Date(first.activityAt)
-                        )
+                    recentTopics = data
+                        .map((topic) => ({ ...topic, activityAt: activity.get(topic.id) }))
+                        .sort((first, second) => new Date(second.activityAt) - new Date(first.activityAt))
                         .slice(0, 5);
                 }
 
-                const username = profile?.username
-                    || currentUser.user_metadata?.username
-                    || currentUser.email
-                    || "Пользователь";
-
-                const initials = username.trim().slice(0, 1).toUpperCase() || "?";
                 const level = 1 + Math.floor((commentCount || 0) / 10);
+                const avatarMarkup = avatarPreviewMarkup(selectedAvatarUrl, username);
 
-                const avatarMarkup = profile?.avatar_url
-                    ? `<img class="profile-avatar" src="${escapeHtml(profile.avatar_url)}" alt="Аватар ${escapeHtml(username)}" onerror="this.outerHTML='<div class=&quot;profile-avatar-fallback&quot;>${escapeHtml(initials)}</div>'">`
-                    : `<div class="profile-avatar-fallback">${escapeHtml(initials)}</div>`;
+                setPage(`
+                    <section class="view">
+                        <h1 class="page-heading">Мой профиль</h1>
+                        <article class="article-body profile-card">
+                            <form id="profile-form" class="discussion-form">
+                                <div class="profile-top">
+                                    <div>
+                                        <div id="avatar-preview">${avatarMarkup}</div>
+                                        <div class="avatar-choices" aria-label="Выбрать аватар">
+                                            ${avatarPresets.map((avatar, index) => `
+                                                <button class="avatar-choice ${selectedAvatarUrl === avatar ? "selected" : ""}"
+                                                    type="button" data-avatar-index="${index}"
+                                                    aria-label="Выбрать вариант аватара ${index + 1}">
+                                                    <img src="${avatar}" alt="">
+                                                </button>
+                                            `).join("")}
+                                        </div>
+                                        <label class="muted" for="avatar-file">Или загрузи своё изображение</label>
+                                        <input class="text-input" id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
+                                    </div>
+                                    <div>
+                                        <p><strong>Уровень ${level}</strong></p>
+                                        <p class="muted">Комментариев: ${commentCount || 0}</p>
+                                        <label for="profile-username">Имя</label>
+                                        <input class="text-input" id="profile-username" name="username"
+                                            maxlength="40" value="${escapeHtml(username)}" required>
+                                        <label for="profile-bio">О себе</label>
+                                        <textarea class="text-area" id="profile-bio" name="bio"
+                                            maxlength="500" placeholder="Кратко расскажи о себе">${escapeHtml(profile?.bio || "")}</textarea>
+                                    </div>
+                                </div>
+                                <button class="primary-button" type="submit">Сохранить профиль</button>
+                                <p id="profile-message" class="muted" aria-live="polite"></p>
+                            </form>
 
-                content.innerHTML = `
-                    <div class="profile-summary">
-                        ${avatarMarkup}
-                        <p class="profile-name">${escapeHtml(username)}</p>
-                        <div class="profile-level">Уровень ${level} · комментариев: ${commentCount || 0}</div>
-                    </div>
-                    <section class="profile-section">
-                        <h3>О себе</h3>
-                        <div class="profile-bio">${escapeHtml(profile?.bio || "Описание пока не добавлено.")}</div>
+                            <section>
+                                <h2>Участие в недавних обсуждениях</h2>
+                                ${recentTopics.length
+                                    ? recentTopics.map((topic) => `
+                                        <button class="profile-activity" type="button"
+                                            data-action="open-topic"
+                                            data-id="${escapeHtml(topic.id)}"
+                                            data-game="${escapeHtml(topic.game)}"
+                                            data-overview="false">
+                                            ${escapeHtml(topic.title)}
+                                            <small>${escapeHtml(gameNames[topic.game] || topic.game)} · ${escapeHtml(formatDate(topic.activityAt))}</small>
+                                        </button>
+                                    `).join("")
+                                    : `<p class="muted">Пока нет тем и комментариев.</p>`
+                                }
+                            </section>
+
+                            <button class="back-button" type="button" data-action="logout">Выйти</button>
+                        </article>
                     </section>
-                    <section class="profile-section">
-                        <h3>Недавние обсуждения</h3>
-                        ${recentTopics.length
-                            ? recentTopics.map((topic) => `
-                                <button class="profile-recent-topic" type="button"
-                                    data-profile-topic="${escapeHtml(topic.id)}"
-                                    data-profile-game="${escapeHtml(topic.game)}">
-                                    ${escapeHtml(topic.title)}
-                                    <small>${escapeHtml(gameNames[topic.game] || topic.game)} · ${escapeHtml(formatDate(topic.activityAt))}</small>
-                                </button>
-                            `).join("")
-                            : `<p class="muted">Пока нет тем и комментариев.</p>`
-                        }
-                    </section>
-                `;
+                `);
             } catch (error) {
-                console.error("Ошибка загрузки профиля:", error);
-                content.innerHTML = `
-                    <div class="empty-state">
-                        Не удалось загрузить профиль. Проверьте поля avatar_url и bio в profiles, а также RLS-политики.
-                    </div>
-                `;
+                console.error(error);
+                setPage(`
+                    <section class="view">
+                        <h1 class="page-heading">Мой профиль</h1>
+                        <div class="empty-state">Не удалось загрузить профиль. Проверь структуру profiles, topics, comments и правила RLS.</div>
+                    </section>
+                `);
             }
         }
 
-        async function refreshCurrentView() {
-            if (state.page === "home") {
-                await renderHome();
-            } else if (state.page === "discussions") {
-                await renderDiscussions(state.expandedGame);
-            } else if (state.page === "game-discussions") {
-                await renderGameDiscussions(state.discussionScope);
-            } else if (state.page === "topic" && state.topicId && state.discussionScope) {
-                await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
-            }
+        function renderCooperation() {
+            state.page = "cooperation";
+            setTheme(null);
+            setMainNavActive("open-cooperation");
 
-            const drawer = document.getElementById("profile-drawer");
-            if (drawer?.classList.contains("open")) {
-                await loadProfileDrawer();
-            }
+            setPage(`
+                <section class="view">
+                    <h1 class="page-heading">Сотрудничество</h1>
+                    <article class="article-body">
+                        <p>По вопросам сотрудничества можно связаться с командой TIME TO GAME.</p>
+                        <p class="muted">Добавь сюда рабочий адрес электронной почты или ссылки для связи, когда будешь готов их опубликовать.</p>
+                    </article>
+                </section>
+            `);
         }
 
-        function startRealtime() {
-            if (realtimeChannel) {
-                supabaseClient.removeChannel(realtimeChannel);
+        function setSelectedAvatar(url) {
+            selectedAvatarUrl = url;
+
+            const username = document.getElementById("profile-username")?.value || "Пользователь";
+            const preview = document.getElementById("avatar-preview");
+
+            if (preview) {
+                preview.innerHTML = avatarPreviewMarkup(url, username);
             }
 
-            realtimeChannel = supabaseClient
-                .channel("time-to-game-live-updates")
-                .on("postgres_changes", {
-                    event: "*",
-                    schema: "public",
-                    table: "topics"
-                }, () => {
-                    refreshCurrentView();
-                })
-                .on("postgres_changes", {
-                    event: "*",
-                    schema: "public",
-                    table: "comments"
-                }, () => {
-                    refreshCurrentView();
-                })
-                .on("postgres_changes", {
-                    event: "*",
-                    schema: "public",
-                    table: "news"
-                }, () => {
-                    if (state.page === "home") refreshCurrentView();
-                })
-                .subscribe((status) => {
-                    if (status === "CHANNEL_ERROR") {
-                        console.error("Не удалось подключить Supabase Realtime.");
-                    }
-                });
+            document.querySelectorAll(".avatar-choice").forEach((button) => {
+                const index = Number(button.dataset.avatarIndex);
+                button.classList.toggle("selected", avatarPresets[index] === url);
+            });
+        }
+
+        async function makeUploadedAvatar(file) {
+            if (!file || !file.type.startsWith("image/")) {
+                throw new Error("Выбери файл изображения.");
+            }
+
+            const imageUrl = URL.createObjectURL(file);
+
+            try {
+                const image = new Image();
+                image.src = imageUrl;
+                await image.decode();
+
+                const maxSize = 256;
+                const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(image.width * scale));
+                canvas.height = Math.max(1, Math.round(image.height * scale));
+
+                const context = canvas.getContext("2d");
+                context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+                return canvas.toDataURL("image/jpeg", 0.78);
+            } finally {
+                URL.revokeObjectURL(imageUrl);
+            }
         }
 
         document.addEventListener("click", async (event) => {
-            const profileTopic = event.target.closest("[data-profile-topic]");
+            const avatarButton = event.target.closest("[data-avatar-index]");
 
-            if (profileTopic) {
-                setProfileDrawerOpen(false);
-                await renderTopic(
-                    profileTopic.dataset.profileTopic,
-                    profileTopic.dataset.profileGame,
-                    false
-                );
+            if (avatarButton) {
+                const index = Number(avatarButton.dataset.avatarIndex);
+                setSelectedAvatar(avatarPresets[index]);
                 return;
             }
 
@@ -2152,24 +2026,17 @@
                 renderGames();
             } else if (action === "open-discussions") {
                 await renderDiscussions();
+            } else if (action === "open-cooperation") {
+                renderCooperation();
             } else if (action === "open-auth") {
-                await renderAuth();
+                if (currentUser) await renderProfile();
+                else await renderAuth();
             } else if (action === "toggle-auth-mode") {
-                authMode = authMode === "login" ? "register" : "login";
+                authMode = authMode === "register" ? "login" : "register";
                 await renderAuth();
             } else if (action === "logout") {
-                try {
-                    await supabaseClient.auth.signOut();
-                    currentUser = null;
-                    updateAuthButton();
-                    await renderAuth();
-                    if (document.getElementById("profile-drawer").classList.contains("open")) {
-                        await loadProfileDrawer();
-                    }
-                } catch (error) {
-                    console.error(error);
-                    alert(error.message || "Не удалось выйти.");
-                }
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) alert(error.message);
             } else if (action === "open-news-article") {
                 await renderNewsArticle(button.dataset.id);
             } else if (action === "open-game") {
@@ -2189,7 +2056,7 @@
                 await renderDiscussions(state.expandedGame === game ? null : game);
             } else if (action === "show-create-topic") {
                 const form = button.closest(".discussion-game-panel, .view")
-                    ?.querySelector(`.discussion-form[data-form-scope="${button.dataset.scope}"]`);
+                    ?.querySelector(`.discussion-form[data-form-game="${button.dataset.game}"]`);
 
                 if (form) {
                     form.hidden = !form.hidden;
@@ -2198,32 +2065,50 @@
             } else if (action === "open-topic") {
                 await renderTopic(
                     button.dataset.id,
-                    button.dataset.scope,
+                    button.dataset.game,
                     button.dataset.overview === "true"
                 );
             } else if (action === "back-discussion-list") {
                 if (button.dataset.overview === "true") {
-                    await renderDiscussions(button.dataset.scope);
+                    await renderDiscussions(button.dataset.game);
                 } else {
-                    await renderGameDiscussions(button.dataset.scope);
+                    await renderGameDiscussions(button.dataset.game);
                 }
             }
         });
 
+        document.addEventListener("change", async (event) => {
+            if (event.target.id !== "avatar-file") return;
+
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            try {
+                const avatar = await makeUploadedAvatar(file);
+                setSelectedAvatar(avatar);
+            } catch (error) {
+                alert(error.message || "Не удалось обработать изображение.");
+            }
+        });
+
         document.addEventListener("input", (event) => {
-            const input = event.target;
-            if (!input.matches(".topic-search")) return;
+            if (event.target.matches(".topic-search")) {
+                const query = event.target.value.trim().toLowerCase();
+                const container = event.target.closest(".discussion-game-panel")
+                    || document.getElementById("scoped-topics");
 
-            const query = input.value.trim().toLowerCase();
-            const container = input.closest(".discussion-game-panel")
-                || document.getElementById("scoped-topics");
+                container?.querySelectorAll(".topic-card").forEach((card) => {
+                    const title = card.querySelector("h2")?.textContent.toLowerCase() || "";
+                    card.hidden = !title.includes(query);
+                });
+            }
 
-            if (!container) return;
-
-            container.querySelectorAll(".topic-card").forEach((card) => {
-                const title = card.querySelector("h2")?.textContent.toLowerCase() || "";
-                card.hidden = !title.includes(query);
-            });
+            if (event.target.id === "profile-username" && !selectedAvatarUrl) {
+                const preview = document.getElementById("avatar-preview");
+                if (preview) {
+                    preview.innerHTML = avatarPreviewMarkup("", event.target.value);
+                }
+            }
         });
 
         document.addEventListener("submit", async (event) => {
@@ -2240,20 +2125,20 @@
 
                 try {
                     if (authMode === "register") {
-                        const data = await registerUser(email, password, username);
+                        const { data, error } = await registerUser(email, password, username);
+                        if (error) throw error;
 
                         if (data.session) {
                             currentUser = data.user;
-                            updateAuthButton();
-                            await renderAuth();
+                            await renderProfile();
                         } else if (message) {
-                            message.textContent = "Аккаунт создан. Проверьте почту и перейдите по ссылке подтверждения.";
+                            message.textContent = "Аккаунт создан. Проверь почту и подтверди адрес, затем войди.";
                         }
                     } else {
-                        const data = await loginUser(email, password);
+                        const { data, error } = await loginUser(email, password);
+                        if (error) throw error;
                         currentUser = data.user;
-                        updateAuthButton();
-                        await renderAuth();
+                        await renderProfile();
                     }
                 } catch (error) {
                     console.error(error);
@@ -2263,20 +2148,58 @@
                 return;
             }
 
-            if (form.matches(".discussion-form[data-form-scope]")) {
+            if (form.id === "profile-form") {
                 event.preventDefault();
+
+                const formData = new FormData(form);
+                const username = String(formData.get("username") || "").trim();
+                const bio = String(formData.get("bio") || "").trim();
+                const message = document.getElementById("profile-message");
+
+                if (!username) {
+                    if (message) message.textContent = "Имя не может быть пустым.";
+                    return;
+                }
+
+                try {
+                    const { error } = await supabaseClient
+                        .from("profiles")
+                        .update({
+                            username,
+                            avatar_url: selectedAvatarUrl || null,
+                            bio
+                        })
+                        .eq("id", currentUser.id);
+
+                    if (error) throw error;
+
+                    if (message) message.textContent = "Профиль сохранён.";
+                    await renderProfile();
+                } catch (error) {
+                    console.error(error);
+                    if (message) message.textContent = error.message || "Не удалось сохранить профиль.";
+                }
+
+                return;
+            }
+
+            if (form.matches(".discussion-form[data-form-game]")) {
+                event.preventDefault();
+
+                if (!currentUser) {
+                    await renderAuth();
+                    return;
+                }
 
                 const formData = new FormData(form);
                 const title = String(formData.get("title") || "").trim();
                 const message = String(formData.get("message") || "").trim();
-                const scope = form.dataset.formScope;
+                const game = form.dataset.formGame;
                 const overview = form.dataset.overview === "true";
 
-                if (!title || !message) return;
-
                 try {
-                    const topic = await createTopic(scope, title, message);
-                    await renderTopic(topic.id, scope, overview);
+                    const topic = await createTopic(game, title, message);
+                    await renderTopic(topic.id, game, overview);
                 } catch (error) {
                     console.error(error);
                     alert(error.message || "Не удалось создать тему.");
@@ -2288,10 +2211,13 @@
             if (form.id === "reply-form") {
                 event.preventDefault();
 
-                const formData = new FormData(form);
-                const message = String(formData.get("message") || "").trim();
+                if (!currentUser) {
+                    await renderAuth();
+                    return;
+                }
 
-                if (!state.topicId || !message) return;
+                const message = String(new FormData(form).get("message") || "").trim();
+                if (!message || !state.topicId) return;
 
                 try {
                     await addComment(state.topicId, message);
@@ -2303,20 +2229,48 @@
             }
         });
 
-        document.getElementById("profile-drawer-toggle").addEventListener("click", () => {
-            setProfileDrawerOpen(true);
-        });
+        async function refreshCurrentView() {
+            if (state.page === "home") await renderHome();
+            else if (state.page === "discussions") await renderDiscussions(state.expandedGame);
+            else if (state.page === "game-discussions") await renderGameDiscussions(state.discussionScope);
+            else if (state.page === "topic" && state.topicId) {
+                await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
+            } else if (state.page === "profile") {
+                await renderProfile();
+            }
+        }
 
-        document.getElementById("profile-close").addEventListener("click", () => {
-            setProfileDrawerOpen(false);
-        });
+        function startRealtime() {
+            if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
 
-        document.getElementById("profile-overlay").addEventListener("click", () => {
-            setProfileDrawerOpen(false);
-        });
+            realtimeChannel = supabaseClient
+                .channel("time-to-game-live-updates")
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "topics"
+                }, () => refreshCurrentView())
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "comments"
+                }, () => refreshCurrentView())
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "news"
+                }, () => {
+                    if (state.page === "home") refreshCurrentView();
+                })
+                .subscribe();
+        }
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") setProfileDrawerOpen(false);
+        document.addEventListener("click", (event) => {
+            const authButton = event.target.closest("#auth-nav-button");
+            if (authButton && currentUser) {
+                event.preventDefault();
+                renderProfile();
+            }
         });
 
         window.addEventListener("resize", resizeCanvases);
@@ -2329,19 +2283,16 @@
             currentUser = session?.user || null;
             updateAuthButton();
 
-            if (
-                state.page === "topic"
-                || state.page === "discussions"
-                || state.page === "game-discussions"
-            ) {
-                window.setTimeout(() => refreshCurrentView(), 0);
-            }
-
-            const drawer = document.getElementById("profile-drawer");
-            if (drawer?.classList.contains("open")) {
-                window.setTimeout(() => loadProfileDrawer(), 0);
-            }
+            window.setTimeout(() => {
+                if (state.page === "profile" && currentUser) renderProfile();
+                else if (state.page === "discussions" && !currentUser) renderDiscussions();
+            }, 0);
         });
+
+        function updateAuthButton() {
+            const button = document.getElementById("auth-nav-button");
+            if (button) button.textContent = currentUser ? "ПРОФИЛЬ" : "РЕГИСТРАЦИЯ";
+        }
 
         async function initializeSite() {
             resizeCanvases();
@@ -2349,7 +2300,6 @@
             requestAnimationFrame(animate);
 
             const { data, error } = await supabaseClient.auth.getSession();
-
             if (error) console.error(error);
 
             currentUser = data?.session?.user || null;
