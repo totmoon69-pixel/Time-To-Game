@@ -15,7 +15,7 @@
             --border: #dedce0;
             --page-bg: #fff;
             --panel-bg: rgba(255, 255, 255, 0.94);
-            --header-bg: rgba(255, 255, 255, 0.82);
+            --header-bg: rgba(255, 255, 255, 0.86);
             --accent: #29252a;
             --header-height: 300px;
             --compact-header-height: 118px;
@@ -573,9 +573,10 @@
     <main id="app"></main>
     <footer class="site-footer">TIME TO GAME</footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const supabaseClient = window.supabase.createClient(
+    <script type="module">
+        import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+        const supabaseClient = createClient(
             "https://xllhnlpahqukrlafxqjd.supabase.co",
             "sb_publishable_jI6BqluJZPtuWNPWSlXAhA_63lYd9k3"
         );
@@ -648,7 +649,6 @@
 
         let currentUser = null;
         let authMode = "login";
-        let allNews = [];
         let realtimeChannel = null;
 
         function escapeHtml(value) {
@@ -695,6 +695,7 @@
 
         function updateAuthButton() {
             const button = document.getElementById("auth-nav-button");
+
             if (button) {
                 button.textContent = currentUser ? "МОЙ АККАУНТ" : "АККАУНТ";
             }
@@ -726,6 +727,7 @@
 
         async function logoutUser() {
             const { error } = await supabaseClient.auth.signOut();
+
             if (error) throw error;
         }
 
@@ -771,8 +773,14 @@
                 ...commentRows.map((comment) => comment.user_id)
             ]);
 
-            return topicRows.map((topic) => {
-                const messages = commentRows
+            return topicRows.map((topic) => ({
+                id: topic.id,
+                scope: topic.game,
+                title: topic.title,
+                userId: topic.user_id,
+                author: names.get(topic.user_id) || "Пользователь",
+                createdAt: topic.created_at,
+                messages: commentRows
                     .filter((comment) => comment.topic_id === topic.id)
                     .map((comment) => ({
                         id: comment.id,
@@ -780,18 +788,8 @@
                         author: names.get(comment.user_id) || "Пользователь",
                         text: comment.body,
                         date: comment.created_at
-                    }));
-
-                return {
-                    id: topic.id,
-                    scope: topic.game,
-                    title: topic.title,
-                    userId: topic.user_id,
-                    author: names.get(topic.user_id) || "Пользователь",
-                    createdAt: topic.created_at,
-                    messages
-                };
-            });
+                    }))
+            }));
         }
 
         async function fetchTopic(topicId, scope) {
@@ -862,6 +860,7 @@
                 });
 
             if (commentError) throw commentError;
+
             return topic;
         }
 
@@ -911,9 +910,8 @@
 
             try {
                 const articles = await loadNews();
-                allNews = articles;
-
                 const list = app.querySelector(".news-list");
+
                 if (!list || state.page !== "home") return;
 
                 list.innerHTML = articles.length
@@ -930,8 +928,9 @@
             } catch (error) {
                 console.error(error);
                 const list = app.querySelector(".news-list");
+
                 if (list) {
-                    list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте подключение и RLS в Supabase.</div>`;
+                    list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте таблицу news и настройки RLS.</div>`;
                 }
             }
         }
@@ -1172,7 +1171,12 @@
                     topicRows = await fetchTopics(expandedGame);
                 } catch (error) {
                     console.error(error);
-                    setPage(`<section class="view"><h1 class="page-heading">Обсуждения игр</h1><div class="empty-state">Не удалось загрузить темы. Проверьте таблицы и RLS в Supabase.</div></section>`);
+                    setPage(`
+                        <section class="view">
+                            <h1 class="page-heading">Обсуждения игр</h1>
+                            <div class="empty-state">Не удалось загрузить темы. Проверьте таблицы и RLS в Supabase.</div>
+                        </section>
+                    `);
                     return;
                 }
             }
@@ -1442,7 +1446,9 @@
 
                 try {
                     if (authMode === "register") {
-                        if (!username) throw new Error("Введите имя пользователя.");
+                        if (!username) {
+                            throw new Error("Введите имя пользователя.");
+                        }
 
                         const data = await registerUser(email, password, username);
 
@@ -1461,7 +1467,9 @@
                     }
                 } catch (error) {
                     console.error(error);
-                    if (message) message.textContent = error.message || "Не удалось выполнить действие.";
+                    if (message) {
+                        message.textContent = error.message || "Не удалось выполнить действие.";
+                    }
                 }
 
                 return;
@@ -1499,7 +1507,11 @@
 
                 try {
                     await addComment(state.topicId, message);
-                    await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
+                    await renderTopic(
+                        state.topicId,
+                        state.discussionScope,
+                        state.topicFromOverview
+                    );
                 } catch (error) {
                     console.error(error);
                     alert(error.message || "Не удалось отправить комментарий.");
@@ -1519,7 +1531,11 @@
             } else if (state.page === "game-discussions") {
                 await renderGameDiscussions(state.discussionScope);
             } else if (state.page === "topic" && state.topicId && state.discussionScope) {
-                await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
+                await renderTopic(
+                    state.topicId,
+                    state.discussionScope,
+                    state.topicFromOverview
+                );
             }
         }
 
@@ -1549,7 +1565,9 @@
                     schema: "public",
                     table: "news"
                 }, () => {
-                    if (state.page === "home") refreshCurrentView();
+                    if (state.page === "home") {
+                        refreshCurrentView();
+                    }
                 })
                 .subscribe((status) => {
                     if (status === "CHANNEL_ERROR") {
@@ -1562,7 +1580,11 @@
             currentUser = session?.user || null;
             updateAuthButton();
 
-            if (state.page === "topic" || state.page === "discussions" || state.page === "game-discussions") {
+            if (
+                state.page === "topic"
+                || state.page === "discussions"
+                || state.page === "game-discussions"
+            ) {
                 window.setTimeout(() => refreshCurrentView(), 0);
             }
         });
