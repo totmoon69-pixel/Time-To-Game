@@ -997,7 +997,7 @@
         ];
 
         const state = {
-            page: "home",
+            page: "welcome",
             game: null,
             category: null,
             topicId: null,
@@ -1014,7 +1014,18 @@
             screenshotUrls: [],
             audioTracks: [],
             currentTrackIndex: 0,
-            currentThreadId: null
+            currentThreadId: null,
+            isAdmin: false,
+            isBanned: false,
+            commentCount: 0,
+            profileBio: "",
+            profileAvatar: "",
+            avatarZoom: 1,
+            avatarX: 0,
+            avatarY: 0,
+            gameLikes: { jester: 0, renovation: 0 },
+            likedGames: new Set(),
+            gameMedia: { jester: [], renovation: [] }
         };
 
         let currentUser = null;
@@ -1093,6 +1104,7 @@
             const isJester = state.gameContext && state.game === "jester";
             const isRenovation = state.gameContext && state.game === "renovation";
             const isDark = !state.gameContext && localStorage.getItem(homeThemeKey) === "dark";
+
             document.body.classList.toggle("theme-jester", isJester);
             document.body.classList.toggle("theme-renovation", isRenovation);
             document.body.classList.toggle("theme-dark", isDark);
@@ -1132,9 +1144,15 @@
         }
 
         async function restoreRoute(route) {
-            if (!route) return renderHome();
+            if (!route) {
+                await renderHome();
+                return;
+            }
+
             authMode = route.authMode || "register";
-            if (route.page === "home") await renderHome();
+
+            if (route.page === "welcome") renderWelcome();
+            else if (route.page === "home") await renderHome();
             else if (route.page === "games") renderGames();
             else if (route.page === "game") renderGameOverview(route.game);
             else if (route.page === "game-chapter") renderGameChapter(route.game, route.category);
@@ -1148,7 +1166,7 @@
             else if (route.page === "chats") await renderChats(route.currentThreadId);
             else if (route.page === "chat") await renderChat(route.currentThreadId);
             else if (route.page === "cooperation") renderCooperation();
-            else await renderHome();
+            else renderWelcome();
         }
 
         function shouldAddHistoryEntry(event) {
@@ -1247,6 +1265,7 @@
                 !active.some((other) => Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05)
             );
             if (!available.length) return;
+
             const hexagon = available[Math.floor(Math.random() * available.length)];
             hexagon.phase = "rising";
             hexagon.started = now;
@@ -1259,10 +1278,12 @@
         function drawHexes(now) {
             const dark = document.body.classList.contains("theme-dark");
             hexContext.save();
+
             for (const hexagon of hexagons) {
                 updateHex(hexagon, now);
                 const lift = hexagon.lift;
                 drawHexPath(hexContext, hexagon.x, hexagon.y - lift * 18, hexagon.size + lift * 3);
+
                 if (lift > .01) {
                     hexContext.save();
                     hexContext.fillStyle = `rgba(255,23,56,${lift * .08})`;
@@ -1279,7 +1300,9 @@
                     hexContext.stroke();
                 }
             }
+
             hexContext.restore();
+
             if (!state.gameContext && now >= nextHexTime) {
                 startRandomHex(now);
                 nextHexTime = now + 180 + Math.random() * 400;
@@ -1288,7 +1311,11 @@
 
         function drawRain(deltaTime, now) {
             effectContext.clearRect(0, 0, canvasWidth, canvasHeight);
-            if (!(state.gameContext && state.game === "jester")) { raindrops = []; return; }
+
+            if (!(state.gameContext && state.game === "jester")) {
+                raindrops = [];
+                return;
+            }
 
             if (raindrops.length < 340 && now >= nextRainTime) {
                 for (let i = 0; i < 8 && raindrops.length < 340; i++) {
@@ -1308,14 +1335,17 @@
             const dt = Math.min(deltaTime / 1000, .04);
             effectContext.save();
             effectContext.lineCap = "round";
+
             for (let i = raindrops.length - 1; i >= 0; i--) {
                 const drop = raindrops[i];
                 drop.y += (drop.speed + windY * 300) * dt;
                 drop.x += (drop.drift + windX * 600) * dt;
+
                 if (drop.y - drop.length > canvasHeight || drop.x < -80 || drop.x > canvasWidth + 80) {
                     raindrops.splice(i, 1);
                     continue;
                 }
+
                 effectContext.beginPath();
                 effectContext.moveTo(drop.x, drop.y);
                 effectContext.lineTo(drop.x + drop.drift * .035 + windX * 3, drop.y - drop.length);
@@ -1323,12 +1353,17 @@
                 effectContext.lineWidth = drop.width;
                 effectContext.stroke();
             }
+
             effectContext.restore();
         }
 
         function drawSandStorm(deltaTime) {
             effectContext.clearRect(0, 0, canvasWidth, canvasHeight);
-            if (!(state.gameContext && state.game === "renovation")) { sandParticles = []; return; }
+
+            if (!(state.gameContext && state.game === "renovation")) {
+                sandParticles = [];
+                return;
+            }
 
             while (sandParticles.length < 200) {
                 sandParticles.push({
@@ -1342,43 +1377,53 @@
 
             const dt = Math.min(deltaTime / 1000, .04);
             effectContext.save();
+
             for (const particle of sandParticles) {
                 particle.x += (particle.speed + windX * 420) * dt;
                 particle.y += windY * 220 * dt;
+
                 if (particle.x > canvasWidth + 5) particle.x = -5;
                 if (particle.x < -5) particle.x = canvasWidth + 5;
                 if (particle.y > canvasHeight + 5) particle.y = -5;
                 if (particle.y < -5) particle.y = canvasHeight + 5;
+
                 effectContext.beginPath();
                 effectContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
                 effectContext.fillStyle = `rgba(225,190,125,${particle.opacity})`;
                 effectContext.fill();
             }
+
             effectContext.restore();
         }
 
         function animate(now) {
             const dt = previousFrameTime ? now - previousFrameTime : 16;
             previousFrameTime = now;
+
             windX += (targetWindX - windX) * .06;
             windY += (targetWindY - windY) * .06;
             targetWindX *= .94;
             targetWindY *= .94;
+
             hexContext.clearRect(0, 0, canvasWidth, canvasHeight);
             effectContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
             if (state.gameContext && state.game === "jester") drawRain(dt, now);
             else if (state.gameContext && state.game === "renovation") drawSandStorm(dt);
             else drawHexes(now);
+
             requestAnimationFrame(animate);
         }
 
         window.addEventListener("pointermove", (event) => {
             const now = performance.now();
+
             if (previousPointerX !== null && previousPointerY !== null) {
                 const elapsed = Math.max(16, now - previousPointerTime);
                 targetWindX = Math.max(-1, Math.min(1, ((event.clientX - previousPointerX) / elapsed) * 8));
                 targetWindY = Math.max(-1, Math.min(1, ((event.clientY - previousPointerY) / elapsed) * 8));
             }
+
             previousPointerX = event.clientX;
             previousPointerY = event.clientY;
             previousPointerTime = now;
@@ -1388,7 +1433,11 @@
             if (!supabaseClient) throw new Error("Подключение к базе данных недоступно.");
             const unique = [...new Set(ids.filter(Boolean))];
             if (!unique.length) return new Map();
-            const { data, error } = await supabaseClient.rpc("get_public_profiles", { p_user_ids: unique });
+
+            const { data, error } = await supabaseClient.rpc("get_public_profiles", {
+                p_user_ids: unique
+            });
+
             if (error) throw error;
             return new Map((data || []).map((profile) => [profile.id, profile]));
         }
@@ -1399,6 +1448,7 @@
                 .select("id, game, title, user_id, created_at")
                 .eq("game", game)
                 .order("created_at", { ascending: false });
+
             if (error) throw error;
             if (!topics?.length) return [];
 
@@ -1407,6 +1457,7 @@
                 .select("id, topic_id, user_id, body, created_at")
                 .in("topic_id", topics.map((topic) => topic.id))
                 .order("created_at", { ascending: true });
+
             if (commentsError) throw commentsError;
 
             const profiles = await getProfiles([
@@ -1431,6 +1482,7 @@
                 .eq("id", id)
                 .eq("game", game)
                 .maybeSingle();
+
             if (error) throw error;
             if (!topic) return null;
 
@@ -1439,6 +1491,7 @@
                 .select("id, topic_id, user_id, body, created_at")
                 .eq("topic_id", id)
                 .order("created_at", { ascending: true });
+
             if (commentsError) throw commentsError;
 
             const profiles = await getProfiles([topic.user_id, ...(comments || []).map((comment) => comment.user_id)]);
@@ -1555,268 +1608,6 @@
             `);
         }
 
-        function renderAudioPlayer() {
-            const track = state.audioTracks[state.currentTrackIndex];
-            return `
-                <div class="media-upload">
-                    <label for="audio-files">Добавить треки</label>
-                    <input id="audio-files" type="file" accept="audio/*" multiple>
-                    <label for="audio-url">Или добавить прямую ссылку</label>
-                    <input class="text-input" id="audio-url" type="url" placeholder="Ссылка на MP3, OGG или WAV">
-                    <input class="text-input" id="audio-track-name" type="text" placeholder="Название трека">
-                    <button class="primary-button" type="button" data-action="add-audio-url">Добавить трек</button>
-                </div>
-                <div class="audio-player">
-                    <audio id="game-audio" preload="metadata" src="${track ? escapeHtml(track.url) : ""}"></audio>
-                    <strong id="current-track-name">${track ? escapeHtml(track.name) : "Трек не выбран"}</strong>
-                    <div class="track-list">
-                        ${state.audioTracks.length
-                            ? state.audioTracks.map((item, index) => `
-                                <button class="track-button ${index === state.currentTrackIndex ? "active" : ""}" type="button" data-action="select-track" data-index="${index}">
-                                    <span class="track-number">${String(index + 1).padStart(2, "0")}</span>${escapeHtml(item.name)}
-                                </button>
-                            `).join("")
-                            : `<p>Плейлист пока пуст.</p>`}
-                    </div>
-                    <div class="audio-controls">
-                        <button type="button" data-action="toggle-audio">▶</button>
-                        <input class="seek-slider" id="audio-seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
-                        <span class="media-time" id="audio-time">0:00 / 0:00</span>
-                        <button type="button" data-action="audio-mute">🔊</button>
-                        <input class="volume-slider" id="audio-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Громкость">
-                    </div>
-                </div>
-            `;
-        }
-
-        function refreshGameChapter() {
-            if (state.page === "game-chapter") renderGameChapter(state.game, state.category);
-        }
-
-        function updateVideoUI() {
-            const video = document.getElementById("game-video");
-            if (!video) return;
-            const time = document.getElementById("video-time");
-            const seek = document.getElementById("video-seek");
-            const play = document.querySelector('[data-action="toggle-video"]');
-            const mute = document.querySelector('[data-action="video-mute"]');
-            if (time) time.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
-            if (seek && Number.isFinite(video.duration) && video.duration > 0) seek.value = String(Math.round(video.currentTime / video.duration * 1000));
-            if (play) play.textContent = video.paused ? "▶" : "Ⅱ";
-            if (mute) mute.textContent = video.muted || video.volume === 0 ? "🔇" : "🔊";
-        }
-
-        function updateAudioUI() {
-            const audio = document.getElementById("game-audio");
-            if (!audio) return;
-            const time = document.getElementById("audio-time");
-            const seek = document.getElementById("audio-seek");
-            const play = document.querySelector('[data-action="toggle-audio"]');
-            const mute = document.querySelector('[data-action="audio-mute"]');
-            if (time) time.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
-            if (seek && Number.isFinite(audio.duration) && audio.duration > 0) seek.value = String(Math.round(audio.currentTime / audio.duration * 1000));
-            if (play) play.textContent = audio.paused ? "▶" : "Ⅱ";
-            if (mute) mute.textContent = audio.muted || audio.volume === 0 ? "🔇" : "🔊";
-        }
-
-        function selectTrack(index, autoplay = true) {
-            if (!state.audioTracks[index]) return;
-            state.currentTrackIndex = index;
-            const audio = document.getElementById("game-audio");
-            if (audio) {
-                audio.src = state.audioTracks[index].url;
-                audio.load();
-                if (autoplay) audio.play().catch(() => {});
-            }
-            document.querySelectorAll(".track-button").forEach((button, i) => button.classList.toggle("active", i === index));
-            const name = document.getElementById("current-track-name");
-            if (name) name.textContent = state.audioTracks[index].name;
-        }
-
-        function renderGameChapter(game, category) {
-            state.page = "game-chapter";
-            state.game = game;
-            state.category = category;
-            state.gameContext = true;
-            setTheme();
-            setActive("open-games");
-
-            if (game === "jester") {
-                const chapter = jesterChapters.find((item) => item.id === category);
-                if (!chapter) return renderGameOverview(game);
-                state.jesterChapter = category;
-
-                setPage(`
-                    <section class="view">
-                        <button class="back-button" type="button" data-action="back-game-overview" data-game="jester">Назад к JESTER</button>
-                        <div class="game-hero jester"><h1>JESTER</h1><p>${escapeHtml(chapter.number)} — ${escapeHtml(chapter.title)}</p></div>
-                        <section class="game-panel"><h2>${escapeHtml(chapter.title)}</h2><p>Материалы главы и подробности разработки появятся здесь.</p></section>
-                        <nav class="chapter-sections">
-                            ${chapterCategories.map((name) => `
-                                <button class="section-button ${state.jesterCategory === name ? "active" : ""}" type="button" data-action="select-jester-category" data-category="${escapeHtml(name)}">${escapeHtml(name)}</button>
-                            `).join("")}
-                        </nav>
-                        <section class="game-panel">
-                            <h2>${escapeHtml(state.jesterCategory)}</h2>
-                            ${state.jesterCategory === "Саундтрек" ? renderAudioPlayer() : `<p>Материалы раздела «${escapeHtml(state.jesterCategory)}» появятся здесь.</p>`}
-                        </section>
-                    </section>
-                `);
-                return;
-            }
-
-            const info = renovationArticles[category];
-            if (!info) return renderGameOverview(game);
-
-            setPage(`
-                <section class="view">
-                    <button class="back-button" type="button" data-action="back-game-overview" data-game="renovation">Назад к RENOVATION</button>
-                    <div class="game-hero renovation"><h1>RENOVATION</h1><p>${escapeHtml(category)}</p></div>
-                    <section class="game-panel">
-                        <h2>${escapeHtml(info[0])}</h2>
-                        <p>${escapeHtml(info[1])}</p>
-                        ${category === "МУЗЫКА" ? renderAudioPlayer() : ""}
-                    </section>
-                </section>
-            `);
-        }
-
-        async function renderHome() {
-            state.page = "home";
-            state.gameContext = false;
-            state.game = null;
-            state.topicId = null;
-            setTheme();
-            setActive("open-home");
-
-            setPage(`
-                <section class="view">
-                    ${titleBlock("Новости разработки", "Последние новости и обновления TIME TO GAME.")}
-                    <div class="news-list"><div class="empty-state">Новости загружаются...</div></div>
-                </section>
-            `);
-
-            if (!supabaseClient) {
-                app.querySelector(".news-list").innerHTML = `<div class="empty-state">Подключение к Supabase недоступно.</div>`;
-                return;
-            }
-            await updateNewsListInPlace();
-        }
-
-        async function updateNewsListInPlace() {
-            const list = document.querySelector(".news-list");
-            if (!list || state.page !== "home" || !supabaseClient) return;
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from("news")
-                    .select("id, title, excerpt, content, published_at")
-                    .eq("published", true)
-                    .order("published_at", { ascending: false });
-                if (error) throw error;
-                if (!list.isConnected || state.page !== "home") return;
-
-                list.innerHTML = data?.length
-                    ? data.map((article) => `
-                        <button class="news-card" type="button" data-action="open-news-article" data-id="${escapeHtml(article.id)}">
-                            <span class="news-date">${escapeHtml(formatDate(article.published_at))}</span>
-                            <h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.excerpt)}</p>
-                        </button>
-                    `).join("")
-                    : `<div class="empty-state">Опубликованных новостей пока нет.</div>`;
-            } catch (error) {
-                console.error(error);
-                if (list.isConnected) list.innerHTML = `<div class="empty-state">Не удалось загрузить новости.</div>`;
-            }
-        }
-
-        async function renderNewsArticle(id) {
-            state.page = "news-article";
-            state.gameContext = false;
-            state.game = null;
-            state.newsArticleId = id;
-            setTheme();
-            setActive("open-home");
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from("news")
-                    .select("title, content, published_at")
-                    .eq("id", id)
-                    .eq("published", true)
-                    .maybeSingle();
-                if (error) throw error;
-                if (!data) return renderHome();
-
-                setPage(`
-                    <section class="view">
-                        <button class="back-button" type="button" data-action="open-home">Назад к новостям</button>
-                        <article class="panel">
-                            <span class="news-date">${escapeHtml(formatDate(data.published_at))}</span>
-                            <h2>${escapeHtml(data.title)}</h2><p>${escapeHtml(data.content)}</p>
-                        </article>
-                    </section>
-                `);
-            } catch (error) {
-                setPage(`<div class="empty-state">Не удалось загрузить новость.</div>`);
-            }
-        }
-
-        function renderGames() {
-            state.page = "games";
-            state.gameContext = false;
-            state.game = null;
-            setTheme();
-            setActive("open-games");
-            setPage(`
-                <section class="view">
-                    ${titleBlock("Игры", "Выберите проект.")}
-                    <div class="game-grid">
-                        <button class="game-tile jester" type="button" data-action="open-game" data-game="jester"><h2>JESTER</h2></button>
-                        <button class="game-tile renovation" type="button" data-action="open-game" data-game="renovation"><h2>RENOVATION: OLD WORLD</h2></button>
-                        <div class="game-tile planned">В ПЛАНАХ</div>
-                        <div class="game-tile planned">В ПЛАНАХ</div>
-                    </div>
-                </section>
-            `);
-        }
-
-        function renderGameOverview(game) {
-            state.page = "game";
-            state.game = game;
-            state.gameContext = true;
-            state.category = "ОБ ИГРЕ";
-            state.jesterChapter = null;
-            setTheme();
-            setActive("open-games");
-
-            const items = game === "jester"
-                ? jesterChapters.map((chapter) => `
-                    <button class="chapter-card" type="button" data-action="open-game-chapter" data-game="jester" data-category="${chapter.id}">
-                        <span><strong>${escapeHtml(chapter.number)}</strong><span>${escapeHtml(chapter.title)}</span></span><span>→</span>
-                    </button>
-                `).join("")
-                : renovationSections.map((section) => `
-                    <button class="section-card" type="button" data-action="open-game-chapter" data-game="renovation" data-category="${escapeHtml(section)}">
-                        <span><strong>${escapeHtml(section)}</strong><span>Материалы раздела</span></span><span>→</span>
-                    </button>
-                `).join("");
-
-            setPage(`
-                <section class="view">
-                    <button class="back-button" type="button" data-action="open-games">Назад к играм</button>
-                    <div class="game-hero ${game}">
-                        <h1>${escapeHtml(gameNames[game])}</h1>
-                        <p>${game === "jester" ? "Маски, карнавал и история, которая только начинается." : "История, механики и фракции Старого мира."}</p>
-                    </div>
-                    ${renderAboutBlock(game)}
-                    <h2>${game === "jester" ? "Главы" : "Разделы проекта"}</h2>
-                    <div class="game-items">${items}</div>
-                    <button class="primary-button" type="button" data-action="open-game-discussion" data-game="${game}">Обсуждение игры</button>
-                </section>
-            `);
-        }
-
         function setTeaserFromUrl() {
             const raw = document.getElementById("teaser-url")?.value.trim();
             if (!raw) { alert("Вставьте ссылку на видео."); return; }
@@ -1856,734 +1647,814 @@
             renderGameOverview(state.game);
         }
 
-        async function renderAuth() {
-            state.page = "auth";
+        async function initialize() {
+            resizeCanvases();
+            updateThemeButton();
+            updateAuthButton();
+            requestAnimationFrame(animate);
+            updateScrollTopButton();
+
+            if (!supabaseClient) {
+                await renderWelcome();
+                return;
+            }
+
+            const { data, error } = await supabaseClient.auth.getSession();
+            if (error) console.error(error);
+
+            currentUser = data?.session?.user || null;
+            updateAuthButton();
+
+            if (currentUser) {
+                const [adminResult, bannedResult] = await Promise.all([
+                    supabaseClient.rpc("is_site_admin"),
+                    supabaseClient.rpc("is_user_banned")
+                ]);
+
+                state.isAdmin = !adminResult.error && Boolean(adminResult.data);
+                state.isBanned = !bannedResult.error && Boolean(bannedResult.data);
+
+                if (state.isBanned) {
+                    await supabaseClient.auth.signOut();
+                    currentUser = null;
+                    state.isAdmin = false;
+                    alert("Ваш аккаунт заблокирован.");
+                } else {
+                    startPresence();
+                }
+            }
+
+            startRealtime();
+            await renderWelcome();
+
+            history.replaceState({ ttg: true, route: captureRoute() }, "", location.href);
+            history.pushState({ ttg: true, route: captureRoute() }, "", location.href);
+        }
+
+        function renderWelcome() {
+            state.page = "welcome";
             state.gameContext = false;
             state.game = null;
             setTheme();
-            setActive("open-auth");
+            setActive("");
 
-            if (currentUser) return renderProfile();
+            const phrases = [
+                "Каждая секунда в жизни важна.",
+                "Каждая минута в жизни важна.",
+                "Каждый час в жизни важен.",
+                "Каждый день в жизни важен."
+            ];
+            const phrase = phrases[Math.floor(Math.random() * phrases.length)];
 
             setPage(`
                 <section class="view">
-                    ${titleBlock(authMode === "register" ? "Регистрация" : "Вход", "Создайте аккаунт или войдите.")}
-                    <article class="panel">
-                        <form id="auth-form" class="discussion-form">
-                            ${authMode === "register" ? `<input class="text-input" name="username" maxlength="40" placeholder="Ваше имя" required>` : ""}
-                            <input class="text-input" name="email" type="email" autocomplete="email" placeholder="Электронная почта" required>
-                            <input class="text-input" name="password" type="password" minlength="6" autocomplete="${authMode === "register" ? "new-password" : "current-password"}" placeholder="Пароль" required>
-                            <button class="primary-button" type="submit">${authMode === "register" ? "Создать аккаунт" : "Войти"}</button>
-                        </form>
-                        <button class="back-button" type="button" data-action="toggle-auth-mode">${authMode === "register" ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться"}</button>
-                        <p id="auth-message" class="muted" aria-live="polite"></p>
+                    <article class="panel" style="max-width:760px;margin:8vh auto;text-align:center;padding:clamp(30px,7vw,70px)">
+                        <h1 style="font:700 clamp(30px,6vw,58px) Georgia,serif">Добро пожаловать на сайт Time To Game!</h1>
+                        ${currentUser
+                            ? `<p style="font-size:22px">${escapeHtml(phrase)}</p><p>Рады видеть вас, ${escapeHtml(currentUser.user_metadata?.username || currentUser.email || "пользователь")}.</p>`
+                            : `<p>Зарегистрируйтесь, чтобы общаться, отправлять жалобы и просматривать профили пользователей.</p><button class="primary-button" type="button" data-action="open-auth">Зарегистрироваться</button>`}
                     </article>
                 </section>
             `);
         }
 
-        async function renderPublicProfile(userId) {
-            if (!currentUser) {
-                authMode = "register";
-                await renderAuth();
-                return;
-            }
-
-            state.page = "public-profile";
-            state.gameContext = false;
-            state.game = null;
-            state.viewedProfileId = userId;
-            setTheme();
-
-            try {
-                const { data: profile, error } = await supabaseClient
-                    .from("profiles")
-                    .select("id, username, avatar_url, bio")
-                    .eq("id", userId)
-                    .maybeSingle();
-                if (error) throw error;
-                if (!profile) throw new Error("Пользователь не найден или профиль недоступен.");
-
-                setPage(`
-                    <section class="view">
-                        <button class="back-button" type="button" data-action="open-home">Назад</button>
-                        ${titleBlock(profile.username || "Пользователь", "Профиль пользователя")}
-                        <article class="profile-panel">
-                            <div class="profile-avatar-preview">${avatarMarkup(profile.avatar_url, profile.username)}</div>
-                            <h2>О себе</h2>
-                            <p>${escapeHtml(profile.bio || "Описание пока не добавлено.")}</p>
-                            <button class="primary-button" type="button" data-action="start-chat" data-user-id="${escapeHtml(profile.id)}">Написать сообщение</button>
-                        </article>
-                    </section>
-                `);
-            } catch (error) {
-                console.error(error);
-                setPage(`<section class="view">${titleBlock("Профиль", "Не удалось загрузить профиль.")}<div class="empty-state">${escapeHtml(error.message)}</div></section>`);
-            }
-        }
-
-        async function renderProfile() {
-            if (!currentUser) return renderAuth();
-
-            state.page = "profile";
-            state.gameContext = false;
-            state.game = null;
-            setTheme();
-            setActive("open-auth");
-
-            try {
-                const { data: profile, error } = await supabaseClient
-                    .from("profiles")
-                    .select("id, username, avatar_url, bio")
-                    .eq("id", currentUser.id)
-                    .maybeSingle();
-                if (error) throw error;
-
-                const username = profile?.username || currentUser.user_metadata?.username || currentUser.email || "Пользователь";
-                selectedAvatarUrl = profile?.avatar_url || "";
-
-                const { data: ownComments, error: commentsError } = await supabaseClient
-                    .from("comments")
-                    .select("topic_id, created_at")
-                    .eq("user_id", currentUser.id)
-                    .order("created_at", { ascending: false })
-                    .limit(30);
-                if (commentsError) throw commentsError;
-
-                const { data: ownTopics, error: ownTopicsError } = await supabaseClient
-                    .from("topics")
-                    .select("id, title, game, created_at")
-                    .eq("user_id", currentUser.id)
-                    .order("created_at", { ascending: false })
-                    .limit(30);
-                if (ownTopicsError) throw ownTopicsError;
-
-                const activity = new Map();
-                for (const topic of ownTopics || []) activity.set(topic.id, topic.created_at);
-                for (const comment of ownComments || []) {
-                    const previous = activity.get(comment.topic_id);
-                    if (!previous || new Date(comment.created_at) > new Date(previous)) activity.set(comment.topic_id, comment.created_at);
-                }
-
-                const topicIds = [...activity.keys()];
-                let topicRows = ownTopics || [];
-                const missingIds = topicIds.filter((id) => !topicRows.some((topic) => topic.id === id));
-
-                if (missingIds.length) {
-                    const { data } = await supabaseClient
-                        .from("topics")
-                        .select("id, title, game, created_at")
-                        .in("id", missingIds);
-                    topicRows = [...topicRows, ...(data || [])];
-                }
-
-                const recentTopics = topicRows
-                    .map((topic) => ({ ...topic, activityAt: activity.get(topic.id) || topic.created_at }))
-                    .sort((a, b) => new Date(b.activityAt) - new Date(a.activityAt))
-                    .slice(0, 5);
-
-                let friends = [];
-                let incoming = [];
-                try {
-                    const { data: rows, error: friendsError } = await supabaseClient.rpc("get_friend_data");
-                    if (!friendsError) {
-                        friends = (rows || []).filter((row) => row.request_status === "accepted");
-                        incoming = (rows || []).filter((row) => row.request_status === "pending" && row.incoming);
-                    }
-                } catch (error) {
-                    console.warn("Не удалось загрузить друзей:", error);
-                }
-
-                let recentChats = [];
-                try {
-                    const { data: threads, error: threadError } = await supabaseClient
-                        .from("dm_threads")
-                        .select("id, user_low, user_high, created_at")
-                        .or(`user_low.eq.${currentUser.id},user_high.eq.${currentUser.id}`)
-                        .order("created_at", { ascending: false })
-                        .limit(5);
-
-                    if (!threadError && threads?.length) {
-                        const otherIds = threads.map((thread) => thread.user_low === currentUser.id ? thread.user_high : thread.user_low);
-                        const profiles = await getProfiles(otherIds);
-                        recentChats = threads.map((thread) => {
-                            const otherId = thread.user_low === currentUser.id ? thread.user_high : thread.user_low;
-                            return { ...thread, username: profiles.get(otherId)?.username || "Пользователь" };
-                        });
-                    }
-                } catch (error) {
-                    console.warn("Не удалось загрузить последние чаты:", error);
-                }
-
-                setPage(`
-                    <section class="view">
-                        ${titleBlock("Ваш профиль", "Управляйте профилем, обсуждениями и контактами.")}
-                        <div class="profile-layout">
-                            <aside class="profile-side profile-recent">
-                                <h2>Недавние обсуждения</h2>
-                                ${recentTopics.length ? recentTopics.map((topic) => `
-                                    <button class="profile-activity" type="button" data-action="open-topic"
-                                        data-id="${escapeHtml(topic.id)}" data-game="${escapeHtml(topic.game)}" data-overview="false">
-                                        ${escapeHtml(topic.title)}
-                                        <small>${escapeHtml(gameNames[topic.game] || topic.game)} · ${escapeHtml(formatDate(topic.activityAt))}</small>
-                                    </button>
-                                `).join("") : `<p class="muted">Недавних обсуждений пока нет.</p>`}
-                            </aside>
-
-                            <article class="profile-panel profile-main">
-                                <form id="profile-form" class="discussion-form">
-                                    <div class="profile-top">
-                                        <div class="profile-avatar-column">
-                                            <div class="profile-avatar-preview" id="avatar-preview">${avatarMarkup(selectedAvatarUrl, username)}</div>
-                                            <div class="avatar-choices">
-                                                ${avatarPresets.map((preset, index) => `
-                                                    <button class="avatar-choice ${selectedAvatarUrl === preset.url ? "selected" : ""}"
-                                                        type="button" data-avatar-index="${index}" title="${escapeHtml(preset.name)}">
-                                                        <img src="${preset.url}" alt="${escapeHtml(preset.name)}">
-                                                    </button>
-                                                `).join("")}
-                                            </div>
-                                            <label for="avatar-file">Загрузить изображение</label>
-                                            <input class="text-input" id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
-                                            <p class="muted">Или выберите готовый аватар.</p>
-                                        </div>
-                                        <div>
-                                            <p><strong>${escapeHtml(username)}</strong></p>
-                                            <button class="back-button" type="button" data-action="logout">Выйти</button>
-                                            <label for="profile-username">Имя</label>
-                                            <input class="text-input" id="profile-username" name="username" maxlength="40" value="${escapeHtml(username)}" required>
-                                            <label for="profile-bio">О себе</label>
-                                            <textarea class="text-area profile-bio" id="profile-bio" name="bio" maxlength="500">${escapeHtml(profile?.bio || "")}</textarea>
-                                        </div>
-                                    </div>
-                                    <button class="primary-button" type="submit">Сохранить профиль</button>
-                                    <p id="profile-message" class="muted" aria-live="polite"></p>
-                                </form>
-                            </article>
-
-                            <aside class="profile-side profile-friends" id="profile-friends">
-                                <h2>Друзья</h2>
-                                <form id="friend-form" class="discussion-form">
-                                    <input class="text-input" name="username" placeholder="Имя пользователя" required>
-                                    <button class="primary-button" type="submit">Отправить заявку</button>
-                                    <p id="friend-message" class="muted" aria-live="polite"></p>
-                                </form>
-
-                                ${incoming.length ? `
-                                    <h3>Входящие заявки</h3>
-                                    ${incoming.map((friend) => `
-                                        <div class="friend-row">
-                                            <button class="friend-avatar-button" type="button" data-profile-user="${escapeHtml(friend.friend_id)}">
-                                                ${avatarMarkup(friend.avatar_url, friend.username)}
-                                            </button>
-                                            <span class="friend-info">${escapeHtml(friend.username)}</span>
-                                            <button class="primary-button" type="button" data-accept="${escapeHtml(friend.request_id)}">Принять</button>
-                                            <button class="back-button" type="button" data-reject="${escapeHtml(friend.request_id)}">Отклонить</button>
-                                        </div>
-                                    `).join("")}
-                                ` : ""}
-
-                                <h3>Ваши друзья</h3>
-                                ${friends.length ? friends.map((friend) => `
-                                    <div class="friend-row">
-                                        <button class="friend-avatar-button" type="button" data-profile-user="${escapeHtml(friend.friend_id)}">
-                                            ${avatarMarkup(friend.avatar_url, friend.username)}
-                                        </button>
-                                        <span class="friend-info">${escapeHtml(friend.username)}</span>
-                                        <button class="primary-button" type="button" data-action="start-chat" data-user-id="${escapeHtml(friend.friend_id)}">Написать</button>
-                                    </div>
-                                `).join("") : `<p class="muted">Друзей пока нет.</p>`}
-
-                                <h3>Недавние чаты</h3>
-                                ${recentChats.length ? recentChats.map((chat) => `
-                                    <button class="profile-activity" type="button" data-action="open-chat" data-thread-id="${escapeHtml(chat.id)}">
-                                        ${escapeHtml(chat.username)}
-                                        <small>${escapeHtml(formatDate(chat.created_at))}</small>
-                                    </button>
-                                `).join("") : `<p class="muted">Недавних чатов пока нет.</p>`}
-                            </aside>
-                        </div>
-                    </section>
-                `);
-            } catch (error) {
-                console.error(error);
-                setPage(`<section class="view">${titleBlock("Ваш профиль", "")}<div class="empty-state">Ошибка загрузки профиля: ${escapeHtml(error.message)}</div></section>`);
-            }
-        }
-
-        async function renderDiscussions(expanded = null) {
-            state.page = "discussions";
-            state.gameContext = false;
-            state.game = null;
-            state.expandedGame = expanded;
-            setTheme();
-            setActive("open-discussions");
-
-            if (!currentUser) {
-                setPage(`<section class="view">${titleBlock("Обсуждения", "Войдите, чтобы участвовать.")}<button class="primary-button" data-action="open-auth">Войти</button></section>`);
-                return;
-            }
-
-            let topics = [];
-            if (expanded) {
-                try { topics = await fetchTopics(expanded); }
-                catch (error) {
-                    setPage(`<div class="empty-state">${escapeHtml(error.message)}</div>`);
-                    return;
-                }
-            }
-
-            setPage(`
-                <section class="view">
-                    ${titleBlock("Обсуждения", "Выберите игру.")}
-                    ${["jester", "renovation"].map((game) => `
-                        <section class="game-panel">
-                            <button class="section-button" type="button" data-action="toggle-discussion-game" data-game="${game}">${escapeHtml(gameNames[game])}</button>
-                            ${expanded === game ? topicsMarkup(game, topics, true) : ""}
-                        </section>
-                    `).join("")}
-                </section>
-            `);
-        }
-
-        function topicsMarkup(game, topics, overview) {
-            return `
-                <div class="discussion-tools">
-                    <input class="text-input topic-search" type="search" placeholder="Поиск по темам">
-                    <button class="primary-button" type="button" data-action="show-create-topic" data-game="${game}">Создать тему</button>
-                </div>
-                <form class="discussion-form" data-form-game="${game}" data-overview="${overview}" hidden>
-                    <input class="text-input" name="title" maxlength="100" placeholder="Название темы" required>
-                    <textarea class="text-area" name="message" maxlength="3000" placeholder="Первое сообщение" required></textarea>
-                    <button class="primary-button" type="submit">Опубликовать</button>
-                </form>
-                <div class="topic-list">
-                    ${topics.length ? topics.map((topic) => `
-                        <button class="topic-card" type="button" data-action="open-topic" data-id="${escapeHtml(topic.id)}" data-game="${game}" data-overview="${overview}">
-                            <span class="muted">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
-                            <h2>${escapeHtml(topic.title)}</h2>
-                            <p>Комментариев: ${topic.messages.length}</p>
-                        </button>
-                    `).join("") : `<div class="empty-state">Тем пока нет.</div>`}
-                </div>
-            `;
-        }
-
-        async function renderGameDiscussions(game) {
-            if (!currentUser) return renderDiscussions();
-            state.page = "game-discussions";
-            state.game = game;
-            state.gameContext = true;
-            state.discussionScope = game;
-            setTheme();
-            setActive("open-discussions");
-
-            try {
-                const topics = await fetchTopics(game);
-                setPage(`<section class="view"><button class="back-button" type="button" data-action="back-game" data-game="${game}">Назад к игре</button>${titleBlock(`Обсуждение ${gameNames[game]}`, "")}${topicsMarkup(game, topics, false)}</section>`);
-            } catch (error) {
-                setPage(`<div class="empty-state">${escapeHtml(error.message)}</div>`);
-            }
-        }
-
-        async function renderTopic(id, game, overview) {
-            if (!currentUser) return renderDiscussions();
-            state.page = "topic";
-            state.game = game;
-            state.gameContext = true;
-            state.topicId = id;
-            state.discussionScope = game;
-            state.topicFromOverview = overview;
-            setTheme();
-
-            try {
-                const topic = await fetchTopic(id, game);
-                if (!topic) return renderGameDiscussions(game);
-
-                setPage(`
-                    <section class="view">
-                        <button class="back-button" type="button" data-action="back-discussion-list" data-game="${game}" data-overview="${overview}">Назад к темам</button>
-                        ${titleBlock(topic.title, `Автор: ${topic.author}`)}
-                        <article class="panel">
-                            <div class="messages">${topic.messages.length ? topic.messages.map(commentMarkup).join("") : `<p class="muted">Комментариев пока нет.</p>`}</div>
-                            <form id="reply-form" class="discussion-form">
-                                <textarea class="text-area" name="message" maxlength="3000" placeholder="Комментарий" required></textarea>
-                                <button class="primary-button" type="submit">Отправить</button>
-                            </form>
-                        </article>
-                    </section>
-                `);
-            } catch (error) {
-                setPage(`<div class="empty-state">${escapeHtml(error.message)}</div>`);
-            }
-        }
-
-        async function renderChats(selectedThreadId = null) {
-            if (!currentUser) {
-                authMode = "register";
-                await renderAuth();
-                return;
-            }
-
-            state.page = "chats";
-            state.gameContext = false;
-            state.game = null;
-            state.currentThreadId = selectedThreadId;
-            setTheme();
-            setActive("open-chats");
-
-            try {
-                const { data: threads, error } = await supabaseClient
-                    .from("dm_threads")
-                    .select("id, user_low, user_high, created_at")
-                    .or(`user_low.eq.${currentUser.id},user_high.eq.${currentUser.id}`)
-                    .order("created_at", { ascending: false });
-                if (error) throw error;
-
-                const otherIds = (threads || []).map((thread) => thread.user_low === currentUser.id ? thread.user_high : thread.user_low);
-                const profiles = otherIds.length ? await getProfiles(otherIds) : new Map();
-
-                setPage(`
-                    <section class="view">
-                        ${titleBlock("Личные сообщения", "Ваши личные чаты и сообщения администрации.")}
-                        <div class="chat-layout">
-                            <aside class="chat-panel">
-                                <h2>Начать чат</h2>
-                                <form id="new-chat-form" class="discussion-form">
-                                    <input class="text-input" name="username" placeholder="Имя пользователя" required>
-                                    <button class="primary-button" type="submit">Открыть чат</button>
-                                    <p id="new-chat-message" class="muted" aria-live="polite"></p>
-                                </form>
-                                <h2>Ваши чаты</h2>
-                                <div class="chat-list">
-                                    ${(threads || []).length ? threads.map((thread) => {
-                                        const otherId = thread.user_low === currentUser.id ? thread.user_high : thread.user_low;
-                                        return `<button class="chat-list-button ${selectedThreadId === thread.id ? "active" : ""}" type="button" data-action="open-chat" data-thread-id="${escapeHtml(thread.id)}">${escapeHtml(profiles.get(otherId)?.username || "Пользователь")}</button>`;
-                                    }).join("") : `<p class="muted">Чатов пока нет.</p>`}
-                                </div>
-                            </aside>
-                            <section class="chat-panel" id="selected-chat-panel"><p class="muted">Выберите чат или начните новый.</p></section>
-                        </div>
-                    </section>
-                `);
-
-                if (selectedThreadId) await renderChat(selectedThreadId, true);
-            } catch (error) {
-                console.error(error);
-                setPage(`<section class="view">${titleBlock("Личные сообщения", "")}<div class="empty-state">${escapeHtml(error.message)}</div></section>`);
-            }
-        }
-
-        async function renderChat(threadId, insideChats = false) {
-            if (!currentUser) {
-                authMode = "register";
-                await renderAuth();
-                return;
-            }
-
-            try {
-                const { data: thread, error: threadError } = await supabaseClient
-                    .from("dm_threads")
-                    .select("id, user_low, user_high")
-                    .eq("id", threadId)
-                    .maybeSingle();
-                if (threadError) throw threadError;
-                if (!thread) throw new Error("Чат не найден или доступ запрещён.");
-
-                const otherId = thread.user_low === currentUser.id ? thread.user_high : thread.user_low;
-                const profileMap = await getProfiles([otherId]);
-                const otherUser = profileMap.get(otherId);
-
-                const { data: messages, error: messagesError } = await supabaseClient
-                    .from("dm_messages")
-                    .select("id, sender_id, body, is_report, created_at")
-                    .eq("thread_id", threadId)
-                    .order("created_at", { ascending: true });
-                if (messagesError) throw messagesError;
-
-                state.currentThreadId = threadId;
-
-                const markup = `
-                    <h2>${escapeHtml(otherUser?.username || "Пользователь")}</h2>
-                    <div class="chat-messages" id="chat-messages">
-                        ${(messages || []).length ? messages.map((message) => `
-                            <div class="chat-message ${message.sender_id === currentUser.id ? "mine" : ""} ${message.is_report ? "report" : ""}">
-                                ${escapeHtml(message.body)}
-                                <small>${escapeHtml(formatDate(message.created_at))}</small>
-                            </div>
-                        `).join("") : `<p class="muted">Сообщений пока нет.</p>`}
-                    </div>
-                    <form class="discussion-form" id="dm-form" data-thread-id="${escapeHtml(threadId)}">
-                        <textarea class="text-area" name="body" maxlength="3000" placeholder="Напишите сообщение" required></textarea>
-                        <button class="primary-button" type="submit">Отправить</button>
-                    </form>
-                `;
-
-                if (insideChats && state.page === "chats") {
-                    const panel = document.getElementById("selected-chat-panel");
-                    if (panel) panel.innerHTML = markup;
-                } else {
-                    state.page = "chat";
-                    state.gameContext = false;
-                    state.game = null;
-                    setTheme();
-                    setActive("open-chats");
-                    setPage(`<section class="view">${titleBlock("Личный чат", "")}<button class="back-button" type="button" data-action="open-chats">К списку чатов</button><section class="chat-panel">${markup}</section></section>`);
-                }
-
-                const box = document.getElementById("chat-messages");
-                if (box) box.scrollTop = box.scrollHeight;
-                startChatRealtime(threadId);
-            } catch (error) {
-                console.error(error);
-                alert(error.message || "Не удалось загрузить чат.");
-            }
-        }
-
-        function startChatRealtime(threadId) {
+        async function initializeSitePages() {
             if (!supabaseClient) return;
-            if (chatRealtimeChannel) supabaseClient.removeChannel(chatRealtimeChannel);
-            chatRealtimeChannel = supabaseClient
-                .channel(`dm-thread-${threadId}`)
-                .on("postgres_changes", {
-                    event: "INSERT",
-                    schema: "public",
-                    table: "dm_messages",
-                    filter: `thread_id=eq.${threadId}`
-                }, () => {
-                    if (state.currentThreadId !== threadId) return;
-                    if (state.page === "chat") renderChat(threadId);
-                    else if (state.page === "chats") renderChat(threadId, true);
+            const { data, error } = await supabaseClient.auth.getSession();
+            if (error) console.error(error);
+            currentUser = data?.session?.user || null;
+            updateAuthButton();
+
+            if (currentUser) {
+                const [adminResult, bannedResult] = await Promise.all([
+                    supabaseClient.rpc("is_site_admin"),
+                    supabaseClient.rpc("is_user_banned")
+                ]);
+                state.isAdmin = !adminResult.error && Boolean(adminResult.data);
+                state.isBanned = !bannedResult.error && Boolean(bannedResult.data);
+
+                if (state.isBanned) {
+                    await supabaseClient.auth.signOut();
+                    currentUser = null;
+                    state.isAdmin = false;
+                    alert("Ваш аккаунт заблокирован.");
+                } else {
+                    startPresence();
+                }
+            }
+
+            startRealtime();
+        }
+
+        async function startPresence() {
+            if (!currentUser || !supabaseClient) return;
+            if (presenceChannel) supabaseClient.removeChannel(presenceChannel);
+
+            presenceChannel = supabaseClient
+                .channel("time-to-game-presence", { config: { presence: { key: currentUser.id } } })
+                .on("presence", { event: "sync" }, () => {
+                    const presence = presenceChannel.presenceState();
+                    onlineUserIds = new Set(Object.values(presence).flat().map((entry) => entry.user_id).filter(Boolean));
+                    document.querySelectorAll("[data-friend-status]").forEach((status) => {
+                        const online = onlineUserIds.has(status.dataset.friendStatus);
+                        status.textContent = online ? "На сайте" : "Не в сети";
+                        status.classList.toggle("online", online);
+                    });
+                    const count = document.getElementById("online-friend-count");
+                    if (count) count.textContent = String(document.querySelectorAll(".friend-status.online").length);
+                })
+                .subscribe(async (status) => {
+                    if (status === "SUBSCRIBED") {
+                        await presenceChannel.track({ user_id: currentUser.id, online_at: new Date().toISOString() });
+                    }
+                });
+        }
+
+        function startRealtime() {
+            if (!supabaseClient) return;
+            if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+
+            realtimeChannel = supabaseClient
+                .channel("time-to-game-live-updates")
+                .on("postgres_changes", { event: "INSERT", schema: "public", table: "topics" }, () => {
+                    if (state.page === "discussions" && state.expandedGame) renderDiscussions(state.expandedGame);
+                })
+                .on("postgres_changes", { event: "INSERT", schema: "public", table: "comments" }, () => {
+                    if (state.page === "topic" && state.topicId) renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
+                })
+                .on("postgres_changes", { event: "*", schema: "public", table: "news" }, () => {
+                    if (state.page === "home") updateNewsListInPlace();
                 })
                 .subscribe();
         }
 
-        async function openDirectChat(otherUserId) {
+        function renderCooperation() {
+            state.page = "cooperation";
+            state.gameContext = false;
+            state.game = null;
+            setTheme();
+            setActive("open-cooperation");
+
+            setPage(`
+                <section class="view">
+                    ${titleBlock("Сотрудничество", "Связаться по вопросам сотрудничества.")}
+                    <article class="panel">
+                        <h2>Напишите мне</h2>
+                        <p>Электронная почта: <a href="mailto:totmoon69@gmail.com">totmoon69@gmail.com</a></p>
+                        <form id="cooperation-form" class="discussion-form">
+                            <input class="text-input" name="subject" maxlength="150" placeholder="Тема письма" required>
+                            <textarea class="text-area" name="message" maxlength="3000" placeholder="Ваше сообщение" required></textarea>
+                            <button class="primary-button" type="submit">Написать на почту</button>
+                        </form>
+                    </article>
+                </section>
+            `);
+        }
+
+        async function getMediaForGame(game) {
+            const { data, error } = await supabaseClient
+                .from("game_media")
+                .select("id, game, media_type, public_url, display_name, created_at")
+                .eq("game", game)
+                .order("created_at", { ascending: true });
+            if (error) throw error;
+            return data || [];
+        }
+
+        async function loadGameMedia(game) {
+            if (!supabaseClient) return;
+            try {
+                state.gameMedia[game] = await getMediaForGame(game);
+            } catch (error) {
+                console.error("Не удалось загрузить материалы игры:", error);
+            }
+        }
+
+        function renderUploadedMedia(game) {
+            const media = state.gameMedia[game] || [];
+            const videos = media.filter((item) => item.media_type === "video");
+            const images = media.filter((item) => item.media_type === "image");
+
+            return `
+                ${videos.map((item) => `
+                    <div class="teaser-player">
+                        <video class="teaser-video" controls preload="metadata" src="${escapeHtml(item.public_url)}"></video>
+                        <p>${escapeHtml(item.display_name || "Видео")}</p>
+                    </div>
+                `).join("")}
+                ${images.length ? `<div class="screenshot-grid">${images.map((item) => `
+                    <a href="${escapeHtml(item.public_url)}" target="_blank" rel="noopener noreferrer">
+                        <img src="${escapeHtml(item.public_url)}" alt="${escapeHtml(item.display_name || "Скриншот игры")}">
+                    </a>
+                `).join("")}</div>` : ""}
+                ${media.filter((item) => item.media_type === "audio").map((item) => `
+                    <div class="audio-player">
+                        <strong>${escapeHtml(item.display_name || "Музыка")}</strong>
+                        <audio controls preload="metadata" src="${escapeHtml(item.public_url)}" style="width:100%;margin-top:10px"></audio>
+                    </div>
+                `).join("")}
+            `;
+        }
+
+        function renderAdminMediaUploader(game) {
+            if (!state.isAdmin) return "";
+            return `
+                <section class="game-panel">
+                    <h2>Материалы администратора</h2>
+                    <p class="muted">Этот блок доступен только аккаунту администратора.</p>
+                    <form class="discussion-form" data-admin-upload-game="${game}">
+                        <label for="admin-media-${game}">Загрузить видео, аудио или изображения</label>
+                        <input class="text-input" id="admin-media-${game}" name="files" type="file" accept="video/*,audio/*,image/*" multiple required>
+                        <button class="primary-button" type="submit">Загрузить материалы</button>
+                        <p class="muted" data-upload-message></p>
+                    </form>
+                </section>
+            `;
+        }
+
+        function renderGameLikes(game) {
+            const liked = state.likedGames.has(game);
+            return `
+                <section class="game-panel">
+                    <button class="primary-button" type="button" data-action="toggle-like" data-game="${game}">
+                        ${liked ? "Убрать отметку" : "Нравится"} · <span data-like-count="${game}">${state.gameLikes[game] || 0}</span>
+                    </button>
+                </section>
+            `;
+        }
+
+        async function loadGameLikes(game) {
+            if (!supabaseClient) return;
+            try {
+                const { count, error } = await supabaseClient
+                    .from("game_likes")
+                    .select("id", { count: "exact", head: true })
+                    .eq("game", game);
+                if (!error) state.gameLikes[game] = count || 0;
+
+                if (currentUser) {
+                    const { data } = await supabaseClient
+                        .from("game_likes")
+                        .select("id")
+                        .eq("game", game)
+                        .eq("user_id", currentUser.id)
+                        .maybeSingle();
+
+                    if (data) state.likedGames.add(game);
+                    else state.likedGames.delete(game);
+                }
+            } catch (error) {
+                console.warn("Не удалось загрузить лайки:", error);
+            }
+        }
+
+        async function toggleGameLike(game) {
             if (!currentUser) {
                 authMode = "register";
                 await renderAuth();
                 return;
             }
-            const { data, error } = await supabaseClient.rpc("get_or_create_dm", { p_other_user_id: otherUserId });
+
+            const { error } = await supabaseClient.rpc("toggle_game_like", { p_game: game });
             if (error) throw error;
-            await renderChats(data);
+            await loadGameLikes(game);
+            renderGameOverview(game);
         }
 
-        async function handleClick(event) {
-            const profileButton = event.target.closest("[data-profile-user]");
-            if (profileButton) {
-                event.preventDefault();
-                if (!currentUser) {
-                    authMode = "register";
-                    await renderAuth();
-                } else {
-                    await renderPublicProfile(profileButton.dataset.profileUser);
+        async function renderGameComments(game) {
+            if (!currentUser) {
+                return `<section class="game-panel"><p>Войдите, чтобы читать и писать комментарии к игре.</p><button class="primary-button" type="button" data-action="open-auth">Войти</button></section>`;
+            }
+
+            const { data: comments, error } = await supabaseClient
+                .from("game_comments")
+                .select("id, user_id, body, created_at")
+                .eq("game", game)
+                .order("created_at", { ascending: true });
+
+            if (error) {
+                console.error(error);
+                return `<section class="game-panel"><p class="muted">Не удалось загрузить комментарии.</p></section>`;
+            }
+
+            const profiles = await getProfiles((comments || []).map((comment) => comment.user_id));
+
+            return `
+                <section class="game-panel">
+                    <h2>Комментарии</h2>
+                    <div class="messages">
+                        ${(comments || []).length ? comments.map((comment) => {
+                            const profile = profiles.get(comment.user_id);
+                            return `
+                                <div class="comment">
+                                    <button class="comment-avatar-button" type="button" data-profile-user="${escapeHtml(comment.user_id)}">
+                                        ${avatarMarkup(profile?.avatar_url, profile?.username)}
+                                    </button>
+                                    <strong class="comment-author">${escapeHtml(profile?.username || "Пользователь")}</strong>
+                                    <p class="comment-text">${escapeHtml(comment.body)}</p>
+                                </div>
+                            `;
+                        }).join("") : `<p class="muted">Комментариев пока нет.</p>`}
+                    </div>
+                    <form class="discussion-form" data-game-comment="${game}">
+                        <textarea class="text-area" name="body" maxlength="3000" placeholder="Напишите комментарий" required></textarea>
+                        <button class="primary-button" type="submit">Отправить комментарий</button>
+                    </form>
+                </section>
+            `;
+        }
+
+        async function renderGameOverview(game) {
+            state.page = "game";
+            state.game = game;
+            state.gameContext = true;
+            state.category = "ОБ ИГРЕ";
+            state.jesterChapter = null;
+            setTheme();
+            setActive("open-games");
+
+            await Promise.all([loadGameMedia(game), loadGameLikes(game)]);
+
+            const items = game === "jester"
+                ? jesterChapters.map((chapter) => `
+                    <button class="chapter-card" type="button" data-action="open-game-chapter" data-game="jester" data-category="${chapter.id}">
+                        <span><strong>${escapeHtml(chapter.number)}</strong><span>${escapeHtml(chapter.title)}</span></span><span>→</span>
+                    </button>
+                `).join("")
+                : renovationSections.map((section) => `
+                    <button class="section-card" type="button" data-action="open-game-chapter" data-game="renovation" data-category="${escapeHtml(section)}">
+                        <span><strong>${escapeHtml(section)}</strong><span>Материалы раздела</span></span><span>→</span>
+                    </button>
+                `).join("");
+
+            const gameComments = await renderGameComments(game);
+
+            setPage(`
+                <section class="view">
+                    <button class="back-button" type="button" data-action="open-games">Назад к играм</button>
+                    <div class="game-hero ${game}">
+                        <h1>${escapeHtml(gameNames[game])}</h1>
+                        <p>${game === "jester" ? "Маски, карнавал и история, которая только начинается." : "История, механики и фракции Старого мира."}</p>
+                    </div>
+                    ${renderAboutBlock(game)}
+                    ${renderUploadedMedia(game)}
+                    ${renderAdminMediaUploader(game)}
+                    ${renderGameLikes(game)}
+                    <h2>${game === "jester" ? "Главы" : "Разделы проекта"}</h2>
+                    <div class="game-items">${items}</div>
+                    ${gameComments}
+                    <button class="primary-button" type="button" data-action="open-game-discussion" data-game="${game}">Обсуждение игры</button>
+                </section>
+            `);
+        }
+
+        async function renderGameChapter(game, category) {
+            state.page = "game-chapter";
+            state.game = game;
+            state.category = category;
+            state.gameContext = true;
+            setTheme();
+            setActive("open-games");
+
+            if (game === "jester") {
+                const chapter = jesterChapters.find((item) => item.id === category);
+                if (!chapter) return renderGameOverview(game);
+                state.jesterChapter = category;
+
+                setPage(`
+                    <section class="view">
+                        <button class="back-button" type="button" data-action="back-game-overview" data-game="jester">Назад к JESTER</button>
+                        <div class="game-hero jester"><h1>JESTER</h1><p>${escapeHtml(chapter.number)} — ${escapeHtml(chapter.title)}</p></div>
+                        <section class="game-panel"><h2>${escapeHtml(chapter.title)}</h2><p>Материалы главы и подробности разработки появятся здесь.</p></section>
+                        <nav class="chapter-sections">
+                            ${chapterCategories.map((name) => `
+                                <button class="section-button ${state.jesterCategory === name ? "active" : ""}" type="button" data-action="select-jester-category" data-category="${escapeHtml(name)}">${escapeHtml(name)}</button>
+                            `).join("")}
+                        </nav>
+                        <section class="game-panel">
+                            <h2>${escapeHtml(state.jesterCategory)}</h2>
+                            ${state.jesterCategory === "Саундтрек" ? renderAudioPlayer() : `<p>Материалы раздела «${escapeHtml(state.jesterCategory)}» появятся здесь.</p>`}
+                        </section>
+                    </section>
+                `);
+                return;
+            }
+
+            const info = renovationArticles[category];
+            if (!info) return renderGameOverview(game);
+
+            await loadGameMedia(game);
+
+            setPage(`
+                <section class="view">
+                    <button class="back-button" type="button" data-action="back-game-overview" data-game="renovation">Назад к RENOVATION</button>
+                    <div class="game-hero renovation"><h1>RENOVATION</h1><p>${escapeHtml(category)}</p></div>
+                    <section class="game-panel">
+                        <h2>${escapeHtml(info[0])}</h2>
+                        <p>${escapeHtml(info[1])}</p>
+                        ${category === "МУЗЫКА" ? renderAudioPlayer() : ""}
+                    </section>
+                    ${renderUploadedMedia(game)}
+                    ${renderAdminMediaUploader(game)}
+                </section>
+            `);
+        }
+
+        function renderCooperation() {
+            state.page = "cooperation";
+            state.gameContext = false;
+            state.game = null;
+            setTheme();
+            setActive("open-cooperation");
+
+            setPage(`
+                <section class="view">
+                    ${titleBlock("Сотрудничество", "Свяжитесь по вопросам сотрудничества.")}
+                    <article class="panel">
+                        <h2>Напишите мне</h2>
+                        <p>Электронная почта: <a href="mailto:totmoon69@gmail.com">totmoon69@gmail.com</a></p>
+                        <form id="cooperation-form" class="discussion-form">
+                            <input class="text-input" name="subject" maxlength="150" placeholder="Тема письма" required>
+                            <textarea class="text-area" name="message" maxlength="3000" placeholder="Ваше сообщение" required></textarea>
+                            <button class="primary-button" type="submit">Написать на почту</button>
+                        </form>
+                    </article>
+                </section>
+            `);
+        }
+
+        async function renderWelcome() {
+            state.page = "welcome";
+            state.gameContext = false;
+            state.game = null;
+            setTheme();
+            setActive("");
+
+            const phrases = [
+                "Каждая секунда в жизни важна.",
+                "Каждая минута в жизни важна.",
+                "Каждый час в жизни важен.",
+                "Каждый день в жизни важен."
+            ];
+            const greeting = phrases[Math.floor(Math.random() * phrases.length)];
+
+            setPage(`
+                <section class="view">
+                    <article class="panel" style="max-width:760px;margin:8vh auto;text-align:center;padding:clamp(30px,7vw,70px)">
+                        <h1 style="font:700 clamp(30px,6vw,58px) Georgia,serif">Добро пожаловать на сайт Time To Game!</h1>
+                        ${currentUser
+                            ? `<p style="font-size:22px">${escapeHtml(greeting)}</p>`
+                            : `<p>Зарегистрируйтесь, чтобы смотреть профили, общаться и отправлять жалобы.</p><button class="primary-button" type="button" data-action="open-auth">Зарегистрироваться</button>`}
+                    </article>
+                </section>
+            `);
+        }
+
+        async function loadGameMedia(game) {
+            state.gameMedia = state.gameMedia || {};
+            try {
+                const { data, error } = await supabaseClient
+                    .from("game_media")
+                    .select("id, game, media_type, public_url, display_name")
+                    .eq("game", game)
+                    .order("created_at", { ascending: true });
+                if (error) throw error;
+                state.gameMedia[game] = data || [];
+            } catch (error) {
+                console.warn("Материалы игры пока не загружены:", error.message);
+                state.gameMedia[game] = [];
+            }
+        }
+
+        function renderUploadedMedia(game) {
+            const media = state.gameMedia?.[game] || [];
+            return media.map((item) => {
+                if (item.media_type === "video") {
+                    return `<div class="teaser-player"><video class="teaser-video" controls preload="metadata" src="${escapeHtml(item.public_url)}"></video><p>${escapeHtml(item.display_name || "Видео")}</p></div>`;
                 }
-                return;
+                if (item.media_type === "audio") {
+                    return `<div class="audio-player"><strong>${escapeHtml(item.display_name || "Аудио")}</strong><audio controls preload="metadata" src="${escapeHtml(item.public_url)}" style="width:100%;margin-top:10px"></audio></div>`;
+                }
+                if (item.media_type === "image") {
+                    return `<a href="${escapeHtml(item.public_url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(item.public_url)}" alt="${escapeHtml(item.display_name || "Изображение игры")}" style="width:min(100%,700px);display:block;margin:12px auto;border-radius:8px"></a>`;
+                }
+                return "";
+            }).join("");
+        }
+
+        function renderAdminMediaUploader(game) {
+            if (!state.isAdmin) return "";
+            return `
+                <section class="game-panel">
+                    <h2>Материалы администратора</h2>
+                    <form class="discussion-form" data-admin-upload-game="${game}">
+                        <label for="admin-media-${game}">Загрузить видео, аудио или изображения</label>
+                        <input class="text-input" id="admin-media-${game}" name="files" type="file" accept="video/*,audio/*,image/*" multiple required>
+                        <button class="primary-button" type="submit">Загрузить</button>
+                        <p class="muted" data-upload-message></p>
+                    </form>
+                </section>
+            `;
+        }
+
+        function updateLikeView(game) {
+            const countNode = document.querySelector(`[data-like-count="${game}"]`);
+            if (countNode) countNode.textContent = String(state.gameLikes[game] || 0);
+            const button = document.querySelector(`[data-action="toggle-like"][data-game="${game}"]`);
+            if (button) button.firstChild.textContent = state.likedGames.has(game) ? "Убрать лайк · " : "Нравится · ";
+        }
+
+        async function loadGameLikes(game) {
+            if (!currentUser) return;
+            const { count, error: countError } = await supabaseClient
+                .from("game_likes")
+                .select("id", { count: "exact", head: true })
+                .eq("game", game);
+            if (!countError) state.gameLikes[game] = count || 0;
+
+            const { data, error } = await supabaseClient
+                .from("game_likes")
+                .select("id")
+                .eq("game", game)
+                .eq("user_id", currentUser.id)
+                .maybeSingle();
+
+            if (!error && data) state.likedGames.add(game);
+            else if (!error) state.likedGames.delete(game);
+        }
+
+        async function loadGameComments(game) {
+            if (!currentUser) return "";
+            const { data: comments, error } = await supabaseClient
+                .from("game_comments")
+                .select("id, user_id, body, created_at")
+                .eq("game", game)
+                .order("created_at", { ascending: true });
+
+            if (error) return `<section class="game-panel"><p class="muted">Не удалось загрузить комментарии.</p></section>`;
+
+            const profiles = await getProfiles((comments || []).map((item) => item.user_id));
+            return `
+                <section class="game-panel">
+                    <h2>Комментарии</h2>
+                    ${(comments || []).length ? comments.map((item) => {
+                        const profile = profiles.get(item.user_id);
+                        return `<div class="comment"><button class="comment-avatar-button" type="button" data-profile-user="${escapeHtml(item.user_id)}">${avatarMarkup(profile?.avatar_url, profile?.username)}</button><strong class="comment-author">${escapeHtml(profile?.username || "Пользователь")}</strong><p class="comment-text">${escapeHtml(item.body)}</p></div>`;
+                    }).join("") : `<p class="muted">Комментариев пока нет.</p>`}
+                    <form class="discussion-form" data-game-comment="${game}">
+                        <textarea class="text-area" name="body" maxlength="3000" placeholder="Напишите комментарий" required></textarea>
+                        <button class="primary-button" type="submit">Отправить комментарий</button>
+                    </form>
+                </section>
+            `;
+        }
+
+        async function loadGameOverviewExtras(game) {
+            state.gameMedia = state.gameMedia || {};
+            await Promise.all([loadGameMedia(game), loadGameLikes(game)]);
+            state.gameCommentsMarkup = await loadGameComments(game);
+        }
+
+        async function renderGameOverviewWithData(game) {
+            await loadGameOverviewExtras(game);
+            renderGameOverview(game);
+        }
+
+        function updateVideoUI() {
+            const video = document.getElementById("game-video");
+            if (!video) return;
+            const time = document.getElementById("video-time");
+            const seek = document.getElementById("video-seek");
+            const play = document.querySelector('[data-action="toggle-video"]');
+            const mute = document.querySelector('[data-action="video-mute"]');
+            if (time) time.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+            if (seek && Number.isFinite(video.duration) && video.duration > 0) seek.value = String(Math.round(video.currentTime / video.duration * 1000));
+            if (play) play.textContent = video.paused ? "▶" : "Ⅱ";
+            if (mute) mute.textContent = video.muted || video.volume === 0 ? "🔇" : "🔊";
+        }
+
+        function updateAudioUI() {
+            const audio = document.getElementById("game-audio");
+            if (!audio) return;
+            const time = document.getElementById("audio-time");
+            const seek = document.getElementById("audio-seek");
+            const play = document.querySelector('[data-action="toggle-audio"]');
+            const mute = document.querySelector('[data-action="audio-mute"]');
+            if (time) time.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+            if (seek && Number.isFinite(audio.duration) && audio.duration > 0) seek.value = String(Math.round(audio.currentTime / audio.duration * 1000));
+            if (play) play.textContent = audio.paused ? "▶" : "Ⅱ";
+            if (mute) mute.textContent = audio.muted || audio.volume === 0 ? "🔇" : "🔊";
+        }
+
+        function addAdminMediaMarkup(game) {
+            return renderAdminMediaUploader(game);
+        }
+
+        const originalRenderGameOverview = renderGameOverview;
+        renderGameOverview = async function(game) {
+            await loadGameOverviewExtras(game);
+            originalRenderGameOverview(game);
+
+            const view = app.querySelector(".view");
+            if (!view) return;
+
+            const about = view.querySelector(".game-panel");
+            const likeSection = document.createElement("section");
+            likeSection.className = "game-panel";
+            likeSection.innerHTML = `<button class="primary-button" type="button" data-action="toggle-like" data-game="${game}">${state.likedGames.has(game) ? "Убрать лайк" : "Нравится"} · <span data-like-count="${game}">${state.gameLikes[game] || 0}</span></button>`;
+            if (about) about.after(likeSection);
+
+            const media = document.createElement("div");
+            media.innerHTML = renderUploadedMedia(game);
+            const uploader = document.createElement("div");
+            uploader.innerHTML = addAdminMediaMarkup(game);
+            const gamesHeading = [...view.querySelectorAll("h2")].find((node) => node.textContent === (game === "jester" ? "Главы" : "Разделы проекта"));
+            if (gamesHeading) {
+                gamesHeading.before(media);
+                gamesHeading.before(uploader);
             }
 
-            const presetButton = event.target.closest("[data-avatar-index]");
-            if (presetButton) {
-                const index = Number(presetButton.dataset.avatarIndex);
-                if (!avatarPresets[index]) return;
-                selectedAvatarUrl = avatarPresets[index].url;
-                document.querySelectorAll(".avatar-choice").forEach((button, buttonIndex) => {
-                    button.classList.toggle("selected", buttonIndex === index);
-                });
-                updateAvatarPreview();
-                return;
-            }
+            if (state.gameCommentsMarkup) view.insertAdjacentHTML("beforeend", state.gameCommentsMarkup);
+        };
 
-            const acceptButton = event.target.closest("[data-accept]");
-            const rejectButton = event.target.closest("[data-reject]");
-            if (acceptButton || rejectButton) {
-                const { error } = await supabaseClient.rpc("respond_friend_request", {
-                    p_request_id: acceptButton ? acceptButton.dataset.accept : rejectButton.dataset.reject,
-                    p_accept: Boolean(acceptButton)
-                });
-                if (error) alert(error.message);
-                else await renderProfile();
-                return;
-            }
-
-            const button = event.target.closest("[data-action]");
+        document.addEventListener("click", async (event) => {
+            const button = event.target.closest('[data-action="toggle-like"]');
             if (!button) return;
-            const action = button.dataset.action;
-
-            if (action === "open-report") {
-                event.preventDefault();
-                openReport();
-                return;
-            }
-
-            if (action === "close-report") {
-                event.preventDefault();
-                reportModal.hidden = true;
-                return;
-            }
-
-            if (action === "toggle-video") {
-                event.preventDefault();
-                if (state.teaserIsEmbed) return;
-                const video = document.getElementById("game-video");
-                if (!video || !video.src) {
-                    alert("Сначала добавьте видеофайл или ссылку.");
-                    return;
-                }
-                if (video.paused) await video.play().catch(() => {});
-                else video.pause();
-                updateVideoUI();
-                return;
-            }
-
-            if (action === "video-fullscreen") {
-                event.preventDefault();
-                const target = state.teaserIsEmbed ? document.querySelector(".teaser-embed") : document.getElementById("game-video");
-                if (target?.requestFullscreen) await target.requestFullscreen().catch(() => {});
-                else if (target?.webkitEnterFullscreen) target.webkitEnterFullscreen();
-                return;
-            }
-
-            if (action === "video-collapse") {
-                event.preventDefault();
-                if (state.teaserIsEmbed) {
-                    state.teaserSource = "";
-                    state.teaserIsEmbed = false;
-                    renderGameOverview(state.game);
-                } else {
-                    const video = document.getElementById("game-video");
-                    if (video) {
-                        video.pause();
-                        video.currentTime = 0;
-                        updateVideoUI();
-                    }
-                }
-                return;
-            }
-
-            if (action === "video-mute") {
-                event.preventDefault();
-                const video = document.getElementById("game-video");
-                if (video) {
-                    video.muted = !video.muted;
-                    updateVideoUI();
-                }
-                return;
-            }
-
-            if (action === "toggle-audio") {
-                event.preventDefault();
-                const audio = document.getElementById("game-audio");
-                if (!audio || !state.audioTracks.length) {
-                    alert("Сначала добавьте трек.");
-                    return;
-                }
-                if (audio.paused) await audio.play().catch(() => {});
-                else audio.pause();
-                updateAudioUI();
-                return;
-            }
-
-            if (action === "audio-mute") {
-                event.preventDefault();
-                const audio = document.getElementById("game-audio");
-                if (audio) {
-                    audio.muted = !audio.muted;
-                    updateAudioUI();
-                }
-                return;
-            }
-
-            if (action === "select-track") {
-                event.preventDefault();
-                selectTrack(Number(button.dataset.index));
-                return;
-            }
-
-            if (action === "add-audio-url") {
-                event.preventDefault();
-                const raw = document.getElementById("audio-url")?.value.trim();
-                if (!raw) {
-                    alert("Вставьте ссылку на аудиофайл.");
-                    return;
-                }
-                try {
-                    const url = new URL(raw);
-                    if (!["http:", "https:"].includes(url.protocol)) throw new Error();
-                    state.audioTracks.push({
-                        name: document.getElementById("audio-track-name")?.value.trim() || `Трек ${state.audioTracks.length + 1}`,
-                        url: url.href
-                    });
-                    renderGameChapter(state.game, state.category);
-                    selectTrack(state.audioTracks.length - 1, false);
-                } catch {
-                    alert("Введите корректную ссылку на аудиофайл.");
-                }
-                return;
-            }
-
             event.preventDefault();
 
-            if (action === "toggle-theme") {
-                if (state.gameContext) return;
-                const theme = localStorage.getItem(homeThemeKey) === "dark" ? "light" : "dark";
-                localStorage.setItem(homeThemeKey, theme);
-                setTheme();
-            } else if (action === "open-home") await renderHome();
-            else if (action === "open-games") renderGames();
-            else if (action === "open-discussions") await renderDiscussions();
-            else if (action === "open-chats") await renderChats();
-            else if (action === "open-cooperation") renderCooperation();
-            else if (action === "open-auth") {
-                if (currentUser) await renderProfile();
-                else {
-                    authMode = "register";
-                    await renderAuth();
-                }
-            } else if (action === "toggle-auth-mode") {
-                authMode = authMode === "register" ? "login" : "register";
+            if (!currentUser) {
+                authMode = "register";
                 await renderAuth();
-            } else if (action === "logout") {
-                const { error } = await supabaseClient.auth.signOut();
-                if (error) alert(error.message);
-                else location.reload();
-            } else if (action === "open-news-article") await renderNewsArticle(button.dataset.id);
-            else if (action === "open-game") renderGameOverview(button.dataset.game);
-            else if (action === "open-game-chapter") renderGameChapter(button.dataset.game, button.dataset.category);
-            else if (action === "back-game-overview") renderGameOverview(button.dataset.game);
-            else if (action === "open-game-discussion") await renderGameDiscussions(button.dataset.game);
-            else if (action === "back-game") renderGameOverview(button.dataset.game);
-            else if (action === "set-teaser-url") setTeaserFromUrl();
-            else if (action === "toggle-about") {
-                const content = document.getElementById("game-about-content");
-                if (content) {
-                    const expanded = content.classList.toggle("expanded");
-                    button.setAttribute("aria-expanded", String(expanded));
-                    const arrow = button.querySelector(".accordion-arrow");
-                    if (arrow) arrow.textContent = expanded ? "▲" : "▼";
-                }
-            } else if (action === "select-jester-category") {
-                state.jesterCategory = button.dataset.category;
-                renderGameChapter("jester", state.jesterChapter);
-            } else if (action === "start-chat") {
-                if (!currentUser) {
-                    authMode = "register";
-                    await renderAuth();
-                } else {
-                    await openDirectChat(button.dataset.userId);
-                }
-            } else if (action === "open-chat") await renderChat(button.dataset.threadId);
-            else if (action === "open-topic") await renderTopic(button.dataset.id, button.dataset.game, button.dataset.overview === "true");
-            else if (action === "back-discussion-list") {
-                if (button.dataset.overview === "true") await renderDiscussions(button.dataset.game);
-                else await renderGameDiscussions(button.dataset.game);
-            } else if (action === "show-create-topic") {
-                const form = button.closest(".game-panel, .view")?.querySelector(`[data-form-game="${button.dataset.game}"]`);
-                if (form) form.hidden = !form.hidden;
-            } else if (action === "toggle-discussion-game") {
-                const game = button.dataset.game;
-                await renderDiscussions(state.expandedGame === game ? null : game);
+                return;
             }
+
+            const game = button.dataset.game;
+            try {
+                const { error } = await supabaseClient.rpc("toggle_game_like", { p_game: game });
+                if (error) throw error;
+                await loadGameLikes(game);
+                button.firstChild.textContent = state.likedGames.has(game) ? "Убрать лайк · " : "Нравится · ";
+                const count = document.querySelector(`[data-like-count="${game}"]`);
+                if (count) count.textContent = String(state.gameLikes[game] || 0);
+            } catch (error) {
+                alert(error.message || "Не удалось изменить лайк.");
+            }
+        });
+
+        document.addEventListener("submit", async (event) => {
+            const form = event.target;
+            if (!form.matches("[data-game-comment]")) return;
+            event.preventDefault();
+
+            if (!currentUser) {
+                authMode = "register";
+                await renderAuth();
+                return;
+            }
+
+            try {
+                const { error } = await supabaseClient.from("game_comments").insert({
+                    game: form.dataset.gameComment,
+                    body: String(new FormData(form).get("body") || "").trim(),
+                    user_id: currentUser.id
+                });
+                if (error) throw error;
+                await renderGameOverview(form.dataset.gameComment);
+            } catch (error) {
+                alert(error.message || "Не удалось отправить комментарий.");
+            }
+        });
+
+        document.addEventListener("submit", async (event) => {
+            const form = event.target;
+            const game = form.dataset.adminUploadGame;
+            if (!game) return;
+            event.preventDefault();
+
+            if (!state.isAdmin) {
+                alert("Загружать материалы может только администратор.");
+                return;
+            }
+
+            const message = form.querySelector("[data-upload-message]");
+            const files = Array.from(form.querySelector('input[type="file"]')?.files || []);
+
+            if (!files.length) {
+                if (message) message.textContent = "Выберите файлы.";
+                return;
+            }
+
+            try {
+                for (const file of files) {
+                    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+                    const path = `${game}/${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+                    const { error: uploadError } = await supabaseClient.storage
+                        .from("ttg-game-media")
+                        .upload(path, file, { upsert: false, contentType: file.type });
+
+                    if (uploadError) throw uploadError;
+
+                    const { data: publicData } = supabaseClient.storage
+                        .from("ttg-game-media")
+                        .getPublicUrl(path);
+
+                    const mediaType = file.type.startsWith("video/")
+                        ? "video"
+                        : file.type.startsWith("audio/")
+                            ? "audio"
+                            : file.type.startsWith("image/")
+                                ? "image"
+                                : null;
+
+                    if (!mediaType) throw new Error(`Неподдерживаемый тип файла: ${file.name}`);
+
+                    const { error: insertError } = await supabaseClient
+                        .from("game_media")
+                        .insert({
+                            game,
+                            media_type: mediaType,
+                            object_path: path,
+                            public_url: publicData.publicUrl,
+                            display_name: file.name,
+                            created_by: currentUser.id
+                        });
+
+                    if (insertError) throw insertError;
+                }
+
+                if (message) message.textContent = "Материалы загружены.";
+                await renderGameOverview(game);
+            } catch (error) {
+                console.error(error);
+                if (message) message.textContent = error.message || "Не удалось загрузить материалы.";
+            }
+        });
+
+        function renderWelcome() {
+            state.page = "welcome";
+            state.gameContext = false;
+            state.game = null;
+            setTheme();
+            setActive("");
+
+            const phrases = [
+                "Каждая секунда в жизни важна.",
+                "Каждая минута в жизни важна.",
+                "Каждый час в жизни важен.",
+                "Каждый день в жизни важен."
+            ];
+            const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+
+            setPage(`
+                <section class="view">
+                    <article class="panel" style="max-width:760px;margin:8vh auto;text-align:center;padding:clamp(30px,7vw,70px)">
+                        <h1 style="font:700 clamp(30px,6vw,58px) Georgia,serif">Добро пожаловать на сайт Time To Game!</h1>
+                        ${currentUser
+                            ? `<p style="font-size:22px">${escapeHtml(phrase)}</p>`
+                            : `<p>Зарегистрируйтесь, чтобы просматривать профили, общаться и отправлять жалобы.</p><button class="primary-button" type="button" data-action="open-auth">Зарегистрироваться</button>`}
+                    </article>
+                </section>
+            `);
+        }
+
+        function startPresence() {
+            if (!currentUser || !supabaseClient) return;
+            if (presenceChannel) supabaseClient.removeChannel(presenceChannel);
+
+            presenceChannel = supabaseClient
+                .channel("time-to-game-presence", { config: { presence: { key: currentUser.id } } })
+                .on("presence", { event: "sync" }, () => {
+                    const presence = presenceChannel.presenceState();
+                    onlineUserIds = new Set(Object.values(presence).flat().map((entry) => entry.user_id).filter(Boolean));
+                    document.querySelectorAll("[data-friend-status]").forEach((status) => {
+                        const online = onlineUserIds.has(status.dataset.friendStatus);
+                        status.textContent = online ? "На сайте" : "Не в сети";
+                        status.classList.toggle("online", online);
+                    });
+                })
+                .subscribe(async (status) => {
+                    if (status === "SUBSCRIBED") {
+                        await presenceChannel.track({ user_id: currentUser.id, online_at: new Date().toISOString() });
+                    }
+                });
+        }
+
+        function startRealtime() {
+            if (!supabaseClient) return;
+            if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+
+            realtimeChannel = supabaseClient
+                .channel("time-to-game-live-updates")
+                .on("postgres_changes", { event: "INSERT", schema: "public", table: "topics" }, () => {
+                    if (state.page === "discussions" && state.expandedGame) renderDiscussions(state.expandedGame);
+                })
+                .on("postgres_changes", { event: "INSERT", schema: "public", table: "comments" }, () => {
+                    if (state.page === "topic" && state.topicId) renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
+                })
+                .on("postgres_changes", { event: "*", schema: "public", table: "news" }, () => {
+                    if (state.page === "home") updateNewsListInPlace();
+                })
+                .subscribe();
         }
 
         document.addEventListener("click", (event) => {
@@ -2603,12 +2474,11 @@
         });
 
         window.addEventListener("popstate", (event) => {
-            if (event.state?.ttg) {
-                restoreRoute(event.state.route).catch((error) => {
-                    console.error(error);
-                    renderHome();
-                });
-            }
+            if (!event.state?.ttg) return;
+            restoreRoute(event.state.route).catch((error) => {
+                console.error(error);
+                renderWelcome();
+            });
         });
 
         document.addEventListener("change", async (event) => {
@@ -2616,7 +2486,9 @@
 
             if (target.id === "avatar-file") {
                 try {
-                    selectedAvatarUrl = await uploadAvatar(target.files[0]);
+                    const file = target.files?.[0];
+                    if (!file) return;
+                    selectedAvatarUrl = await uploadAvatar(file);
                     updateAvatarPreview();
                 } catch (error) {
                     alert(error.message || "Не удалось загрузить аватар.");
@@ -2655,7 +2527,9 @@
         document.addEventListener("input", (event) => {
             const target = event.target;
 
-            if (target.id === "profile-username") updateAvatarPreview();
+            if (target.id === "profile-username") {
+                updateAvatarPreview();
+            }
 
             if (target.matches(".topic-search")) {
                 const query = target.value.trim().toLowerCase();
@@ -2667,7 +2541,9 @@
 
             if (target.id === "video-seek") {
                 const video = document.getElementById("game-video");
-                if (video && Number.isFinite(video.duration)) video.currentTime = Number(target.value) / 1000 * video.duration;
+                if (video && Number.isFinite(video.duration)) {
+                    video.currentTime = Number(target.value) / 1000 * video.duration;
+                }
             }
 
             if (target.id === "video-volume") {
@@ -2681,7 +2557,9 @@
 
             if (target.id === "audio-seek") {
                 const audio = document.getElementById("game-audio");
-                if (audio && Number.isFinite(audio.duration)) audio.currentTime = Number(target.value) / 1000 * audio.duration;
+                if (audio && Number.isFinite(audio.duration)) {
+                    audio.currentTime = Number(target.value) / 1000 * audio.duration;
+                }
             }
 
             if (target.id === "audio-volume") {
@@ -2707,9 +2585,7 @@
         document.addEventListener("ended", (event) => {
             if (event.target.id !== "game-audio") return;
             const nextTrack = state.currentTrackIndex + 1;
-            if (nextTrack < state.audioTracks.length) {
-                selectTrack(nextTrack, true);
-            }
+            if (nextTrack < state.audioTracks.length) selectTrack(nextTrack, true);
         }, true);
 
         document.addEventListener("submit", async (event) => {
@@ -2844,11 +2720,7 @@
                             message.textContent = "Регистрация прошла успешно. Подтвердите адрес электронной почты.";
                         }
                     } else {
-                        const { error } = await supabaseClient.auth.signInWithPassword({
-                            email,
-                            password
-                        });
-
+                        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
                         if (error) throw error;
                         location.reload();
                     }
@@ -2871,12 +2743,16 @@
                         .update({
                             username: String(values.get("username") || "").trim(),
                             bio: String(values.get("bio") || "").trim(),
-                            avatar_url: selectedAvatarUrl || null
+                            avatar_url: selectedAvatarUrl || null,
+                            avatar_zoom: state.avatarZoom,
+                            avatar_x: state.avatarX,
+                            avatar_y: state.avatarY
                         })
                         .eq("id", currentUser.id);
 
                     if (error) throw error;
                     if (message) message.textContent = "Профиль сохранён.";
+                    await renderProfile();
                 } catch (error) {
                     if (message) message.textContent = error.message || "Не удалось сохранить профиль.";
                 }
@@ -2896,9 +2772,9 @@
                     });
 
                     if (error) throw error;
-
                     form.reset();
                     if (message) message.textContent = "Заявка отправлена.";
+                    await renderProfile();
                 } catch (error) {
                     if (message) message.textContent = error.message || "Не удалось отправить заявку.";
                 }
@@ -2927,11 +2803,7 @@
                 try {
                     const { data: topic, error } = await supabaseClient
                         .from("topics")
-                        .insert({
-                            game,
-                            title,
-                            user_id: currentUser.id
-                        })
+                        .insert({ game, title, user_id: currentUser.id })
                         .select("id")
                         .single();
 
@@ -2946,7 +2818,6 @@
                         });
 
                     if (commentError) throw commentError;
-
                     await renderTopic(topic.id, game, form.dataset.overview === "true");
                 } catch (error) {
                     alert(error.message || "Не удалось создать тему.");
@@ -2955,7 +2826,7 @@
                 return;
             }
 
-            if (form.id === "reply-form") {
+            if (form.matches("[data-game-comment]")) {
                 event.preventDefault();
 
                 if (!currentUser) {
@@ -2965,45 +2836,162 @@
 
                 try {
                     const { error } = await supabaseClient
-                        .from("comments")
+                        .from("game_comments")
                         .insert({
-                            topic_id: state.topicId,
-                            body: String(new FormData(form).get("message") || "").trim(),
+                            game: form.dataset.gameComment,
+                            body: String(new FormData(form).get("body") || "").trim(),
                             user_id: currentUser.id
                         });
 
                     if (error) throw error;
-
-                    await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
+                    await renderGameOverview(form.dataset.gameComment);
                 } catch (error) {
                     alert(error.message || "Не удалось отправить комментарий.");
                 }
+
+                return;
+            }
+
+            if (form.matches("[data-admin-upload-game]")) {
+                event.preventDefault();
+
+                if (!state.isAdmin) {
+                    alert("Загружать материалы может только администратор.");
+                    return;
+                }
+
+                const game = form.dataset.adminUploadGame;
+                const files = Array.from(form.querySelector('input[type="file"]')?.files || []);
+                const status = form.querySelector("[data-upload-message]");
+
+                if (!files.length) {
+                    if (status) status.textContent = "Выберите файлы для загрузки.";
+                    return;
+                }
+
+                try {
+                    for (const file of files) {
+                        const mediaType = file.type.startsWith("video/")
+                            ? "video"
+                            : file.type.startsWith("audio/")
+                                ? "audio"
+                                : file.type.startsWith("image/")
+                                    ? "image"
+                                    : null;
+
+                        if (!mediaType) throw new Error(`Неподдерживаемый формат файла: ${file.name}`);
+
+                        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+                        const path = `${game}/${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+
+                        const { error: uploadError } = await supabaseClient.storage
+                            .from("ttg-game-media")
+                            .upload(path, file, {
+                                upsert: false,
+                                contentType: file.type
+                            });
+
+                        if (uploadError) throw uploadError;
+
+                        const { data: publicData } = supabaseClient.storage
+                            .from("ttg-game-media")
+                            .getPublicUrl(path);
+
+                        const { error: insertError } = await supabaseClient
+                            .from("game_media")
+                            .insert({
+                                game,
+                                media_type: mediaType,
+                                object_path: path,
+                                public_url: publicData.publicUrl,
+                                display_name: file.name,
+                                created_by: currentUser.id
+                            });
+
+                        if (insertError) throw insertError;
+                    }
+
+                    if (status) status.textContent = "Материалы загружены.";
+                    await renderGameOverview(game);
+                } catch (error) {
+                    console.error(error);
+                    if (status) status.textContent = error.message || "Не удалось загрузить материалы.";
+                }
             }
         });
+
+        function openReport() {
+            if (!currentUser) {
+                alert("Войдите в аккаунт, чтобы отправлять жалобы.");
+                authMode = "register";
+                renderAuth();
+                return;
+            }
+
+            if (state.isAdmin) {
+                alert("Администратор не может отправлять жалобу самому себе.");
+                return;
+            }
+
+            reportModal.hidden = false;
+            document.getElementById("report-message").focus();
+        }
 
         reportModal.addEventListener("click", (event) => {
             if (event.target === reportModal) reportModal.hidden = true;
         });
 
         document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && !reportModal.hidden) {
-                reportModal.hidden = true;
-            }
+            if (event.key === "Escape" && !reportModal.hidden) reportModal.hidden = true;
         });
 
-        scrollTopButton.addEventListener("click", () => {
+        document.getElementById("scroll-top").addEventListener("click", () => {
             siteHeader.scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
         function updateScrollTopButton() {
-            scrollTopButton.classList.toggle(
-                "visible",
-                siteHeader.getBoundingClientRect().bottom <= 0
-            );
+            scrollTopButton.classList.toggle("visible", siteHeader.getBoundingClientRect().bottom <= 0);
         }
 
         window.addEventListener("scroll", updateScrollTopButton, { passive: true });
         window.addEventListener("resize", updateScrollTopButton);
+
+        async function loadCurrentUser() {
+            if (!supabaseClient) return;
+
+            const { data, error } = await supabaseClient.auth.getSession();
+            if (error) console.error(error);
+
+            currentUser = data?.session?.user || null;
+            updateAuthButton();
+
+            if (!currentUser) return;
+
+            const [adminResult, bannedResult] = await Promise.all([
+                supabaseClient.rpc("is_site_admin"),
+                supabaseClient.rpc("is_user_banned")
+            ]);
+
+            state.isAdmin = !adminResult.error && Boolean(adminResult.data);
+            state.isBanned = !bannedResult.error && Boolean(bannedResult.data);
+
+            if (state.isBanned) {
+                await supabaseClient.auth.signOut();
+                currentUser = null;
+                state.isAdmin = false;
+                updateAuthButton();
+                alert("Ваш аккаунт заблокирован.");
+                return;
+            }
+
+            const { count, error: countError } = await supabaseClient
+                .from("comments")
+                .select("id", { count: "exact", head: true })
+                .eq("user_id", currentUser.id);
+
+            state.commentCount = countError ? 0 : count || 0;
+            startPresence();
+        }
 
         async function initialize() {
             resizeCanvases();
@@ -3012,32 +3000,12 @@
             requestAnimationFrame(animate);
             updateScrollTopButton();
 
-            if (!supabaseClient) {
-                await renderHome();
-                return;
-            }
-
-            const { data, error } = await supabaseClient.auth.getSession();
-            if (error) console.error(error);
-
-            currentUser = data?.session?.user || null;
-            updateAuthButton();
-
-            if (currentUser) startPresence();
-
+            await loadCurrentUser();
             startRealtime();
-            await renderHome();
+            await renderWelcome();
 
-            history.replaceState(
-                { ttg: true, route: captureRoute() },
-                "",
-                location.href
-            );
-            history.pushState(
-                { ttg: true, route: captureRoute() },
-                "",
-                location.href
-            );
+            history.replaceState({ ttg: true, route: captureRoute() }, "", location.href);
+            history.pushState({ ttg: true, route: captureRoute() }, "", location.href);
         }
 
         window.addEventListener("resize", resizeCanvases);
