@@ -19,13 +19,9 @@
             --header-height: 350px;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
-        [hidden] {
-            display: none !important;
-        }
+        [hidden] { display: none !important; }
 
         html {
             min-height: 100%;
@@ -45,7 +41,8 @@
         }
 
         body.theme-dark,
-        body.theme-jester {
+        body.theme-jester,
+        body.theme-renovation {
             color-scheme: dark;
             --text: #eef3f8;
             --muted: #aebdca;
@@ -55,7 +52,8 @@
             --header-bg: rgba(8, 13, 19, .84);
         }
 
-        body.theme-jester {
+        body.theme-jester,
+        body.theme-renovation {
             background: #080d13;
         }
 
@@ -68,13 +66,8 @@
             pointer-events: none;
         }
 
-        #hex-background {
-            z-index: 0;
-        }
-
-        #rain-background {
-            z-index: 1;
-        }
+        #hex-background { z-index: 0; }
+        #rain-background { z-index: 1; }
 
         .site-header,
         .header-spacer,
@@ -84,15 +77,8 @@
             z-index: 2;
         }
 
-        button,
-        input,
-        textarea {
-            font: inherit;
-        }
-
-        button {
-            color: inherit;
-        }
+        button, input, textarea { font: inherit; }
+        button { color: inherit; }
 
         .site-header {
             position: fixed;
@@ -128,28 +114,27 @@
             object-fit: contain;
         }
 
-        .logo-dark {
-            display: none !important;
-        }
+        .logo-dark { display: none !important; }
 
         body.theme-dark .logo-link,
-        body.theme-jester .logo-link {
+        body.theme-jester .logo-link,
+        body.theme-renovation .logo-link {
             background: #000;
         }
 
         body.theme-dark .logo-light,
-        body.theme-jester .logo-light {
+        body.theme-jester .logo-light,
+        body.theme-renovation .logo-light {
             display: none !important;
         }
 
         body.theme-dark .logo-dark,
-        body.theme-jester .logo-dark {
+        body.theme-jester .logo-dark,
+        body.theme-renovation .logo-dark {
             display: block !important;
         }
 
-        .header-spacer {
-            height: var(--header-height);
-        }
+        .header-spacer { height: var(--header-height); }
 
         .main-nav {
             display: grid;
@@ -205,7 +190,14 @@
         body.theme-jester .section-nav button:hover,
         body.theme-jester .section-nav button.active,
         body.theme-jester .back-button:hover,
-        body.theme-jester .primary-button:hover {
+        body.theme-jester .primary-button:hover,
+        body.theme-renovation .main-nav button:hover,
+        body.theme-renovation .main-nav button.active,
+        body.theme-renovation .theme-toggle:hover,
+        body.theme-renovation .section-nav button:hover,
+        body.theme-renovation .section-nav button.active,
+        body.theme-renovation .back-button:hover,
+        body.theme-renovation .primary-button:hover {
             color: #fff;
             background: #354d60;
             border-color: #b9d8ef;
@@ -217,9 +209,7 @@
             transform: none;
         }
 
-        button:hover {
-            transform: translateY(-1px);
-        }
+        button:hover { transform: translateY(-1px); }
 
         main {
             width: min(1100px, calc(100% - 32px));
@@ -227,19 +217,11 @@
             margin: 36px auto 70px;
         }
 
-        .view {
-            animation: appear .25s ease;
-        }
+        .view { animation: appear .25s ease; }
 
         @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .page-title-box {
@@ -272,7 +254,8 @@
         }
 
         body.theme-dark .page-title-box,
-        body.theme-jester .page-title-box {
+        body.theme-jester .page-title-box,
+        body.theme-renovation .page-title-box {
             color: #fff;
             background: rgba(0, 0, 0, .5);
             border-color: rgba(255, 255, 255, .85);
@@ -281,7 +264,9 @@
         body.theme-dark .page-title-box .page-heading,
         body.theme-dark .page-title-box .page-intro,
         body.theme-jester .page-title-box .page-heading,
-        body.theme-jester .page-title-box .page-intro {
+        body.theme-jester .page-title-box .page-intro,
+        body.theme-renovation .page-title-box .page-heading,
+        body.theme-renovation .page-title-box .page-intro {
             color: #fff;
         }
 
@@ -348,9 +333,7 @@
         }
 
         .news-card p,
-        .topic-card p {
-            margin: 0;
-        }
+        .topic-card p { margin: 0; }
 
         .game-grid {
             display: grid;
@@ -405,10 +388,7 @@
             letter-spacing: .1em;
         }
 
-        .game-tile.planned:hover {
-            transform: none;
-            box-shadow: none;
-        }
+        .game-tile.planned:hover { transform: none; box-shadow: none; }
 
         .game-tile-title {
             margin: 0;
@@ -461,13 +441,9 @@
             font-weight: 700;
         }
 
-        .discussion-game-content {
-            padding-top: 14px;
-        }
+        .discussion-game-content { padding-top: 14px; }
 
-        .accordion-arrow {
-            transition: transform .2s ease;
-        }
+        .accordion-arrow { transition: transform .2s ease; }
 
         .discussion-game-toggle[aria-expanded="true"] .accordion-arrow {
             transform: rotate(180deg);
@@ -543,9 +519,7 @@
             overflow-wrap: anywhere;
         }
 
-        .comment:last-child {
-            border-bottom: 0;
-        }
+        .comment:last-child { border-bottom: 0; }
 
         .comment-avatar-button {
             grid-column: 1;
@@ -558,14 +532,17 @@
         }
 
         .comment-avatar-button:hover,
-        .friend-avatar-button:hover {
-            transform: scale(1.04);
-        }
+        .friend-avatar-button:hover { transform: scale(1.04); }
 
         .comment-author {
             grid-column: 2;
             grid-row: 1;
             align-self: center;
+            width: fit-content;
+            padding: 2px 6px;
+            color: #000;
+            background: #fff;
+            border-radius: 4px;
             font-weight: 700;
         }
 
@@ -635,11 +612,7 @@
             align-items: start;
         }
 
-        .profile-main {
-            grid-area: main;
-            position: relative;
-            min-width: 0;
-        }
+        .profile-main { grid-area: main; position: relative; min-width: 0; }
 
         .profile-side {
             min-width: 0;
@@ -652,13 +625,8 @@
             overflow-wrap: anywhere;
         }
 
-        .profile-recent {
-            grid-area: recent;
-        }
-
-        .profile-friends {
-            grid-area: friends;
-        }
+        .profile-recent { grid-area: recent; }
+        .profile-friends { grid-area: friends; }
 
         .profile-side h2 {
             margin: 0 0 12px;
@@ -709,10 +677,7 @@
             object-fit: cover;
         }
 
-        .profile-identity {
-            min-height: 160px;
-            padding-top: 2px;
-        }
+        .profile-identity { min-height: 160px; padding-top: 2px; }
 
         .profile-identity-row {
             display: flex;
@@ -722,19 +687,9 @@
             margin-bottom: 8px;
         }
 
-        .profile-identity-text {
-            min-width: 0;
-        }
-
-        .profile-identity-text p {
-            margin: 0 0 4px;
-        }
-
-        .profile-logout {
-            flex: 0 0 auto;
-            min-height: 38px;
-            padding: 6px 10px;
-        }
+        .profile-identity-text { min-width: 0; }
+        .profile-identity-text p { margin: 0 0 4px; }
+        .profile-logout { flex: 0 0 auto; min-height: 38px; padding: 6px 10px; }
 
         .profile-bio {
             display: block;
@@ -789,10 +744,7 @@
             cursor: pointer;
         }
 
-        .friend-info {
-            flex: 1;
-            min-width: 0;
-        }
+        .friend-info { flex: 1; min-width: 0; }
 
         .friend-status {
             display: block;
@@ -824,9 +776,7 @@
         }
 
         @media (max-width: 700px) {
-            :root {
-                --header-height: 350px;
-            }
+            :root { --header-height: 350px; }
 
             .logo-link {
                 width: min(330px, 84vw);
@@ -856,17 +806,10 @@
                 white-space: nowrap;
             }
 
-            .game-grid {
-                grid-template-columns: 1fr;
-            }
+            .game-grid { grid-template-columns: 1fr; }
+            .game-tile { min-height: 210px; }
 
-            .game-tile {
-                min-height: 210px;
-            }
-
-            .section-nav {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+            .section-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
             .section-nav button {
                 min-height: 82px;
@@ -874,9 +817,7 @@
                 font-size: 14px;
             }
 
-            .discussion-tools {
-                grid-template-columns: 1fr;
-            }
+            .discussion-tools { grid-template-columns: 1fr; }
 
             .profile-layout {
                 grid-template-columns: 1fr;
@@ -886,26 +827,17 @@
                     "friends";
             }
 
-            .profile-top {
-                grid-template-columns: 1fr;
-            }
+            .profile-top { grid-template-columns: 1fr; }
 
             .profile-avatar-preview {
                 width: 140px;
                 height: 140px;
             }
 
-            .profile-identity {
-                min-height: 0;
-            }
+            .profile-identity { min-height: 0; }
 
-            .page-title-box {
-                padding: 11px 14px;
-            }
-
-            .page-title-box .page-intro {
-                font-size: 17px;
-            }
+            .page-title-box { padding: 11px 14px; }
+            .page-title-box .page-intro { font-size: 17px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -952,7 +884,6 @@
             )
             : null;
 
-        const siteHeader = document.getElementById("site-header");
         const app = document.getElementById("app");
         const hexCanvas = document.getElementById("hex-background");
         const rainCanvas = document.getElementById("rain-background");
@@ -1039,6 +970,7 @@
         let pixelRatio = 1;
         let hexagons = [];
         let raindrops = [];
+        let sandParticles = [];
         let nextHexTime = 0;
         let nextRainTime = 0;
         let previousFrameTime = 0;
@@ -1101,14 +1033,27 @@
 
         function setTheme() {
             const isJester = state.gameContext && state.game === "jester";
+            const isRenovation = state.gameContext && state.game === "renovation";
             const isDark = !state.gameContext && localStorage.getItem(homeThemeKey) === "dark";
 
             document.body.classList.toggle("theme-jester", isJester);
+            document.body.classList.toggle("theme-renovation", isRenovation);
             document.body.classList.toggle("theme-dark", isDark);
             updateThemeButton();
 
             if (isJester) nextRainTime = performance.now() + 50;
             else raindrops = [];
+
+            if (!isRenovation) sandParticles = [];
+        }
+
+        function titleBlock(title, intro) {
+            return `
+                <div class="page-title-box">
+                    <h1 class="page-heading">${escapeHtml(title)}</h1>
+                    ${intro ? `<p class="page-intro">${escapeHtml(intro)}</p>` : ""}
+                </div>
+            `;
         }
 
         function avatarMarkup(url, username, zoom = 1, x = 0, y = 0, className = "") {
@@ -1147,6 +1092,7 @@
             const stepY = 1.5 * size;
             const rows = Math.ceil(canvasHeight / stepY) + 2;
             const columns = Math.ceil(canvasWidth / stepX) + 2;
+
             hexagons = [];
 
             for (let row = -1; row < rows; row++) {
@@ -1175,6 +1121,7 @@
                 const angle = Math.PI / 3 * side + Math.PI / 6;
                 const px = x + Math.cos(angle) * size;
                 const py = y + Math.sin(angle) * size;
+
                 if (side === 0) context.moveTo(px, py);
                 else context.lineTo(px, py);
             }
@@ -1205,22 +1152,26 @@
                 : hexagon.phase === "glowing"
                     ? hexagon.glow
                     : hexagon.lower;
+
             const progress = Math.min(1, (now - hexagon.started) / duration);
 
             if (hexagon.phase === "rising") {
                 hexagon.lift = ease(progress);
+
                 if (progress >= 1) {
                     hexagon.phase = "glowing";
                     hexagon.started = now;
                 }
             } else if (hexagon.phase === "glowing") {
                 hexagon.lift = 1;
+
                 if (progress >= 1) {
                     hexagon.phase = "lowering";
                     hexagon.started = now;
                 }
             } else {
                 hexagon.lift = 1 - ease(progress);
+
                 if (progress >= 1) {
                     hexagon.phase = "idle";
                     hexagon.lift = 0;
@@ -1236,12 +1187,15 @@
             const spacing = Math.sqrt(3) * size;
             const available = hexagons.filter((hexagon) => {
                 if (hexagon.phase !== "idle") return false;
+
                 return !active.some((other) =>
                     Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05
                 );
             });
 
-            if (available.length) startHex(available[Math.floor(Math.random() * available.length)], now);
+            if (available.length) {
+                startHex(available[Math.floor(Math.random() * available.length)], now);
+            }
         }
 
         function drawHexes(now) {
@@ -1312,6 +1266,7 @@
                 for (let index = 0; index < 8 && raindrops.length < maxDrops; index++) {
                     raindrops.push(createRaindrop());
                 }
+
                 nextRainTime = now + 18 + Math.random() * 24;
             }
 
@@ -1321,6 +1276,7 @@
 
             for (let index = raindrops.length - 1; index >= 0; index--) {
                 const drop = raindrops[index];
+
                 drop.y += (drop.speed + windY * 300) * deltaSeconds;
                 drop.x += (drop.drift + windX * 600) * deltaSeconds;
 
@@ -1335,10 +1291,58 @@
 
                 rainContext.beginPath();
                 rainContext.moveTo(drop.x, drop.y);
-                rainContext.lineTo(drop.x + drop.drift * .035 + windX * 3, drop.y - drop.length);
+                rainContext.lineTo(
+                    drop.x + drop.drift * .035 + windX * 3,
+                    drop.y - drop.length
+                );
                 rainContext.strokeStyle = `rgba(207, 226, 242, ${drop.opacity})`;
                 rainContext.lineWidth = drop.width;
                 rainContext.stroke();
+            }
+
+            rainContext.restore();
+        }
+
+        function createSandParticle() {
+            return {
+                x: Math.random() * canvasWidth,
+                y: Math.random() * canvasHeight,
+                radius: .6 + Math.random() * 1.5,
+                speed: 70 + Math.random() * 150,
+                opacity: .15 + Math.random() * .4
+            };
+        }
+
+        function drawSandStorm(deltaTime) {
+            rainContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            if (!(state.gameContext && state.game === "renovation")) {
+                sandParticles = [];
+                return;
+            }
+
+            const maxParticles = 200;
+
+            while (sandParticles.length < maxParticles) {
+                sandParticles.push(createSandParticle());
+            }
+
+            const deltaSeconds = Math.min(deltaTime / 1000, .04);
+            rainContext.save();
+
+            for (const particle of sandParticles) {
+                particle.x += (particle.speed + windX * 420) * deltaSeconds;
+                particle.y += windY * 220 * deltaSeconds;
+
+                if (particle.x > canvasWidth + 5) particle.x = -5;
+                if (particle.x < -5) particle.x = canvasWidth + 5;
+                if (particle.y > canvasHeight + 5) particle.y = -5;
+                if (particle.y < -5) particle.y = canvasHeight + 5;
+
+                rainContext.beginPath();
+                rainContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                rainContext.fillStyle = `rgba(225, 190, 125, ${particle.opacity})`;
+                rainContext.fill();
             }
 
             rainContext.restore();
@@ -1358,6 +1362,8 @@
 
             if (state.gameContext && state.game === "jester") {
                 drawRain(deltaTime, now);
+            } else if (state.gameContext && state.game === "renovation") {
+                drawSandStorm(deltaTime);
             } else {
                 drawHexes(now);
             }
@@ -1370,8 +1376,14 @@
 
             if (previousPointerX !== null && previousPointerY !== null) {
                 const elapsed = Math.max(16, now - previousPointerTime);
-                targetWindX = Math.max(-1, Math.min(1, ((event.clientX - previousPointerX) / elapsed) * 8));
-                targetWindY = Math.max(-1, Math.min(1, ((event.clientY - previousPointerY) / elapsed) * 8));
+                targetWindX = Math.max(
+                    -1,
+                    Math.min(1, ((event.clientX - previousPointerX) / elapsed) * 8)
+                );
+                targetWindY = Math.max(
+                    -1,
+                    Math.min(1, ((event.clientY - previousPointerY) / elapsed) * 8)
+                );
             }
 
             previousPointerX = event.clientX;
@@ -1390,7 +1402,8 @@
             });
 
             if (error) throw error;
-            return new Map(data.map((profile) => [profile.id, profile]));
+
+            return new Map((data || []).map((profile) => [profile.id, profile]));
         }
 
         async function fetchTopics(game) {
@@ -1401,7 +1414,7 @@
                 .order("created_at", { ascending: false });
 
             if (error) throw error;
-            if (!topics.length) return [];
+            if (!topics?.length) return [];
 
             const topicIds = topics.map((topic) => topic.id);
             const { data: comments, error: commentsError } = await supabaseClient
@@ -1414,20 +1427,25 @@
 
             const profiles = await getProfiles([
                 ...topics.map((topic) => topic.user_id),
-                ...comments.map((comment) => comment.user_id)
+                ...(comments || []).map((comment) => comment.user_id)
             ]);
 
             return topics.map((topic) => ({
                 ...topic,
                 author: profiles.get(topic.user_id)?.username || "Пользователь",
-                messages: comments
+                messages: (comments || [])
                     .filter((comment) => comment.topic_id === topic.id)
-                    .map((comment) => ({
-                        ...comment,
-                        text: comment.body,
-                        date: comment.created_at,
-                        profile: profiles.get(comment.user_id)
-                    }))
+                    .map((comment) => {
+                        const profile = profiles.get(comment.user_id);
+
+                        return {
+                            ...comment,
+                            text: comment.body,
+                            date: comment.created_at,
+                            author: profile?.username || "Пользователь",
+                            profile
+                        };
+                    })
             }));
         }
 
@@ -1452,26 +1470,43 @@
 
             const profiles = await getProfiles([
                 topic.user_id,
-                ...comments.map((comment) => comment.user_id)
+                ...(comments || []).map((comment) => comment.user_id)
             ]);
 
             return {
                 ...topic,
                 author: profiles.get(topic.user_id)?.username || "Пользователь",
-                messages: comments.map((comment) => ({
-                    ...comment,
-                    text: comment.body,
-                    date: comment.created_at,
-                    profile: profiles.get(comment.user_id)
-                }))
+                messages: (comments || []).map((comment) => {
+                    const profile = profiles.get(comment.user_id);
+
+                    return {
+                        ...comment,
+                        text: comment.body,
+                        date: comment.created_at,
+                        author: profile?.username || "Пользователь",
+                        profile
+                    };
+                })
             };
         }
 
-        function titleBlock(title, intro) {
+        function commentMarkup(message) {
             return `
-                <div class="page-title-box">
-                    <h1 class="page-heading">${escapeHtml(title)}</h1>
-                    ${intro ? `<p class="page-intro">${escapeHtml(intro)}</p>` : ""}
+                <div class="comment">
+                    <button class="comment-avatar-button" type="button"
+                        data-profile-user="${escapeHtml(message.user_id)}"
+                        aria-label="Открыть профиль ${escapeHtml(message.author)}">
+                        ${avatarMarkup(
+                            message.profile?.avatar_url,
+                            message.author,
+                            message.profile?.avatar_zoom,
+                            message.profile?.avatar_x,
+                            message.profile?.avatar_y
+                        )}
+                    </button>
+                    <strong class="comment-author">${escapeHtml(message.author)}</strong>
+                    <div class="comment-level">Уровень ${message.profile?.level || 1}</div>
+                    <p class="comment-text">${escapeHtml(message.text)}</p>
                 </div>
             `;
         }
@@ -1481,6 +1516,7 @@
             state.gameContext = false;
             state.game = null;
             state.topicId = null;
+
             setTheme();
             setActive("open-home");
 
@@ -1497,6 +1533,13 @@
                 return;
             }
 
+            await updateNewsListInPlace();
+        }
+
+        async function updateNewsListInPlace() {
+            const list = document.querySelector(".news-list");
+            if (!list || state.page !== "home" || !supabaseClient) return;
+
             try {
                 const { data, error } = await supabaseClient
                     .from("news")
@@ -1505,11 +1548,9 @@
                     .order("published_at", { ascending: false });
 
                 if (error) throw error;
+                if (!list.isConnected || state.page !== "home") return;
 
-                const list = app.querySelector(".news-list");
-                if (!list || state.page !== "home") return;
-
-                list.innerHTML = data.length
+                list.innerHTML = data?.length
                     ? data.map((article) => `
                         <button class="news-card" type="button"
                             data-action="open-news-article"
@@ -1522,8 +1563,10 @@
                     : `<div class="empty-state">Опубликованных новостей пока нет.</div>`;
             } catch (error) {
                 console.error(error);
-                const list = app.querySelector(".news-list");
-                if (list) list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте таблицу news и правила доступа Supabase.</div>`;
+
+                if (list.isConnected) {
+                    list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте таблицу news и правила доступа Supabase.</div>`;
+                }
             }
         }
 
@@ -1531,6 +1574,7 @@
             state.page = "news-article";
             state.gameContext = false;
             state.game = null;
+
             setTheme();
             setActive("open-home");
 
@@ -1565,6 +1609,7 @@
             state.page = "games";
             state.gameContext = false;
             state.game = null;
+
             setTheme();
             setActive("open-games");
 
@@ -1593,6 +1638,7 @@
             state.game = game;
             state.category = category;
             state.topicId = null;
+
             setTheme();
             setActive("open-games");
 
@@ -1643,6 +1689,7 @@
             state.page = "game-article";
             state.gameContext = true;
             state.game = game;
+
             setTheme();
             setActive("open-games");
 
@@ -1660,12 +1707,17 @@
         function topicsMarkup(game, topics, overview) {
             return `
                 <div class="discussion-tools">
-                    <input class="text-input topic-search" type="search" placeholder="Поиск по темам" aria-label="Поиск по темам">
-                    <button class="primary-button" type="button" data-action="show-create-topic" data-game="${game}">Создать тему</button>
+                    <input class="text-input topic-search" type="search"
+                        placeholder="Поиск по темам" aria-label="Поиск по темам">
+                    <button class="primary-button" type="button"
+                        data-action="show-create-topic" data-game="${game}">Создать тему</button>
                 </div>
-                <form class="discussion-form" data-form-game="${game}" data-overview="${overview}" hidden>
-                    <input class="text-input" name="title" maxlength="100" placeholder="Название темы" required>
-                    <textarea class="text-area" name="message" maxlength="3000" placeholder="Первое сообщение" required></textarea>
+                <form class="discussion-form" data-form-game="${game}"
+                    data-overview="${overview}" hidden>
+                    <input class="text-input" name="title" maxlength="100"
+                        placeholder="Название темы" required>
+                    <textarea class="text-area" name="message" maxlength="3000"
+                        placeholder="Первое сообщение" required></textarea>
                     <button class="primary-button" type="submit">Опубликовать тему</button>
                 </form>
                 <div class="topic-list">
@@ -1689,6 +1741,7 @@
             state.game = null;
             state.expandedGame = expanded;
             state.topicId = null;
+
             setTheme();
             setActive("open-discussions");
 
@@ -1750,7 +1803,9 @@
             state.gameContext = true;
             state.game = game;
             state.discussionScope = game;
+            state.expandedGame = game;
             state.topicId = null;
+
             setTheme();
             setActive("open-games");
 
@@ -1782,6 +1837,7 @@
             state.topicId = id;
             state.discussionScope = game;
             state.topicFromOverview = fromOverview;
+
             setTheme();
             setActive("open-games");
 
@@ -1798,27 +1854,13 @@
                         ${titleBlock(topic.title, `Автор: ${topic.author} · ${formatDate(topic.created_at)}`)}
                         <article class="discussion-box">
                             <div class="messages">
-                                ${topic.messages.length ? topic.messages.map((message) => `
-                                    <div class="comment">
-                                        <button class="comment-avatar-button" type="button"
-                                            data-profile-user="${escapeHtml(message.user_id)}"
-                                            aria-label="Открыть профиль ${escapeHtml(message.author)}">
-                                            ${avatarMarkup(
-                                                message.profile?.avatar_url,
-                                                message.author,
-                                                message.profile?.avatar_zoom,
-                                                message.profile?.avatar_x,
-                                                message.profile?.avatar_y
-                                            )}
-                                        </button>
-                                        <strong class="comment-author">${escapeHtml(message.author)}</strong>
-                                        <div class="comment-level">Уровень ${message.profile?.level || 1}</div>
-                                        <p class="comment-text">${escapeHtml(message.text)}</p>
-                                    </div>
-                                `).join("") : `<p class="muted">Комментариев пока нет.</p>`}
+                                ${topic.messages.length
+                                    ? topic.messages.map(commentMarkup).join("")
+                                    : `<p class="muted">Комментариев пока нет.</p>`}
                             </div>
                             <form class="discussion-form" id="reply-form">
-                                <textarea class="text-area" name="message" maxlength="3000" placeholder="Напишите комментарий" required></textarea>
+                                <textarea class="text-area" name="message" maxlength="3000"
+                                    placeholder="Напишите комментарий" required></textarea>
                                 <button class="primary-button" type="submit">Отправить комментарий</button>
                             </form>
                         </article>
@@ -1830,10 +1872,59 @@
             }
         }
 
+        async function updateOpenTopicComments(topicId) {
+            if (state.page !== "topic" || state.topicId !== topicId) return;
+
+            try {
+                const topic = await fetchTopic(topicId, state.discussionScope);
+                if (!topic || state.page !== "topic" || state.topicId !== topicId) return;
+
+                const messages = document.querySelector(".messages");
+                if (!messages) return;
+
+                messages.innerHTML = topic.messages.length
+                    ? topic.messages.map(commentMarkup).join("")
+                    : `<p class="muted">Комментариев пока нет.</p>`;
+            } catch (error) {
+                console.error("Не удалось обновить комментарии:", error);
+            }
+        }
+
+        async function updateVisibleTopicList(game) {
+            const list = document.querySelector(".topic-list");
+            if (!list || !currentUser) return;
+
+            try {
+                const topics = await fetchTopics(game);
+                if (!list.isConnected) return;
+
+                const query = document.querySelector(".topic-search")?.value.trim().toLowerCase() || "";
+                const filtered = topics.filter((topic) =>
+                    topic.title.toLowerCase().includes(query)
+                );
+
+                list.innerHTML = filtered.length
+                    ? filtered.map((topic) => `
+                        <button class="topic-card" type="button" data-action="open-topic"
+                            data-id="${escapeHtml(topic.id)}"
+                            data-game="${escapeHtml(topic.game)}"
+                            data-overview="${state.page === "discussions"}">
+                            <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
+                            <h2>${escapeHtml(topic.title)}</h2>
+                            <div class="topic-meta"><span>Комментариев: ${topic.messages.length}</span></div>
+                        </button>
+                    `).join("")
+                    : `<div class="empty-state">Тем пока нет.</div>`;
+            } catch (error) {
+                console.error("Не удалось обновить список тем:", error);
+            }
+        }
+
         async function renderAuth() {
             state.page = "auth";
             state.gameContext = false;
             state.game = null;
+
             setTheme();
             setActive("");
 
@@ -1847,7 +1938,8 @@
                             ${authMode === "register"
                                 ? `<input class="text-input" name="username" maxlength="40" placeholder="Ваше имя" required>`
                                 : ""}
-                            <input class="text-input" name="email" type="email" autocomplete="email" placeholder="Электронная почта" required>
+                            <input class="text-input" name="email" type="email" autocomplete="email"
+                                placeholder="Электронная почта" required>
                             <input class="text-input" name="password" type="password" minlength="6"
                                 autocomplete="${authMode === "register" ? "new-password" : "current-password"}"
                                 placeholder="Пароль, минимум 6 символов" required>
@@ -1873,6 +1965,7 @@
             state.gameContext = false;
             state.game = null;
             state.viewedProfileId = userId;
+
             setTheme();
 
             try {
@@ -1892,21 +1985,21 @@
                 if (error) throw error;
 
                 const level = 1 + Math.floor((count || 0) / 10);
-                const isOnline = onlineUserIds.has(userId);
+                const online = onlineUserIds.has(userId);
 
                 setPage(`
                     <section class="view">
                         <button class="back-button" type="button" data-action="open-discussions">Назад</button>
-                        <article class="article-body profile-card" style="margin-top:18px">
+                        ${titleBlock(profile.username, "Профиль пользователя")}
+                        <article class="article-body profile-card">
                             <div class="profile-top">
                                 <div class="profile-avatar-preview">
                                     ${avatarMarkup(profile.avatar_url, profile.username, profile.avatar_zoom, profile.avatar_x, profile.avatar_y)}
                                 </div>
                                 <div>
-                                    <h2>${escapeHtml(profile.username)}</h2>
-                                    <p class="${isOnline ? "online-label" : "muted"}">${isOnline ? "На сайте" : "Не в сети"}</p>
+                                    <p id="public-profile-status" class="${online ? "online-label" : "muted"}">${online ? "На сайте" : "Не в сети"}</p>
                                     <p>Уровень ${level} · комментариев: ${count || 0}</p>
-                                    <h3>О себе</h3>
+                                    <h2>О себе</h2>
                                     <p class="article-text">${escapeHtml(profile.bio || "Описание пока не добавлено.")}</p>
                                 </div>
                             </div>
@@ -1919,12 +2012,40 @@
             }
         }
 
+        function updatePublicProfileStatusInPlace(userId) {
+            const status = document.getElementById("public-profile-status");
+            if (!status) return;
+
+            const online = onlineUserIds.has(userId);
+            status.textContent = online ? "На сайте" : "Не в сети";
+            status.classList.toggle("online-label", online);
+            status.classList.toggle("muted", !online);
+        }
+
+        function updateFriendPresenceInPlace() {
+            const profileFriends = document.getElementById("profile-friends");
+            if (!profileFriends) return;
+
+            let count = 0;
+
+            profileFriends.querySelectorAll("[data-friend-status]").forEach((element) => {
+                const online = onlineUserIds.has(element.dataset.friendStatus);
+                element.textContent = online ? "На сайте" : "Не в сети";
+                element.classList.toggle("online", online);
+                if (online) count++;
+            });
+
+            const countElement = document.getElementById("online-friend-count");
+            if (countElement) countElement.textContent = String(count);
+        }
+
         async function renderProfile() {
             if (!currentUser) return renderAuth();
 
             state.page = "profile";
             state.gameContext = false;
             state.game = null;
+
             setTheme();
             setActive("open-auth");
 
@@ -1974,12 +2095,13 @@
 
                 const activity = new Map();
 
-                for (const topic of ownTopics) {
+                for (const topic of ownTopics || []) {
                     activity.set(topic.id, topic.created_at);
                 }
 
-                for (const comment of ownComments) {
+                for (const comment of ownComments || []) {
                     const previous = activity.get(comment.topic_id);
+
                     if (!previous || new Date(comment.created_at) > new Date(previous)) {
                         activity.set(comment.topic_id, comment.created_at);
                     }
@@ -1996,7 +2118,7 @@
 
                     if (error) throw error;
 
-                    recentTopics = data
+                    recentTopics = (data || [])
                         .map((topic) => ({ ...topic, activityAt: activity.get(topic.id) }))
                         .sort((a, b) => new Date(b.activityAt) - new Date(a.activityAt))
                         .slice(0, 5);
@@ -2005,8 +2127,8 @@
                 const { data: friendRows, error: friendsError } = await supabaseClient.rpc("get_friend_data");
                 if (friendsError) throw friendsError;
 
-                const friends = friendRows.filter((friend) => friend.request_status === "accepted");
-                const incoming = friendRows.filter((friend) =>
+                const friends = (friendRows || []).filter((friend) => friend.request_status === "accepted");
+                const incoming = (friendRows || []).filter((friend) =>
                     friend.request_status === "pending" && friend.incoming
                 );
                 const onlineFriends = friends.filter((friend) =>
@@ -2043,8 +2165,7 @@
                                             <div class="avatar-choices" aria-label="Предустановленные аватары">
                                                 ${avatarPresets.map((preset, index) => `
                                                     <button class="avatar-choice ${selectedAvatarUrl === preset.url ? "selected" : ""}"
-                                                        type="button"
-                                                        data-avatar-index="${index}"
+                                                        type="button" data-avatar-index="${index}"
                                                         title="${escapeHtml(preset.name)}"
                                                         aria-label="Выбрать аватар ${escapeHtml(preset.name)}">
                                                         <img src="${preset.url}" alt="${escapeHtml(preset.name)}">
@@ -2054,7 +2175,8 @@
 
                                             <p class="muted">Выберите аватар или загрузите своё изображение.</p>
                                             <label for="avatar-file">Загрузить изображение</label>
-                                            <input class="text-input" id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
+                                            <input class="text-input" id="avatar-file" type="file"
+                                                accept="image/png,image/jpeg,image/webp">
 
                                             <label for="avatar-zoom">Приближение</label>
                                             <input id="avatar-zoom" type="range" min="1" max="2.5" step="0.05" value="${avatarZoom}">
@@ -2103,7 +2225,9 @@
                                     <h3>Входящие заявки</h3>
                                     ${incoming.map((friend) => `
                                         <div class="friend-row">
-                                            <span class="friend-avatar">${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}</span>
+                                            <span class="friend-avatar">
+                                                ${avatarMarkup(friend.avatar_url, friend.username, friend.avatar_zoom, friend.avatar_x, friend.avatar_y)}
+                                            </span>
                                             <span class="friend-info">${escapeHtml(friend.username)}</span>
                                             <button class="primary-button" type="button" data-accept="${escapeHtml(friend.request_id)}">Принять</button>
                                             <button class="back-button" type="button" data-reject="${escapeHtml(friend.request_id)}">Отклонить</button>
@@ -2149,6 +2273,7 @@
             state.page = "cooperation";
             state.gameContext = false;
             state.game = null;
+
             setTheme();
             setActive("open-cooperation");
 
@@ -2202,250 +2327,6 @@
                 return canvas.toDataURL("image/jpeg", .78);
             } finally {
                 URL.revokeObjectURL(objectUrl);
-            }
-        }
-
-        function updateFriendPresenceInPlace() {
-            const profileSide = document.getElementById("profile-friends");
-            if (!profileSide) return;
-
-            let onlineCount = 0;
-
-            profileSide.querySelectorAll("[data-friend-status]").forEach((element) => {
-                const isOnline = onlineUserIds.has(element.dataset.friendStatus);
-                element.textContent = isOnline ? "На сайте" : "Не в сети";
-                element.classList.toggle("online", isOnline);
-                if (isOnline) onlineCount++;
-            });
-
-            const countElement = document.getElementById("online-friend-count");
-            if (countElement) countElement.textContent = String(onlineCount);
-        }
-
-        function renderTopicCard(topic) {
-            return `
-                <button class="topic-card" type="button"
-                    data-action="open-topic"
-                    data-id="${escapeHtml(topic.id)}"
-                    data-game="${escapeHtml(topic.game)}"
-                    data-overview="${state.page === "discussions"}">
-                    <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
-                    <h2>${escapeHtml(topic.title)}</h2>
-                    <div class="topic-meta"><span>Комментариев: ${topic.commentCount || topic.messages?.length || 0}</span></div>
-                </button>
-            `;
-        }
-
-        async function updateVisibleTopicList(game) {
-            const list = document.querySelector(".topic-list");
-            if (!list || !currentUser) return;
-
-            try {
-                const topics = await fetchTopics(game);
-                if (!list.isConnected) return;
-
-                const query = document.querySelector(".topic-search")?.value.trim().toLowerCase() || "";
-                const filtered = topics.filter((topic) => topic.title.toLowerCase().includes(query));
-
-                list.innerHTML = filtered.length
-                    ? filtered.map(renderTopicCard).join("")
-                    : `<div class="empty-state">Тем пока нет.</div>`;
-            } catch (error) {
-                console.error("Не удалось обновить список тем:", error);
-            }
-        }
-
-        async function updateOpenTopicComments(topicId) {
-            if (state.page !== "topic" || state.topicId !== topicId) return;
-
-            try {
-                const topic = await fetchTopic(topicId, state.discussionScope);
-                if (!topic || state.page !== "topic" || state.topicId !== topicId) return;
-
-                const messages = document.querySelector(".messages");
-                if (!messages) return;
-
-                messages.innerHTML = topic.messages.length
-                    ? topic.messages.map((message) => `
-                        <div class="comment">
-                            <button class="comment-avatar-button" type="button"
-                                data-profile-user="${escapeHtml(message.user_id)}"
-                                aria-label="Открыть профиль ${escapeHtml(message.author)}">
-                                ${avatarMarkup(
-                                    message.profile?.avatar_url,
-                                    message.author,
-                                    message.profile?.avatar_zoom,
-                                    message.profile?.avatar_x,
-                                    message.profile?.avatar_y
-                                )}
-                            </button>
-                            <strong class="comment-author">${escapeHtml(message.author)}</strong>
-                            <div class="comment-level">Уровень ${message.profile?.level || 1}</div>
-                            <p class="comment-text">${escapeHtml(message.text)}</p>
-                        </div>
-                    `).join("")
-                    : `<p class="muted">Комментариев пока нет.</p>`;
-            } catch (error) {
-                console.error("Не удалось обновить комментарии:", error);
-            }
-        }
-
-        async function updateNewsListInPlace() {
-            const list = document.querySelector(".news-list");
-            if (!list || state.page !== "home") return;
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from("news")
-                    .select("id, title, excerpt, content, published_at")
-                    .eq("published", true)
-                    .order("published_at", { ascending: false });
-
-                if (error) throw error;
-                if (!list.isConnected || state.page !== "home") return;
-
-                list.innerHTML = data.length
-                    ? data.map((article) => `
-                        <button class="news-card" type="button"
-                            data-action="open-news-article"
-                            data-id="${escapeHtml(article.id)}">
-                            <span class="news-date">${escapeHtml(formatDate(article.published_at))}</span>
-                            <h2>${escapeHtml(article.title)}</h2>
-                            <p>${escapeHtml(article.excerpt)}</p>
-                        </button>
-                    `).join("")
-                    : `<div class="empty-state">Опубликованных новостей пока нет.</div>`;
-            } catch (error) {
-                console.error("Не удалось обновить новости:", error);
-            }
-        }
-
-        async function renderPublicProfile(userId) {
-            if (!currentUser) {
-                authMode = "register";
-                await renderAuth();
-                return;
-            }
-
-            state.page = "public-profile";
-            state.gameContext = false;
-            state.game = null;
-            state.viewedProfileId = userId;
-            setTheme();
-
-            try {
-                const profiles = await getProfiles([userId]);
-                const profile = profiles.get(userId);
-
-                if (!profile) {
-                    setPage(`
-                        <section class="view">
-                            ${titleBlock("Профиль", "Этот профиль недоступен.")}
-                        </section>
-                    `);
-                    return;
-                }
-
-                const { count, error } = await supabaseClient
-                    .from("comments")
-                    .select("id", { count: "exact", head: true })
-                    .eq("user_id", userId);
-
-                if (error) throw error;
-
-                const level = 1 + Math.floor((count || 0) / 10);
-                const online = onlineUserIds.has(userId);
-
-                setPage(`
-                    <section class="view">
-                        <button class="back-button" type="button" data-action="open-discussions">Назад</button>
-                        ${titleBlock(profile.username, "Профиль пользователя")}
-                        <article class="article-body profile-card">
-                            <div class="profile-top">
-                                <div class="profile-avatar-preview">
-                                    ${avatarMarkup(profile.avatar_url, profile.username, profile.avatar_zoom, profile.avatar_x, profile.avatar_y)}
-                                </div>
-                                <div>
-                                    <p class="${online ? "online-label" : "muted"}">${online ? "На сайте" : "Не в сети"}</p>
-                                    <p>Уровень ${level} · комментариев: ${count || 0}</p>
-                                    <h2>О себе</h2>
-                                    <p class="article-text">${escapeHtml(profile.bio || "Описание пока не добавлено.")}</p>
-                                </div>
-                            </div>
-                        </article>
-                    </section>
-                `);
-            } catch (error) {
-                console.error(error);
-                setPage(`
-                    <section class="view">
-                        ${titleBlock("Профиль", "Не удалось загрузить профиль.")}
-                    </section>
-                `);
-            }
-        }
-
-        async function updateVisibleTopicList(game) {
-            const list = document.querySelector(".topic-list");
-            if (!list || !currentUser) return;
-
-            try {
-                const topics = await fetchTopics(game);
-                if (!list.isConnected) return;
-
-                const query = document.querySelector(".topic-search")?.value.trim().toLowerCase() || "";
-                const filtered = topics.filter((topic) => topic.title.toLowerCase().includes(query));
-
-                list.innerHTML = filtered.length
-                    ? filtered.map((topic) => `
-                        <button class="topic-card" type="button"
-                            data-action="open-topic"
-                            data-id="${escapeHtml(topic.id)}"
-                            data-game="${escapeHtml(topic.game)}"
-                            data-overview="${state.page === "discussions"}">
-                            <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
-                            <h2>${escapeHtml(topic.title)}</h2>
-                            <div class="topic-meta"><span>Комментариев: ${topic.messages.length}</span></div>
-                        </button>
-                    `).join("")
-                    : `<div class="empty-state">Тем пока нет.</div>`;
-            } catch (error) {
-                console.error("Не удалось обновить темы:", error);
-            }
-        }
-
-        async function updateOpenTopicComments(topicId) {
-            if (state.page !== "topic" || state.topicId !== topicId) return;
-
-            try {
-                const topic = await fetchTopic(topicId, state.discussionScope);
-                if (!topic || state.page !== "topic" || state.topicId !== topicId) return;
-
-                const messages = document.querySelector(".messages");
-                if (!messages) return;
-
-                messages.innerHTML = topic.messages.length
-                    ? topic.messages.map((message) => `
-                        <div class="comment">
-                            <button class="comment-avatar-button" type="button"
-                                data-profile-user="${escapeHtml(message.user_id)}"
-                                aria-label="Открыть профиль ${escapeHtml(message.author)}">
-                                ${avatarMarkup(
-                                    message.profile?.avatar_url,
-                                    message.author,
-                                    message.profile?.avatar_zoom,
-                                    message.profile?.avatar_x,
-                                    message.profile?.avatar_y
-                                )}
-                            </button>
-                            <strong class="comment-author">${escapeHtml(message.author)}</strong>
-                            <div class="comment-level">Уровень ${message.profile?.level || 1}</div>
-                            <p class="comment-text">${escapeHtml(message.text)}</p>
-                        </div>
-                    `).join("")
-                    : `<p class="muted">Комментариев пока нет.</p>`;
-            } catch (error) {
-                console.error("Не удалось обновить комментарии:", error);
             }
         }
 
@@ -2474,724 +2355,6 @@
 
                     if (state.page === "public-profile" && state.viewedProfileId) {
                         updatePublicProfileStatusInPlace(state.viewedProfileId);
-                    }
-                })
-                .subscribe(async (status) => {
-                    if (status === "SUBSCRIBED") {
-                        await presenceChannel.track({
-                            user_id: currentUser.id,
-                            online_at: new Date().toISOString()
-                        });
-                    }
-                });
-        }
-
-        function updateFriendPresenceInPlace() {
-            const profileFriends = document.getElementById("profile-friends");
-            if (!profileFriends) return;
-
-            let count = 0;
-
-            profileFriends.querySelectorAll("[data-friend-status]").forEach((element) => {
-                const online = onlineUserIds.has(element.dataset.friendStatus);
-                element.textContent = online ? "На сайте" : "Не в сети";
-                element.classList.toggle("online", online);
-                if (online) count++;
-            });
-
-            const countElement = document.getElementById("online-friend-count");
-            if (countElement) countElement.textContent = String(count);
-        }
-
-        function updatePublicProfileStatusInPlace(userId) {
-            const status = document.getElementById("public-profile-status");
-            if (!status) return;
-
-            const online = onlineUserIds.has(userId);
-            status.textContent = online ? "На сайте" : "Не в сети";
-            status.classList.toggle("online-label", online);
-            status.classList.toggle("muted", !online);
-        }
-
-        async function refreshCurrentView() {
-            if (state.page === "discussions" && state.expandedGame) {
-                await updateVisibleTopicList(state.expandedGame);
-            } else if (state.page === "game-discussions" && state.discussionScope) {
-                await updateVisibleTopicList(state.discussionScope);
-            } else if (state.page === "topic" && state.topicId) {
-                await updateOpenTopicComments(state.topicId);
-            } else if (state.page === "profile") {
-                updateFriendPresenceInPlace();
-            }
-        }
-
-        function startRealtime() {
-            if (!supabaseClient) return;
-
-            if (realtimeChannel) {
-                supabaseClient.removeChannel(realtimeChannel);
-            }
-
-            realtimeChannel = supabaseClient
-                .channel("time-to-game-live-updates")
-                .on("postgres_changes", {
-                    event: "INSERT",
-                    schema: "public",
-                    table: "topics"
-                }, (payload) => {
-                    const game = payload.new?.game;
-
-                    if (
-                        currentUser
-                        && state.expandedGame === game
-                        && (state.page === "discussions" || state.page === "game-discussions")
-                    ) {
-                        updateVisibleTopicList(game);
-                    }
-                })
-                .on("postgres_changes", {
-                    event: "INSERT",
-                    schema: "public",
-                    table: "comments"
-                }, (payload) => {
-                    if (
-                        state.page === "topic"
-                        && state.topicId === payload.new?.topic_id
-                    ) {
-                        updateOpenTopicComments(state.topicId);
-                    } else if (
-                        currentUser
-                        && state.expandedGame
-                        && (state.page === "discussions" || state.page === "game-discussions")
-                    ) {
-                        updateVisibleTopicList(state.expandedGame);
-                    }
-                })
-                .on("postgres_changes", {
-                    event: "*",
-                    schema: "public",
-                    table: "news"
-                }, () => {
-                    if (state.page === "home") updateNewsListInPlace();
-                })
-                .subscribe();
-        }
-
-        async function updateNewsListInPlace() {
-            const list = document.querySelector(".news-list");
-            if (!list || state.page !== "home" || !supabaseClient) return;
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from("news")
-                    .select("id, title, excerpt, content, published_at")
-                    .eq("published", true)
-                    .order("published_at", { ascending: false });
-
-                if (error) throw error;
-                if (!list.isConnected || state.page !== "home") return;
-
-                list.innerHTML = data.length
-                    ? data.map((article) => `
-                        <button class="news-card" type="button"
-                            data-action="open-news-article"
-                            data-id="${escapeHtml(article.id)}">
-                            <span class="news-date">${escapeHtml(formatDate(article.published_at))}</span>
-                            <h2>${escapeHtml(article.title)}</h2>
-                            <p>${escapeHtml(article.excerpt)}</p>
-                        </button>
-                    `).join("")
-                    : `<div class="empty-state">Опубликованных новостей пока нет.</div>`;
-            } catch (error) {
-                console.error("Не удалось обновить новости:", error);
-            }
-        }
-
-        function renderCooperation() {
-            state.page = "cooperation";
-            state.gameContext = false;
-            state.game = null;
-            setTheme();
-            setActive("open-cooperation");
-
-            setPage(`
-                <section class="view">
-                    ${titleBlock("Сотрудничество", "Свяжитесь с командой TIME TO GAME по вопросам сотрудничества.")}
-                    <article class="article-body">
-                        <p>Добавьте сюда рабочий адрес электронной почты или ссылку для связи.</p>
-                    </article>
-                </section>
-            `);
-        }
-
-        function updateAvatarPreview() {
-            avatarZoom = Number(document.getElementById("avatar-zoom")?.value || 1);
-            avatarX = Number(document.getElementById("avatar-x")?.value || 0);
-            avatarY = Number(document.getElementById("avatar-y")?.value || 0);
-
-            const username = document.getElementById("profile-username")?.value || "Пользователь";
-            const preview = document.getElementById("avatar-preview");
-
-            if (preview) {
-                preview.innerHTML = avatarMarkup(
-                    selectedAvatarUrl,
-                    username,
-                    avatarZoom,
-                    avatarX,
-                    avatarY
-                );
-            }
-        }
-
-        async function uploadAvatar(file) {
-            if (!file || !file.type.startsWith("image/")) {
-                throw new Error("Выберите файл изображения.");
-            }
-
-            const objectUrl = URL.createObjectURL(file);
-
-            try {
-                const image = new Image();
-                image.src = objectUrl;
-                await image.decode();
-
-                const scale = Math.min(1, 512 / Math.max(image.width, image.height));
-                const canvas = document.createElement("canvas");
-                canvas.width = Math.max(1, Math.round(image.width * scale));
-                canvas.height = Math.max(1, Math.round(image.height * scale));
-                canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-
-                return canvas.toDataURL("image/jpeg", .78);
-            } finally {
-                URL.revokeObjectURL(objectUrl);
-            }
-        }
-
-        async function handleClick(event) {
-            const profileButton = event.target.closest("[data-profile-user]");
-
-            if (profileButton) {
-                await renderPublicProfile(profileButton.dataset.profileUser);
-                return;
-            }
-
-            const presetButton = event.target.closest("[data-avatar-index]");
-
-            if (presetButton) {
-                const index = Number(presetButton.dataset.avatarIndex);
-                selectedAvatarUrl = avatarPresets[index].url;
-
-                document.querySelectorAll(".avatar-choice").forEach((button, buttonIndex) => {
-                    button.classList.toggle("selected", buttonIndex === index);
-                });
-
-                updateAvatarPreview();
-                return;
-            }
-
-            const acceptButton = event.target.closest("[data-accept]");
-            const rejectButton = event.target.closest("[data-reject]");
-
-            if (acceptButton || rejectButton) {
-                const { error } = await supabaseClient.rpc("respond_friend_request", {
-                    p_request_id: acceptButton
-                        ? acceptButton.dataset.accept
-                        : rejectButton.dataset.reject,
-                    p_accept: Boolean(acceptButton)
-                });
-
-                if (error) alert(error.message);
-                else await renderProfile();
-                return;
-            }
-
-            const button = event.target.closest("[data-action]");
-            if (!button) return;
-
-            event.preventDefault();
-            const action = button.dataset.action;
-
-            if (action === "toggle-theme") {
-                if (state.gameContext) return;
-
-                const next = localStorage.getItem(homeThemeKey) === "dark" ? "light" : "dark";
-                localStorage.setItem(homeThemeKey, next);
-                setTheme();
-                return;
-            }
-
-            if (action === "open-home") {
-                await renderHome();
-            } else if (action === "open-games") {
-                renderGames();
-            } else if (action === "open-discussions") {
-                await renderDiscussions();
-            } else if (action === "open-cooperation") {
-                renderCooperation();
-            } else if (action === "open-auth") {
-                if (currentUser) await renderProfile();
-                else {
-                    authMode = "register";
-                    await renderAuth();
-                }
-            } else if (action === "toggle-auth-mode") {
-                authMode = authMode === "register" ? "login" : "register";
-                await renderAuth();
-            } else if (action === "logout") {
-                const { error } = await supabaseClient.auth.signOut();
-                if (error) alert(error.message);
-                else location.reload();
-            } else if (action === "open-news-article") {
-                await renderNewsArticle(button.dataset.id);
-            } else if (action === "open-games") {
-                renderGames();
-            } else if (action === "open-game") {
-                renderGame(button.dataset.game);
-            } else if (action === "select-game-category") {
-                renderGame(button.dataset.game, button.dataset.category);
-            } else if (action === "open-game-article") {
-                renderGameArticle(button.dataset.game, button.dataset.category, button.dataset.index);
-            } else if (action === "back-game-category") {
-                renderGame(button.dataset.game, button.dataset.category);
-            } else if (action === "open-game-discussion") {
-                await renderGameDiscussions(button.dataset.game);
-            } else if (action === "back-game") {
-                renderGame(button.dataset.game);
-            } else if (action === "toggle-discussion-game") {
-                const game = button.dataset.game;
-                await renderDiscussions(state.expandedGame === game ? null : game);
-            } else if (action === "show-create-topic") {
-                const form = button.closest(".discussion-game-panel, .view")
-                    ?.querySelector(`[data-form-game="${button.dataset.game}"]`);
-
-                if (form) form.hidden = !form.hidden;
-            } else if (action === "open-topic") {
-                await renderTopic(
-                    button.dataset.id,
-                    button.dataset.game,
-                    button.dataset.overview === "true"
-                );
-            } else if (action === "back-discussion-list") {
-                if (button.dataset.overview === "true") {
-                    await renderDiscussions(button.dataset.game);
-                } else {
-                    await renderGameDiscussions(button.dataset.game);
-                }
-            }
-        }
-
-        document.addEventListener("click", (event) => {
-            handleClick(event).catch((error) => {
-                console.error(error);
-                alert(error.message || "Произошла ошибка.");
-            });
-        });
-
-        document.addEventListener("change", async (event) => {
-            if (event.target.id === "avatar-file") {
-                try {
-                    selectedAvatarUrl = await uploadAvatar(event.target.files[0]);
-                    document.querySelectorAll(".avatar-choice").forEach((button) => {
-                        button.classList.remove("selected");
-                    });
-                    updateAvatarPreview();
-                } catch (error) {
-                    alert(error.message || "Не удалось обработать изображение.");
-                }
-            }
-
-            if (["avatar-zoom", "avatar-x", "avatar-y"].includes(event.target.id)) {
-                updateAvatarPreview();
-            }
-        });
-
-        document.addEventListener("input", (event) => {
-            if (["avatar-zoom", "avatar-x", "avatar-y", "profile-username"].includes(event.target.id)) {
-                updateAvatarPreview();
-            }
-
-            if (event.target.matches(".topic-search")) {
-                const query = event.target.value.trim().toLowerCase();
-                const container = event.target.closest(".discussion-game-panel")
-                    || document.getElementById("scoped-topics");
-
-                container?.querySelectorAll(".topic-card").forEach((card) => {
-                    const title = card.querySelector("h2")?.textContent.toLowerCase() || "";
-                    card.hidden = !title.includes(query);
-                });
-            }
-        });
-
-        document.addEventListener("submit", async (event) => {
-            const form = event.target;
-
-            if (form.id === "auth-form") {
-                event.preventDefault();
-
-                const values = new FormData(form);
-                const email = String(values.get("email") || "").trim();
-                const password = String(values.get("password") || "");
-                const username = String(values.get("username") || "").trim();
-                const message = document.getElementById("auth-message");
-
-                try {
-                    if (!supabaseClient) throw new Error("Подключение к Supabase недоступно.");
-
-                    if (authMode === "register") {
-                        const { data, error } = await supabaseClient.auth.signUp({
-                            email,
-                            password,
-                            options: {
-                                data: { username },
-                                emailRedirectTo: `${location.origin}${location.pathname}`
-                            }
-                        });
-
-                        if (error) throw error;
-
-                        if (data.session) {
-                            location.reload();
-                        } else if (message) {
-                            message.textContent = "Регистрация прошла успешно. Проверьте почту, подтвердите адрес и затем войдите.";
-                        }
-                    } else {
-                        const { error } = await supabaseClient.auth.signInWithPassword({
-                            email,
-                            password
-                        });
-
-                        if (error) throw error;
-                        location.reload();
-                    }
-                } catch (error) {
-                    console.error(error);
-                    if (message) message.textContent = error.message || "Не удалось выполнить действие.";
-                }
-
-                return;
-            }
-
-            if (form.id === "profile-form") {
-                event.preventDefault();
-
-                const values = new FormData(form);
-                const message = document.getElementById("profile-message");
-
-                try {
-                    const { error } = await supabaseClient
-                        .from("profiles")
-                        .update({
-                            username: String(values.get("username") || "").trim(),
-                            bio: String(values.get("bio") || "").trim(),
-                            avatar_url: selectedAvatarUrl || null,
-                            avatar_zoom: avatarZoom,
-                            avatar_x: avatarX,
-                            avatar_y: avatarY
-                        })
-                        .eq("id", currentUser.id);
-
-                    if (error) throw error;
-                    await renderProfile();
-                } catch (error) {
-                    console.error(error);
-                    if (message) message.textContent = error.message || "Не удалось сохранить профиль.";
-                }
-
-                return;
-            }
-
-            if (form.id === "friend-form") {
-                event.preventDefault();
-
-                const values = new FormData(form);
-                const message = document.getElementById("friend-message");
-
-                try {
-                    const { error } = await supabaseClient.rpc("send_friend_request", {
-                        p_username: String(values.get("username") || "").trim()
-                    });
-
-                    if (error) throw error;
-                    form.reset();
-                    if (message) message.textContent = "Заявка отправлена.";
-                } catch (error) {
-                    if (message) message.textContent = error.message || "Не удалось отправить заявку.";
-                }
-
-                return;
-            }
-
-            if (form.matches(".discussion-form[data-form-game]")) {
-                event.preventDefault();
-
-                if (!currentUser) {
-                    await renderAuth();
-                    return;
-                }
-
-                const values = new FormData(form);
-                const game = form.dataset.formGame;
-
-                try {
-                    const { data: topic, error } = await supabaseClient
-                        .from("topics")
-                        .insert({
-                            game,
-                            title: String(values.get("title") || "").trim(),
-                            user_id: currentUser.id
-                        })
-                        .select("id")
-                        .single();
-
-                    if (error) throw error;
-
-                    const { error: commentError } = await supabaseClient
-                        .from("comments")
-                        .insert({
-                            topic_id: topic.id,
-                            body: String(values.get("message") || "").trim(),
-                            user_id: currentUser.id
-                        });
-
-                    if (commentError) throw commentError;
-
-                    await renderTopic(topic.id, game, form.dataset.overview === "true");
-                } catch (error) {
-                    console.error(error);
-                    alert(error.message || "Не удалось создать тему.");
-                }
-
-                return;
-            }
-
-            if (form.id === "reply-form") {
-                event.preventDefault();
-
-                if (!currentUser) {
-                    await renderAuth();
-                    return;
-                }
-
-                try {
-                    const { error } = await supabaseClient
-                        .from("comments")
-                        .insert({
-                            topic_id: state.topicId,
-                            body: String(new FormData(form).get("message") || "").trim(),
-                            user_id: currentUser.id
-                        });
-
-                    if (error) throw error;
-                    await updateOpenTopicComments(state.topicId);
-                    form.reset();
-                } catch (error) {
-                    console.error(error);
-                    alert(error.message || "Не удалось отправить комментарий.");
-                }
-            }
-        });
-
-        async function updateOpenTopicComments(topicId) {
-            if (state.page !== "topic" || state.topicId !== topicId) return;
-
-            try {
-                const topic = await fetchTopic(topicId, state.discussionScope);
-                if (!topic || state.page !== "topic" || state.topicId !== topicId) return;
-
-                const messages = document.querySelector(".messages");
-                if (!messages) return;
-
-                messages.innerHTML = topic.messages.length
-                    ? topic.messages.map((message) => `
-                        <div class="comment">
-                            <button class="comment-avatar-button" type="button"
-                                data-profile-user="${escapeHtml(message.user_id)}"
-                                aria-label="Открыть профиль ${escapeHtml(message.author)}">
-                                ${avatarMarkup(
-                                    message.profile?.avatar_url,
-                                    message.author,
-                                    message.profile?.avatar_zoom,
-                                    message.profile?.avatar_x,
-                                    message.profile?.avatar_y
-                                )}
-                            </button>
-                            <strong class="comment-author">${escapeHtml(message.author)}</strong>
-                            <div class="comment-level">Уровень ${message.profile?.level || 1}</div>
-                            <p class="comment-text">${escapeHtml(message.text)}</p>
-                        </div>
-                    `).join("")
-                    : `<p class="muted">Комментариев пока нет.</p>`;
-            } catch (error) {
-                console.error("Не удалось обновить комментарии:", error);
-            }
-        }
-
-        async function updateVisibleTopicList(game) {
-            const list = document.querySelector(".topic-list");
-            if (!list || !currentUser) return;
-
-            try {
-                const topics = await fetchTopics(game);
-                if (!list.isConnected) return;
-
-                const query = document.querySelector(".topic-search")?.value.trim().toLowerCase() || "";
-                const filtered = topics.filter((topic) =>
-                    topic.title.toLowerCase().includes(query)
-                );
-
-                list.innerHTML = filtered.length
-                    ? filtered.map((topic) => `
-                        <button class="topic-card" type="button"
-                            data-action="open-topic"
-                            data-id="${escapeHtml(topic.id)}"
-                            data-game="${escapeHtml(topic.game)}"
-                            data-overview="${state.page === "discussions"}">
-                            <span class="news-date">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
-                            <h2>${escapeHtml(topic.title)}</h2>
-                            <div class="topic-meta"><span>Комментариев: ${topic.messages.length}</span></div>
-                        </button>
-                    `).join("")
-                    : `<div class="empty-state">Тем пока нет.</div>`;
-            } catch (error) {
-                console.error("Не удалось обновить список тем:", error);
-            }
-        }
-
-        async function updateNewsListInPlace() {
-            const list = document.querySelector(".news-list");
-            if (!list || state.page !== "home" || !supabaseClient) return;
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from("news")
-                    .select("id, title, excerpt, content, published_at")
-                    .eq("published", true)
-                    .order("published_at", { ascending: false });
-
-                if (error) throw error;
-                if (!list.isConnected || state.page !== "home") return;
-
-                list.innerHTML = data.length
-                    ? data.map((article) => `
-                        <button class="news-card" type="button"
-                            data-action="open-news-article"
-                            data-id="${escapeHtml(article.id)}">
-                            <span class="news-date">${escapeHtml(formatDate(article.published_at))}</span>
-                            <h2>${escapeHtml(article.title)}</h2>
-                            <p>${escapeHtml(article.excerpt)}</p>
-                        </button>
-                    `).join("")
-                    : `<div class="empty-state">Опубликованных новостей пока нет.</div>`;
-            } catch (error) {
-                console.error("Не удалось обновить новости:", error);
-            }
-        }
-
-        async function renderPublicProfile(userId) {
-            if (!currentUser) {
-                authMode = "register";
-                await renderAuth();
-                return;
-            }
-
-            state.page = "public-profile";
-            state.gameContext = false;
-            state.game = null;
-            state.viewedProfileId = userId;
-            setTheme();
-
-            try {
-                const profiles = await getProfiles([userId]);
-                const profile = profiles.get(userId);
-
-                if (!profile) {
-                    setPage(`<section class="view">${titleBlock("Профиль", "Этот профиль недоступен.")}</section>`);
-                    return;
-                }
-
-                const { count, error } = await supabaseClient
-                    .from("comments")
-                    .select("id", { count: "exact", head: true })
-                    .eq("user_id", userId);
-
-                if (error) throw error;
-
-                const level = 1 + Math.floor((count || 0) / 10);
-                const online = onlineUserIds.has(userId);
-
-                setPage(`
-                    <section class="view">
-                        <button class="back-button" type="button" data-action="open-discussions">Назад</button>
-                        ${titleBlock(profile.username, "Профиль пользователя")}
-                        <article class="article-body profile-card">
-                            <div class="profile-top">
-                                <div class="profile-avatar-preview">
-                                    ${avatarMarkup(profile.avatar_url, profile.username, profile.avatar_zoom, profile.avatar_x, profile.avatar_y)}
-                                </div>
-                                <div>
-                                    <p id="public-profile-status" class="${online ? "online-label" : "muted"}">${online ? "На сайте" : "Не в сети"}</p>
-                                    <p>Уровень ${level} · комментариев: ${count || 0}</p>
-                                    <h2>О себе</h2>
-                                    <p class="article-text">${escapeHtml(profile.bio || "Описание пока не добавлено.")}</p>
-                                </div>
-                            </div>
-                        </article>
-                    </section>
-                `);
-            } catch (error) {
-                console.error(error);
-                setPage(`<section class="view">${titleBlock("Профиль", "Не удалось загрузить профиль.")}</section>`);
-            }
-        }
-
-        function updateFriendPresenceInPlace() {
-            const profileFriends = document.getElementById("profile-friends");
-            if (!profileFriends) return;
-
-            let count = 0;
-
-            profileFriends.querySelectorAll("[data-friend-status]").forEach((element) => {
-                const online = onlineUserIds.has(element.dataset.friendStatus);
-                element.textContent = online ? "На сайте" : "Не в сети";
-                element.classList.toggle("online", online);
-                if (online) count++;
-            });
-
-            const countElement = document.getElementById("online-friend-count");
-            if (countElement) countElement.textContent = String(count);
-        }
-
-        function startPresence() {
-            if (!currentUser || !supabaseClient) return;
-
-            if (presenceChannel) {
-                supabaseClient.removeChannel(presenceChannel);
-            }
-
-            presenceChannel = supabaseClient
-                .channel("time-to-game-presence", {
-                    config: { presence: { key: currentUser.id } }
-                })
-                .on("presence", { event: "sync" }, () => {
-                    const presence = presenceChannel.presenceState();
-
-                    onlineUserIds = new Set(
-                        Object.values(presence)
-                            .flat()
-                            .map((entry) => entry.user_id)
-                            .filter(Boolean)
-                    );
-
-                    updateFriendPresenceInPlace();
-
-                    if (state.page === "public-profile" && state.viewedProfileId) {
-                        const status = document.getElementById("public-profile-status");
-                        if (status) {
-                            const online = onlineUserIds.has(state.viewedProfileId);
-                            status.textContent = online ? "На сайте" : "Не в сети";
-                            status.classList.toggle("online-label", online);
-                            status.classList.toggle("muted", !online);
-                        }
                     }
                 })
                 .subscribe(async (status) => {
@@ -3253,49 +2416,6 @@
                 .subscribe();
         }
 
-        async function uploadAvatar(file) {
-            if (!file || !file.type.startsWith("image/")) {
-                throw new Error("Выберите файл изображения.");
-            }
-
-            const objectUrl = URL.createObjectURL(file);
-
-            try {
-                const image = new Image();
-                image.src = objectUrl;
-                await image.decode();
-
-                const scale = Math.min(1, 512 / Math.max(image.width, image.height));
-                const canvas = document.createElement("canvas");
-                canvas.width = Math.max(1, Math.round(image.width * scale));
-                canvas.height = Math.max(1, Math.round(image.height * scale));
-                canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-
-                return canvas.toDataURL("image/jpeg", .78);
-            } finally {
-                URL.revokeObjectURL(objectUrl);
-            }
-        }
-
-        function updateAvatarPreview() {
-            avatarZoom = Number(document.getElementById("avatar-zoom")?.value || 1);
-            avatarX = Number(document.getElementById("avatar-x")?.value || 0);
-            avatarY = Number(document.getElementById("avatar-y")?.value || 0);
-
-            const username = document.getElementById("profile-username")?.value || "Пользователь";
-            const preview = document.getElementById("avatar-preview");
-
-            if (preview) {
-                preview.innerHTML = avatarMarkup(
-                    selectedAvatarUrl,
-                    username,
-                    avatarZoom,
-                    avatarX,
-                    avatarY
-                );
-            }
-        }
-
         async function handleClick(event) {
             const profileButton = event.target.closest("[data-profile-user]");
 
@@ -3308,6 +2428,8 @@
 
             if (presetButton) {
                 const index = Number(presetButton.dataset.avatarIndex);
+                if (!avatarPresets[index]) return;
+
                 selectedAvatarUrl = avatarPresets[index].url;
 
                 document.querySelectorAll(".avatar-choice").forEach((button, buttonIndex) => {
@@ -3343,13 +2465,13 @@
             if (action === "toggle-theme") {
                 if (state.gameContext) return;
 
-                const next = localStorage.getItem(homeThemeKey) === "dark" ? "light" : "dark";
-                localStorage.setItem(homeThemeKey, next);
-                setTheme();
-                return;
-            }
+                const nextTheme = localStorage.getItem(homeThemeKey) === "dark"
+                    ? "light"
+                    : "dark";
 
-            if (action === "open-home") {
+                localStorage.setItem(homeThemeKey, nextTheme);
+                setTheme();
+            } else if (action === "open-home") {
                 await renderHome();
             } else if (action === "open-games") {
                 renderGames();
@@ -3418,9 +2540,11 @@
             if (event.target.id === "avatar-file") {
                 try {
                     selectedAvatarUrl = await uploadAvatar(event.target.files[0]);
+
                     document.querySelectorAll(".avatar-choice").forEach((button) => {
                         button.classList.remove("selected");
                     });
+
                     updateAvatarPreview();
                 } catch (error) {
                     alert(error.message || "Не удалось обработать изображение.");
@@ -3440,7 +2564,7 @@
             if (event.target.matches(".topic-search")) {
                 const query = event.target.value.trim().toLowerCase();
                 const container = event.target.closest(".discussion-game-panel")
-                    || document.getElementById("scoped-topics");
+                    || document.querySelector(".view");
 
                 container?.querySelectorAll(".topic-card").forEach((card) => {
                     const title = card.querySelector("h2")?.textContent.toLowerCase() || "";
@@ -3518,7 +2642,6 @@
                         .eq("id", currentUser.id);
 
                     if (error) throw error;
-
                     if (message) message.textContent = "Профиль сохранён.";
                 } catch (error) {
                     console.error(error);
@@ -3560,13 +2683,15 @@
 
                 const values = new FormData(form);
                 const game = form.dataset.formGame;
+                const title = String(values.get("title") || "").trim();
+                const message = String(values.get("message") || "").trim();
 
                 try {
                     const { data: topic, error } = await supabaseClient
                         .from("topics")
                         .insert({
                             game,
-                            title: String(values.get("title") || "").trim(),
+                            title,
                             user_id: currentUser.id
                         })
                         .select("id")
@@ -3578,15 +2703,16 @@
                         .from("comments")
                         .insert({
                             topic_id: topic.id,
-                            body: String(values.get("message") || "").trim(),
+                            body: message,
                             user_id: currentUser.id
                         });
 
                     if (commentError) throw commentError;
+
                     await renderTopic(topic.id, game, form.dataset.overview === "true");
                 } catch (error) {
                     console.error(error);
-                    alert(error.message || "Не удалось создать тему.");
+                    alert(error.message || "Не удалось создать тему. Проверьте правила доступа Supabase для таблиц topics и comments.");
                 }
 
                 return;
@@ -3620,43 +2746,6 @@
             }
         });
 
-        document.addEventListener("change", async (event) => {
-            if (event.target.id === "avatar-file") {
-                try {
-                    selectedAvatarUrl = await uploadAvatar(event.target.files[0]);
-
-                    document.querySelectorAll(".avatar-choice").forEach((button) => {
-                        button.classList.remove("selected");
-                    });
-
-                    updateAvatarPreview();
-                } catch (error) {
-                    alert(error.message || "Не удалось обработать изображение.");
-                }
-            }
-
-            if (["avatar-zoom", "avatar-x", "avatar-y"].includes(event.target.id)) {
-                updateAvatarPreview();
-            }
-        });
-
-        document.addEventListener("input", (event) => {
-            if (["avatar-zoom", "avatar-x", "avatar-y", "profile-username"].includes(event.target.id)) {
-                updateAvatarPreview();
-            }
-
-            if (event.target.matches(".topic-search")) {
-                const query = event.target.value.trim().toLowerCase();
-                const container = event.target.closest(".discussion-game-panel")
-                    || document.getElementById("scoped-topics");
-
-                container?.querySelectorAll(".topic-card").forEach((card) => {
-                    const title = card.querySelector("h2")?.textContent.toLowerCase() || "";
-                    card.hidden = !title.includes(query);
-                });
-            }
-        });
-
         async function initialize() {
             resizeCanvases();
             updateThemeButton();
@@ -3670,23 +2759,18 @@
 
             const { data, error } = await supabaseClient.auth.getSession();
 
-            if (error) {
-                console.error(error);
-            }
+            if (error) console.error(error);
 
             currentUser = data?.session?.user || null;
             updateAuthButton();
 
-            if (currentUser) {
-                startPresence();
-            }
+            if (currentUser) startPresence();
 
             startRealtime();
             await renderHome();
         }
 
         window.addEventListener("resize", resizeCanvases);
-
         initialize();
     </script>
 </body>
