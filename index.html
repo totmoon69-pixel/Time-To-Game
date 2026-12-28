@@ -15,12 +15,11 @@
             --border: #dedce0;
             --page-bg: #fff;
             --panel-bg: rgba(255, 255, 255, .94);
-            --header-bg: rgba(255, 255, 255, .74);
-            --header-height: 350px;
+            --header-bg: rgba(255, 255, 255, .82);
+            --header-height: 280px;
         }
 
         * { box-sizing: border-box; }
-
         [hidden] { display: none !important; }
 
         html {
@@ -49,13 +48,11 @@
             --border: rgba(190, 215, 235, .24);
             --page-bg: #080d13;
             --panel-bg: rgba(15, 22, 30, .95);
-            --header-bg: rgba(8, 13, 19, .84);
+            --header-bg: rgba(8, 13, 19, .88);
         }
 
         body.theme-jester,
-        body.theme-renovation {
-            background: #080d13;
-        }
+        body.theme-renovation { background: #080d13; }
 
         #hex-background,
         #rain-background {
@@ -90,9 +87,9 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 12px;
+            justify-content: flex-start;
+            gap: 7px;
+            padding: 7px 12px 9px;
             background: var(--header-bg);
             border-bottom: 1px solid var(--border);
             backdrop-filter: blur(8px);
@@ -101,8 +98,9 @@
         .logo-link {
             display: grid;
             place-items: center;
-            width: min(360px, 78vw);
-            height: 215px;
+            width: min(300px, 70vw);
+            height: 165px;
+            flex: 0 0 auto;
             overflow: hidden;
             background: #fff;
         }
@@ -118,21 +116,15 @@
 
         body.theme-dark .logo-link,
         body.theme-jester .logo-link,
-        body.theme-renovation .logo-link {
-            background: #000;
-        }
+        body.theme-renovation .logo-link { background: #000; }
 
         body.theme-dark .logo-light,
         body.theme-jester .logo-light,
-        body.theme-renovation .logo-light {
-            display: none !important;
-        }
+        body.theme-renovation .logo-light { display: none !important; }
 
         body.theme-dark .logo-dark,
         body.theme-jester .logo-dark,
-        body.theme-renovation .logo-dark {
-            display: block !important;
-        }
+        body.theme-renovation .logo-dark { display: block !important; }
 
         .header-spacer { height: var(--header-height); }
 
@@ -141,7 +133,7 @@
             grid-template-columns: repeat(6, minmax(0, 1fr));
             align-items: stretch;
             width: min(1500px, calc(100vw - 32px));
-            gap: 12px;
+            gap: 10px;
         }
 
         .main-nav button,
@@ -149,8 +141,8 @@
         .section-nav button,
         .back-button,
         .primary-button {
-            min-height: 64px;
-            padding: 12px;
+            min-height: 54px;
+            padding: 9px 12px;
             color: var(--text);
             background: var(--panel-bg);
             border: 1px solid var(--border);
@@ -214,7 +206,7 @@
         main {
             width: min(1100px, calc(100% - 32px));
             min-height: 65vh;
-            margin: 36px auto 70px;
+            margin: 28px auto 70px;
         }
 
         .view { animation: appear .25s ease; }
@@ -266,9 +258,7 @@
         body.theme-jester .page-title-box .page-heading,
         body.theme-jester .page-title-box .page-intro,
         body.theme-renovation .page-title-box .page-heading,
-        body.theme-renovation .page-title-box .page-intro {
-            color: #fff;
-        }
+        body.theme-renovation .page-title-box .page-intro { color: #fff; }
 
         .page-heading {
             margin: 0 0 10px;
@@ -442,7 +432,6 @@
         }
 
         .discussion-game-content { padding-top: 14px; }
-
         .accordion-arrow { transition: transform .2s ease; }
 
         .discussion-game-toggle[aria-expanded="true"] .accordion-arrow {
@@ -776,11 +765,11 @@
         }
 
         @media (max-width: 700px) {
-            :root { --header-height: 350px; }
+            :root { --header-height: 280px; }
 
             .logo-link {
-                width: min(330px, 84vw);
-                height: 205px;
+                width: min(280px, 78vw);
+                height: 155px;
             }
 
             .main-nav {
@@ -808,7 +797,6 @@
 
             .game-grid { grid-template-columns: 1fr; }
             .game-tile { min-height: 210px; }
-
             .section-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
             .section-nav button {
@@ -835,7 +823,6 @@
             }
 
             .profile-identity { min-height: 0; }
-
             .page-title-box { padding: 11px 14px; }
             .page-title-box .page-intro { font-size: 17px; }
         }
@@ -1321,9 +1308,7 @@
                 return;
             }
 
-            const maxParticles = 200;
-
-            while (sandParticles.length < maxParticles) {
+            while (sandParticles.length < 200) {
                 sandParticles.push(createSandParticle());
             }
 
@@ -1416,11 +1401,10 @@
             if (error) throw error;
             if (!topics?.length) return [];
 
-            const topicIds = topics.map((topic) => topic.id);
             const { data: comments, error: commentsError } = await supabaseClient
                 .from("comments")
                 .select("id, topic_id, user_id, body, created_at")
-                .in("topic_id", topicIds)
+                .in("topic_id", topics.map((topic) => topic.id))
                 .order("created_at", { ascending: true });
 
             if (commentsError) throw commentsError;
@@ -1563,7 +1547,6 @@
                     : `<div class="empty-state">Опубликованных новостей пока нет.</div>`;
             } catch (error) {
                 console.error(error);
-
                 if (list.isConnected) {
                     list.innerHTML = `<div class="empty-state">Не удалось загрузить новости. Проверьте таблицу news и правила доступа Supabase.</div>`;
                 }
@@ -1969,20 +1952,25 @@
             setTheme();
 
             try {
-                const profiles = await getProfiles([userId]);
-                const profile = profiles.get(userId);
+                const { data: profile, error: profileError } = await supabaseClient
+                    .from("profiles")
+                    .select("id, username, avatar_url, avatar_zoom, avatar_x, avatar_y, bio")
+                    .eq("id", userId)
+                    .maybeSingle();
+
+                if (profileError) throw profileError;
 
                 if (!profile) {
                     setPage(`<section class="view">${titleBlock("Профиль", "Этот профиль недоступен.")}</section>`);
                     return;
                 }
 
-                const { count, error } = await supabaseClient
+                const { count, error: countError } = await supabaseClient
                     .from("comments")
                     .select("id", { count: "exact", head: true })
                     .eq("user_id", userId);
 
-                if (error) throw error;
+                if (countError) throw countError;
 
                 const level = 1 + Math.floor((count || 0) / 10);
                 const online = onlineUserIds.has(userId);
@@ -1990,17 +1978,23 @@
                 setPage(`
                     <section class="view">
                         <button class="back-button" type="button" data-action="open-discussions">Назад</button>
-                        ${titleBlock(profile.username, "Профиль пользователя")}
+                        ${titleBlock(profile.username || "Пользователь", "Профиль пользователя")}
                         <article class="article-body profile-card">
                             <div class="profile-top">
                                 <div class="profile-avatar-preview">
-                                    ${avatarMarkup(profile.avatar_url, profile.username, profile.avatar_zoom, profile.avatar_x, profile.avatar_y)}
+                                    ${avatarMarkup(
+                                        profile.avatar_url,
+                                        profile.username,
+                                        profile.avatar_zoom,
+                                        profile.avatar_x,
+                                        profile.avatar_y
+                                    )}
                                 </div>
                                 <div>
                                     <p id="public-profile-status" class="${online ? "online-label" : "muted"}">${online ? "На сайте" : "Не в сети"}</p>
                                     <p>Уровень ${level} · комментариев: ${count || 0}</p>
                                     <h2>О себе</h2>
-                                    <p class="article-text">${escapeHtml(profile.bio || "Описание пока не добавлено.")}</p>
+                                    <p class="article-text">${escapeHtml(profile.bio?.trim() || "Описание пока не добавлено.")}</p>
                                 </div>
                             </div>
                         </article>
@@ -2008,7 +2002,7 @@
                 `);
             } catch (error) {
                 console.error(error);
-                setPage(`<section class="view">${titleBlock("Профиль", "Не удалось загрузить профиль.")}</section>`);
+                setPage(`<section class="view">${titleBlock("Профиль", "Не удалось загрузить профиль. Проверьте разрешения чтения profiles в Supabase.")}</section>`);
             }
         }
 
@@ -2686,6 +2680,11 @@
                 const title = String(values.get("title") || "").trim();
                 const message = String(values.get("message") || "").trim();
 
+                if (!title || !message) {
+                    form.reportValidity();
+                    return;
+                }
+
                 try {
                     const { data: topic, error } = await supabaseClient
                         .from("topics")
@@ -2745,6 +2744,55 @@
                 }
             }
         });
+
+        function startRealtime() {
+            if (!supabaseClient) return;
+
+            if (realtimeChannel) {
+                supabaseClient.removeChannel(realtimeChannel);
+            }
+
+            realtimeChannel = supabaseClient
+                .channel("time-to-game-live-updates")
+                .on("postgres_changes", {
+                    event: "INSERT",
+                    schema: "public",
+                    table: "topics"
+                }, (payload) => {
+                    const game = payload.new?.game;
+
+                    if (
+                        currentUser
+                        && state.expandedGame === game
+                        && (state.page === "discussions" || state.page === "game-discussions")
+                    ) {
+                        updateVisibleTopicList(game);
+                    }
+                })
+                .on("postgres_changes", {
+                    event: "INSERT",
+                    schema: "public",
+                    table: "comments"
+                }, (payload) => {
+                    if (state.page === "topic" && state.topicId === payload.new?.topic_id) {
+                        updateOpenTopicComments(state.topicId);
+                    } else if (
+                        currentUser
+                        && state.expandedGame
+                        && (state.page === "discussions" || state.page === "game-discussions")
+                    ) {
+                        updateVisibleTopicList(state.expandedGame);
+                    }
+                })
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "news"
+                }, () => {
+                    if (state.page === "home") updateNewsListInPlace();
+                })
+                .subscribe();
+        }
 
         async function initialize() {
             resizeCanvases();
