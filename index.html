@@ -2922,6 +2922,645 @@
 
         window.addEventListener("resize", resizeCanvases);
         initialize();
+    (() => {
+    const originalRenderWelcome = renderWelcome;
+    const originalRenderHome = renderHome;
+    const originalRenderGames = renderGames;
+    const originalRenderGameOverview = renderGameOverview;
+    const originalRestoreRoute = restoreRoute;
+    const originalHandleClick = handleClick;
+
+    function updateGameQuery(game) {
+        const url = new URL(window.location.href);
+
+        if (game === "jester" || game === "renovation") {
+            url.searchParams.set("game", game);
+        } else {
+            url.searchParams.delete("game");
+        }
+
+        history.replaceState(
+            { ...(history.state || {}), ttg: true },
+            "",
+            url.pathname + url.search + url.hash
+        );
+    }
+
+    function getGameQuery() {
+        const game = new URLSearchParams(window.location.search).get("game");
+        return game === "jester" || game === "renovation" ? game : null;
+    }
+
+    renderWelcome = function () {
+        const game = getGameQuery();
+        if (game) return renderGameOverview(game);
+        return originalRenderWelcome();
+    };
+
+    renderHome = async function (...args) {
+        updateGameQuery(null);
+        return originalRenderHome.apply(this, args);
+    };
+
+    renderGames = function (...args) {
+        updateGameQuery(null);
+        return originalRenderGames.apply(this, args);
+    };
+
+    renderGameOverview = async function (game, ...args) {
+        if (game !== "jester" && game !== "renovation") {
+            return originalRenderGameOverview.apply(this, [game, ...args]);
+        }
+
+        updateGameQuery(game);
+        return originalRenderGameOverview.apply(this, [game, ...args]);
+    };
+
+    restoreRoute = async function (route) {
+        const game = getGameQuery();
+        if (game) return renderGameOverview(game);
+        return originalRestoreRoute.call(this, route);
+    };
+
+    renderAboutBlock = function (game) {
+        return `
+            <section class="game-panel">
+                <button class="about-toggle" type="button" data-action="toggle-about" aria-expanded="false">
+                    <h2>Об игре</h2>
+                    <span class="accordion-arrow">▼</span>
+                </button>
+                <div class="about-content" id="game-about-content">
+                    <p>${game === "jester"
+                        ? "JESTER — сюжетная игра о карнавале, масках и событиях, которые постепенно превращают праздник в тревожное путешествие."
+                        : "RENOVATION: OLD WORLD — проект о Старом мире, его истории, механиках, фракциях и визуальной концепции."}</p>
+                    <p class="muted">Видео, скриншоты и аудио проекта размещены в материалах игры ниже.</p>
+                    <div class="buy-banner">
+                        <h3>${game === "jester" ? "JESTER в VK Play" : "RENOVATION: OLD WORLD"}</h3>
+                        <a class="buy-link" href="https://vkplay.ru/" target="_blank" rel="noopener noreferrer">КУПИТЬ</a>
+                    </div>
+                </div>
+            </section>
+        `;
+    };
+
+    renderAdminMediaUploader = function (game) {
+        if (!currentUser || !state.isAdmin) return "";
+
+        return `
+            <section class="game-panel">
+                <h2>Управление материалами</h2>
+                <p class="muted">Этот блок виден только администратору.</p>
+                <form class="discussion-form" data-admin-upload-game="${escapeHtml(game)}">
+                    <label for="admin-media-${escapeHtml(game)}">
+                        Выберите видео, изображения или аудио
+                    </label>
+                    <input
+                        class="text-input"
+                        id="admin-media-${escapeHtml(game)}"
+                        type="file"
+                        accept="video/*,audio/*,image/*"
+                        multiple
+                        required
+                    >
+                    <button class="primary-button" type="submit">Загрузить материалы</button>
+                    <p class="muted" data-upload-message role="status"></p>
+                </form>
+            </section>
+        `;
+    };
+
+    loadGameMedia = async function (game) {
+        if (!supabaseClient) {
+            throw new Error("Подключение к Supabase недоступно.");
+        }
+
+        const { data, error } = await supabaseClient
+            .from("game_media")
+            .select("id, game, media_type, public_url, object_path, display_name, created_at")
+            .eq("game", game)
+            .order("created_at", { ascending: true });
+
+        if (error) throw error;
+
+        state.gameMedia[game] = data || [];
+        return state.gameMedia[game];
+    };
+
+    renderUploadedMedia = function (game) {
+        const media = state.gameMedia[game] || [];
+
+        if (!media.length) {
+            return `<div class="empty-state">Материалов пока нет.</div>`;
+        }
+
+        return `
+            <section class="game-panel">
+                <h2>Материалы проекта</h2>
+                ${media.map((item) => {
+                    const name = escapeHtml(item.display_name || "Материал");
+                    const url = escapeHtml(item.public_url);
+
+                    let content = "";
+
+                    if (item.media_type === "video") {
+                        content = `
+                            <div class="teaser-player">
+                                <video class="teaser-video" controls preload="metadata" src="${url}"></video>
+                            </div>
+                        `;
+                    } else if (item.media_type === "audio") {
+                        content = `
+                            <div class="audio-player">
+                                <strong>${name}</strong>
+                                <audio controls preload="metadata" src="${url}" style="width:100%;margin-top:8px"></audio>
+                            </div>
+                        `;
+                    } else if (item.media_type === "image") {
+                        content = `
+                            <a href="${url}" target="_blank" rel="noopener noreferrer">
+                                <img
+                                    src="${url}"
+                                    alt="${name}"
+                                    loading="lazy"
+                                    style="width:min(100%,700px);display:block;margin:12px auto;border-radius:8px"
+                                >
+                            </a>
+                        `;
+                    }
+
+                    return `
+                        <article class="panel">
+                            ${content}
+                            ${item.media_type === "audio" ? "" : `<p>${name}</p>`}
+                            ${state.isAdmin ? `
+                                <button
+                                    class="primary-button"
+                                    type="button"
+                                    data-action="delete-game-media"
+                                    data-id="${escapeHtml(item.id)}"
+                                    data-path="${escapeHtml(item.object_path || "")}"
+                                    data-game="${escapeHtml(game)}"
+                                >Удалить материал</button>
+                            ` : ""}
+                        </article>
+                    `;
+                }).join("")}
+            </section>
+        `;
+    };
+
+    async function deleteGameMedia(id, objectPath, game) {
+        if (!currentUser || !state.isAdmin) {
+            throw new Error("Удалять материалы может только администратор.");
+        }
+
+        if (!confirm("Удалить этот материал?")) return;
+
+        if (objectPath) {
+            const { error: storageError } = await supabaseClient.storage
+                .from("ttg-game-media")
+                .remove([objectPath]);
+
+            if (storageError) throw storageError;
+        }
+
+        const { error } = await supabaseClient
+            .from("game_media")
+            .delete()
+            .eq("id", id);
+
+        if (error) throw error;
+
+        await loadGameMedia(game);
+
+        if (state.page === "game" && state.game === game) {
+            const holder = document.getElementById("game-media-list");
+            if (holder) holder.innerHTML = renderUploadedMedia(game);
+        }
+    }
+
+    handleClick = async function (event) {
+        const button = event.target.closest("[data-action]");
+
+        if (button?.dataset.action === "delete-game-media") {
+            event.preventDefault();
+
+            try {
+                await deleteGameMedia(
+                    button.dataset.id,
+                    button.dataset.path,
+                    button.dataset.game
+                );
+            } catch (error) {
+                console.error(error);
+                alert(error.message || "Не удалось удалить материал.");
+            }
+
+            return;
+        }
+
+        return originalHandleClick.call(this, event);
+    };
+
+    function updateFriendPresenceInPlace() {
+        document.querySelectorAll("[data-friend-user-id]").forEach((row) => {
+            const status = row.querySelector("[data-friend-status]");
+            if (!status) return;
+
+            const online = onlineUserIds.has(row.dataset.friendUserId);
+            status.textContent = online ? "В сети" : "Не в сети";
+            status.classList.toggle("online", online);
+        });
+    }
+
+    function updatePublicProfileStatusInPlace(userId) {
+        const element = document.querySelector(
+            `[data-public-profile-status="${CSS.escape(String(userId))}"]`
+        );
+
+        if (!element) return;
+
+        const online = onlineUserIds.has(userId);
+        element.textContent = online ? "В сети" : "Не в сети";
+        element.classList.toggle("online", online);
+    }
+
+    async function renderProfile() {
+        if (!currentUser) {
+            authMode = "register";
+            await renderAuth();
+            return;
+        }
+
+        state.page = "profile";
+        state.gameContext = false;
+        state.game = null;
+        setTheme();
+        setActive("open-auth");
+
+        let profile = {};
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("username, bio, avatar_url")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+        if (error) console.error("Загрузка профиля:", error);
+        if (data) profile = data;
+
+        setPage(`
+            <section class="view">
+                ${titleBlock("Профиль")}
+                <section class="profile-panel">
+                    <form id="profile-form" class="discussion-form">
+                        <label>Имя пользователя
+                            <input
+                                class="text-input"
+                                name="username"
+                                id="profile-username"
+                                maxlength="40"
+                                value="${escapeHtml(profile.username || "")}"
+                                required
+                            >
+                        </label>
+                        <label>О себе
+                            <textarea
+                                class="text-area"
+                                name="bio"
+                                maxlength="2000"
+                            >${escapeHtml(profile.bio || "")}</textarea>
+                        </label>
+                        <label>Ссылка на аватар
+                            <input
+                                class="text-input"
+                                type="url"
+                                name="avatar_url"
+                                value="${escapeHtml(profile.avatar_url || "")}"
+                            >
+                        </label>
+                        <p id="profile-message" class="muted" role="status"></p>
+                        <button class="primary-button" type="submit">Сохранить профиль</button>
+                    </form>
+                </section>
+            </section>
+        `);
+    }
+
+    async function renderDiscussions(game = null) {
+        state.page = game ? "game-discussions" : "discussions";
+        state.expandedGame = game;
+        state.game = game || null;
+        state.gameContext = false;
+        setTheme();
+        setActive("open-discussions");
+
+        setPage(`
+            <section class="view">
+                ${titleBlock("Обсуждение", game ? gameNames[game] : "Обсуждения игр")}
+                <div class="topic-list">
+                    <div class="empty-state">Темы загружаются…</div>
+                </div>
+            </section>
+        `);
+
+        try {
+            const selectedGame = game || "jester";
+            const topics = await fetchTopics(selectedGame);
+            const list = document.querySelector(".topic-list");
+
+            if (!list) return;
+
+            list.innerHTML = topics.length ? topics.map((topic) => `
+                <button
+                    class="topic-card"
+                    type="button"
+                    data-action="open-topic"
+                    data-id="${escapeHtml(topic.id)}"
+                    data-game="${escapeHtml(topic.game)}"
+                >
+                    <h2>${escapeHtml(topic.title)}</h2>
+                    <p>${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</p>
+                </button>
+            `).join("") : `<div class="empty-state">Тем пока нет.</div>`;
+        } catch (error) {
+            console.error("Загрузка обсуждений:", error);
+            const list = document.querySelector(".topic-list");
+            if (list) {
+                list.innerHTML = `<div class="empty-state">Не удалось загрузить темы. Проверь таблицы topics и comments, а также их RLS-политики.</div>`;
+            }
+        }
+    }
+
+    async function renderGameDiscussions(game) {
+        state.discussionScope = game;
+        await renderDiscussions(game);
+    }
+
+    async function renderTopic(id, game, fromOverview = false) {
+        state.page = "topic";
+        state.topicId = id;
+        state.discussionScope = game;
+        state.topicFromOverview = fromOverview;
+        state.game = game;
+        state.gameContext = Boolean(game);
+        setTheme();
+
+        try {
+            const topic = await fetchTopic(id, game);
+
+            if (!topic) {
+                setPage(`<div class="empty-state">Тема не найдена.</div>`);
+                return;
+            }
+
+            setPage(`
+                <section class="view">
+                    <button
+                        class="back-button"
+                        type="button"
+                        data-action="back-discussion-list"
+                        data-game="${escapeHtml(game)}"
+                        data-overview="${fromOverview}"
+                    >Назад к обсуждению</button>
+                    <section class="game-panel">
+                        <h1>${escapeHtml(topic.title)}</h1>
+                        <p class="muted">${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</p>
+                        ${(topic.messages || []).map(commentMarkup).join("")}
+                        ${currentUser ? `
+                            <form id="reply-form" class="discussion-form">
+                                <textarea
+                                    class="text-area"
+                                    name="message"
+                                    maxlength="3000"
+                                    placeholder="Ваш ответ"
+                                    required
+                                ></textarea>
+                                <button class="primary-button" type="submit">Отправить</button>
+                            </form>
+                        ` : `
+                            <p>Войдите, чтобы отвечать.</p>
+                            <button class="primary-button" type="button" data-action="open-auth">Войти</button>
+                        `}
+                    </section>
+                </section>
+            `);
+        } catch (error) {
+            console.error("Загрузка темы:", error);
+            setPage(`<div class="empty-state">Не удалось загрузить тему.</div>`);
+        }
+    }
+
+    async function renderGameChapter(game, category) {
+        state.page = "game-chapter";
+        state.game = game;
+        state.category = category;
+        state.gameContext = true;
+        state.jesterChapter = game === "jester" ? category : null;
+        setTheme();
+        setActive("open-games");
+
+        const chapter = jesterChapters.find((item) => item.id === category);
+        const renovation = renovationArticles[category];
+        const heading = game === "jester"
+            ? (chapter ? `${chapter.number}: ${chapter.title}` : "Глава")
+            : (renovation ? renovation[0] : category);
+        const description = game === "jester"
+            ? `Материалы проекта ${gameNames.jester}.`
+            : (renovation ? renovation[1] : "");
+
+        setPage(`
+            <section class="view">
+                <button class="back-button" type="button" data-action="back-game" data-game="${escapeHtml(game)}">Назад к игре</button>
+                <section class="game-panel">
+                    <h1>${escapeHtml(heading)}</h1>
+                    <p>${escapeHtml(description)}</p>
+                    <p class="muted">Материалы проекта находятся на странице игры.</p>
+                </section>
+            </section>
+        `);
+    }
+
+    async function renderAuth() {
+        state.page = "auth";
+        state.gameContext = false;
+        state.game = null;
+        setTheme();
+        setActive("open-auth");
+
+        setPage(`
+            <section class="view">
+                ${titleBlock(authMode === "register" ? "Регистрация" : "Вход")}
+                <section class="profile-panel">
+                    <form id="auth-form" class="discussion-form">
+                        ${authMode === "register" ? `
+                            <label>Имя пользователя
+                                <input class="text-input" name="username" maxlength="40" required>
+                            </label>
+                        ` : ""}
+                        <label>Email
+                            <input class="text-input" type="email" name="email" required>
+                        </label>
+                        <label>Пароль
+                            <input class="text-input" type="password" name="password" minlength="6" required>
+                        </label>
+                        <p id="auth-message" class="muted" role="status"></p>
+                        <button class="primary-button" type="submit">
+                            ${authMode === "register" ? "Зарегистрироваться" : "Войти"}
+                        </button>
+                        <button class="back-button" type="button" data-action="toggle-auth-mode">
+                            ${authMode === "register" ? "Уже есть аккаунт? Войти" : "Создать аккаунт"}
+                        </button>
+                    </form>
+                </section>
+            </section>
+        `);
+    }
+
+    async function renderPublicProfile(userId) {
+        state.page = "public-profile";
+        state.viewedProfileId = userId;
+        state.gameContext = false;
+        state.game = null;
+        setTheme();
+
+        try {
+            const profiles = await getProfiles([userId]);
+            const profile = profiles.get(userId);
+
+            if (!profile) {
+                setPage(`<div class="empty-state">Профиль не найден или недоступен.</div>`);
+                return;
+            }
+
+            setPage(`
+                <section class="view">
+                    ${titleBlock(profile.username || "Профиль")}
+                    <section class="profile-panel">
+                        ${avatarMarkup(profile.avatar_url, profile.username)}
+                        <p>${escapeHtml(profile.bio || "Пользователь пока ничего не рассказал о себе.")}</p>
+                        <p
+                            class="friend-status"
+                            data-public-profile-status="${escapeHtml(userId)}"
+                        >${onlineUserIds.has(userId) ? "В сети" : "Не в сети"}</p>
+                    </section>
+                </section>
+            `);
+        } catch (error) {
+            console.error("Загрузка публичного профиля:", error);
+            setPage(`<div class="empty-state">Не удалось загрузить профиль.</div>`);
+        }
+    }
+
+    async function renderChats() {
+        state.page = "chats";
+        state.gameContext = false;
+        state.game = null;
+        setTheme();
+        setActive("open-chats");
+
+        setPage(`
+            <section class="view">
+                ${titleBlock("Личные сообщения")}
+                <section class="chat-panel">
+                    <p>Для работы чатов нужны настроенные таблицы сообщений и RPC-функции Supabase.</p>
+                    ${currentUser
+                        ? `<p class="muted">Вы вошли как ${escapeHtml(currentUser.email || "пользователь")}.</p>`
+                        : `<button class="primary-button" type="button" data-action="open-auth">Войти</button>`}
+                </section>
+            </section>
+        `);
+    }
+
+    async function renderChat(threadId) {
+        state.currentThreadId = threadId;
+        await renderChats();
+    }
+
+    async function openDirectChat(userId) {
+        if (!currentUser) {
+            authMode = "register";
+            await renderAuth();
+            return;
+        }
+
+        const { data, error } = await supabaseClient.rpc("get_or_create_dm", {
+            p_other_user_id: userId
+        });
+
+        if (error) throw error;
+        await renderChat(data);
+    }
+
+    function renderCooperation() {
+        state.page = "cooperation";
+        state.gameContext = false;
+        state.game = null;
+        setTheme();
+        setActive("open-cooperation");
+
+        setPage(`
+            <section class="view">
+                ${titleBlock("Сотрудничество")}
+                <section class="panel">
+                    <p>По вопросам сотрудничества напишите на
+                        <a href="mailto:totmoon69@gmail.com">totmoon69@gmail.com</a>.
+                    </p>
+                    <form id="cooperation-form" class="discussion-form">
+                        <label>Тема
+                            <input class="text-input" name="subject" maxlength="150" required>
+                        </label>
+                        <label>Сообщение
+                            <textarea class="text-area" name="message" maxlength="3000" required></textarea>
+                        </label>
+                        <button class="primary-button" type="submit">Открыть письмо</button>
+                    </form>
+                </section>
+            </section>
+        `);
+    }
+
+    async function uploadAvatar(file) {
+        if (!currentUser || !supabaseClient) {
+            throw new Error("Войдите в аккаунт, чтобы загрузить аватар.");
+        }
+
+        const path = `${currentUser.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+        const { error } = await supabaseClient.storage
+            .from("ttg-avatars")
+            .upload(path, file, { upsert: true, contentType: file.type });
+
+        if (error) throw error;
+
+        const { data } = supabaseClient.storage.from("ttg-avatars").getPublicUrl(path);
+        return data.publicUrl;
+    }
+
+    function updateAvatarPreview() {
+        const preview = document.getElementById("avatar-preview");
+        if (!preview) return;
+
+        preview.innerHTML = selectedAvatarUrl
+            ? `<img src="${escapeHtml(selectedAvatarUrl)}" alt="Предпросмотр аватара">`
+            : `<span class="avatar-fallback">?</span>`;
+    }
+
+    window.addEventListener("popstate", () => {
+        const game = getGameQuery();
+
+        if (game) {
+            renderGameOverview(game).catch((error) => {
+                console.error(error);
+                renderWelcome();
+            });
+        }
+    });
+
+    const requestedGame = getGameQuery();
+
+    if (requestedGame) {
+        renderGameOverview(requestedGame);
+    }
+})();
     </script>
 </body>
 </html>
