@@ -14,8 +14,8 @@
             --muted: #68636a;
             --border: #dedce0;
             --page-bg: #fff;
-            --panel-bg: rgba(255, 255, 255, .94);
-            --header-bg: rgba(255, 255, 255, .88);
+            --panel-bg: rgba(255, 255, 255, .95);
+            --header-bg: rgba(255, 255, 255, .9);
         }
 
         * { box-sizing: border-box; }
@@ -51,9 +51,7 @@
         }
 
         body.theme-jester,
-        body.theme-renovation {
-            background: #080d13;
-        }
+        body.theme-renovation { background: #080d13; }
 
         #hex-background,
         #effect-background {
@@ -126,18 +124,18 @@
 
         .main-nav {
             display: grid;
-            grid-template-columns: repeat(6, minmax(0, 1fr));
+            grid-template-columns: repeat(7, minmax(0, 1fr));
             align-items: stretch;
             width: min(1500px, calc(100vw - 32px));
-            gap: 10px;
+            gap: 9px;
         }
 
         .main-nav button,
         .theme-toggle,
-        .section-nav button,
         .back-button,
-        .primary-button {
-            min-height: 52px;
+        .primary-button,
+        .section-button {
+            min-height: 48px;
             padding: 9px 12px;
             color: var(--text);
             background: var(--panel-bg);
@@ -148,18 +146,17 @@
         }
 
         .main-nav button {
-            font-size: clamp(12px, 1.25vw, 17px);
+            font-size: clamp(11px, 1.05vw, 16px);
             font-weight: 700;
-            letter-spacing: .025em;
         }
 
         .main-nav button:hover,
         .main-nav button.active,
         .theme-toggle:hover,
-        .section-nav button:hover,
-        .section-nav button.active,
         .back-button:hover,
-        .primary-button:hover {
+        .primary-button:hover,
+        .section-button:hover,
+        .section-button.active {
             color: #fff;
             background: #29252a;
             border-color: #29252a;
@@ -168,31 +165,31 @@
         body.theme-dark .main-nav button:hover,
         body.theme-dark .main-nav button.active,
         body.theme-dark .theme-toggle:hover,
-        body.theme-dark .section-nav button:hover,
-        body.theme-dark .section-nav button.active,
         body.theme-dark .back-button:hover,
         body.theme-dark .primary-button:hover,
+        body.theme-dark .section-button:hover,
+        body.theme-dark .section-button.active,
         body.theme-jester .main-nav button:hover,
         body.theme-jester .main-nav button.active,
         body.theme-jester .theme-toggle:hover,
-        body.theme-jester .section-nav button:hover,
-        body.theme-jester .section-nav button.active,
         body.theme-jester .back-button:hover,
         body.theme-jester .primary-button:hover,
+        body.theme-jester .section-button:hover,
+        body.theme-jester .section-button.active,
         body.theme-renovation .main-nav button:hover,
         body.theme-renovation .main-nav button.active,
         body.theme-renovation .theme-toggle:hover,
-        body.theme-renovation .section-nav button:hover,
-        body.theme-renovation .section-nav button.active,
         body.theme-renovation .back-button:hover,
-        body.theme-renovation .primary-button:hover {
+        body.theme-renovation .primary-button:hover,
+        body.theme-renovation .section-button:hover,
+        body.theme-renovation .section-button.active {
             color: #fff;
             background: #354d60;
             border-color: #b9d8ef;
         }
 
-        .theme-toggle:disabled { opacity: .45; cursor: not-allowed; }
         button:hover { transform: translateY(-1px); }
+        button:disabled { opacity: .55; cursor: not-allowed; }
 
         main {
             width: min(1100px, calc(100% - 32px));
@@ -218,18 +215,15 @@
             text-align: center;
         }
 
-        .page-title-box .page-heading {
+        .page-title-box h1 {
             margin: 0;
-            color: #242126;
             font-family: Georgia, serif;
-            font-size: clamp(34px, 5vw, 52px);
+            font-size: clamp(32px, 5vw, 50px);
         }
 
-        .page-title-box .page-intro {
-            max-width: 850px;
+        .page-title-box p {
             margin: 5px 0 0;
-            color: #242126;
-            font-size: 20px;
+            font-size: 18px;
         }
 
         body.theme-dark .page-title-box,
@@ -240,47 +234,32 @@
             border-color: rgba(255, 255, 255, .85);
         }
 
-        body.theme-dark .page-title-box .page-heading,
-        body.theme-dark .page-title-box .page-intro,
-        body.theme-jester .page-title-box .page-heading,
-        body.theme-jester .page-title-box .page-intro,
-        body.theme-renovation .page-title-box .page-heading,
-        body.theme-renovation .page-title-box .page-intro { color: #fff; }
+        body.theme-dark .page-title-box h1,
+        body.theme-dark .page-title-box p,
+        body.theme-jester .page-title-box h1,
+        body.theme-jester .page-title-box p,
+        body.theme-renovation .page-title-box h1,
+        body.theme-renovation .page-title-box p { color: #fff; }
 
-        .page-heading {
-            margin: 0 0 10px;
-            color: var(--text);
-            font-family: Georgia, serif;
-            font-size: clamp(30px, 5vw, 46px);
-        }
-
-        .page-intro {
-            max-width: 760px;
-            margin: 0 0 26px;
-            color: var(--muted);
-            font-size: 18px;
-        }
-
-        .news-list,
-        .topic-list,
-        .discussion-games,
-        .game-items,
-        .chapter-sections { display: grid; gap: 14px; }
-
+        .panel,
         .news-card,
         .topic-card,
-        .article-body,
-        .discussion-box,
-        .discussion-game-panel,
-        .game-panel {
-            padding: 22px;
+        .game-panel,
+        .chat-panel,
+        .profile-panel {
+            padding: 20px;
             color: var(--text);
             background: var(--panel-bg);
             border: 1px solid var(--border);
             border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(30, 20, 25, .08);
+            box-shadow: 0 5px 20px rgba(30, 20, 25, .07);
             backdrop-filter: blur(6px);
         }
+
+        .news-list,
+        .topic-list,
+        .chat-list,
+        .game-items { display: grid; gap: 12px; }
 
         .news-card,
         .topic-card {
@@ -289,25 +268,11 @@
             cursor: pointer;
         }
 
-        .news-card:hover,
-        .topic-card:hover {
-            border-color: #a7a1a8;
-            box-shadow: 0 8px 24px rgba(30, 20, 25, .16);
-        }
-
-        .news-date,
-        .muted { color: var(--muted); font-size: 14px; }
-
         .news-card h2,
-        .topic-card h2,
-        .article-body h2 {
-            margin: 5px 0 8px;
-            color: var(--text);
-            font-family: Georgia, serif;
-        }
-
+        .topic-card h2 { margin: 5px 0 8px; font-family: Georgia, serif; }
         .news-card p,
         .topic-card p { margin: 0; }
+        .muted { color: var(--muted); font-size: 14px; }
 
         .game-grid {
             display: grid;
@@ -318,25 +283,17 @@
         }
 
         .game-tile {
-            min-height: 250px;
+            min-height: 230px;
             display: flex;
             align-items: flex-end;
             padding: 22px;
-            overflow: hidden;
             color: #fff;
-            background-color: #29252a;
             background-position: center;
             background-size: cover;
-            border: 1px solid #d0cbd0;
+            border: 1px solid var(--border);
             border-radius: 10px;
             cursor: pointer;
             text-align: left;
-            transition: transform .2s, box-shadow .25s ease;
-        }
-
-        .game-tile:hover {
-            transform: scale(1.015);
-            box-shadow: 0 14px 32px rgba(20, 15, 20, .3);
         }
 
         .game-tile.jester {
@@ -347,44 +304,23 @@
 
         .game-tile.renovation {
             background-image:
-                linear-gradient(0deg, rgba(15, 11, 18, .88), rgba(15, 11, 18, .08)),
+                linear-gradient(0deg, rgba(15, 11, 18, .9), rgba(15, 11, 18, .08)),
                 url("https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/9eafba72-b7f7-4657-a059-fa06ad9d2d7f.jpg");
         }
 
-        .game-tile.planned {
-            align-items: center;
-            justify-content: center;
-            background: #111;
-            color: #ccc;
-            cursor: default;
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: .1em;
-        }
-
-        .game-tile.planned:hover { transform: none; box-shadow: none; }
-
-        .game-tile-title {
-            margin: 0;
-            font-family: Georgia, serif;
-            font-size: clamp(24px, 4vw, 38px);
-            text-shadow: 0 2px 8px #000;
-        }
+        .game-tile h2 { font: 700 clamp(25px, 4vw, 40px) Georgia, serif; }
 
         .game-hero {
-            min-height: clamp(230px, 35vw, 390px);
+            min-height: clamp(220px, 34vw, 370px);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            margin: 0 0 24px;
-            padding: clamp(24px, 6vw, 58px);
-            overflow: hidden;
-            color: #fff;
-            background-position: center 35%;
+            margin: 0 0 22px;
+            padding: clamp(24px, 6vw, 54px);
+            color: white;
+            background-position: center;
             background-size: cover;
-            border: 1px solid rgba(255, 255, 255, .2);
             border-radius: 12px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
         }
 
         .game-hero.jester {
@@ -400,34 +336,18 @@
         }
 
         .game-hero h1 {
-            max-width: 900px;
             margin: 0;
-            font-family: Georgia, serif;
-            font-size: clamp(48px, 11vw, 118px);
-            line-height: .94;
-            letter-spacing: .035em;
+            font: 700 clamp(45px, 10vw, 110px)/.95 Georgia, serif;
             text-shadow: 0 4px 24px #000;
         }
 
-        .game-hero p {
-            margin: 14px 0 0;
-            color: rgba(255, 255, 255, .9);
-            font-size: clamp(16px, 2.4vw, 22px);
-        }
-
-        .game-panel { margin: 18px 0; }
-
-        .game-panel h2 {
-            margin-top: 0;
-            font-family: Georgia, serif;
-            font-size: clamp(24px, 4vw, 34px);
-        }
+        .game-hero p { font-size: 19px; }
 
         .about-toggle {
-            width: 100%;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
+            width: 100%;
             padding: 0;
             color: var(--text);
             background: transparent;
@@ -436,7 +356,7 @@
             text-align: left;
         }
 
-        .about-toggle h2 { margin: 0; }
+        .about-toggle h2 { margin: 0; font-family: Georgia, serif; }
 
         .about-content {
             max-height: 0;
@@ -451,14 +371,23 @@
             opacity: 1;
         }
 
+        .media-upload {
+            display: grid;
+            gap: 8px;
+            margin: 14px 0;
+            padding: 14px;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+        }
+
         .teaser-player,
         .audio-player {
-            margin: 18px 0;
+            margin: 16px 0;
             padding: 14px;
             color: #fff;
-            background: rgba(0, 0, 0, .88);
-            border: 1px solid rgba(255, 255, 255, .18);
-            border-radius: 10px;
+            background: #090909;
+            border: 1px solid #555;
+            border-radius: 9px;
         }
 
         .teaser-video,
@@ -466,31 +395,28 @@
             display: block;
             width: 100%;
             aspect-ratio: 16 / 9;
-            max-height: 560px;
             background: #000;
             border: 0;
             border-radius: 6px;
         }
 
-        .teaser-video { object-fit: contain; }
-
         .player-controls,
         .audio-controls {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
+            flex-wrap: wrap;
             margin-top: 12px;
-            color: #fff;
         }
 
         .player-controls button,
         .audio-controls button {
-            min-width: 42px;
             min-height: 38px;
-            padding: 6px 10px;
+            min-width: 40px;
+            padding: 6px 9px;
             color: #fff;
-            background: #25252a;
-            border: 1px solid #555;
+            background: #29252a;
+            border: 1px solid #666;
             border-radius: 6px;
             cursor: pointer;
         }
@@ -498,309 +424,145 @@
         .player-controls input[type="range"],
         .audio-controls input[type="range"] { accent-color: #b5213d; }
 
-        .player-controls .volume-slider,
-        .audio-controls .volume-slider { width: min(100px, 18vw); }
-
-        .player-controls .seek-slider,
-        .audio-controls .seek-slider { flex: 1; min-width: 60px; }
-
-        .player-time,
-        .audio-time {
-            min-width: 88px;
-            color: #ddd;
-            font-size: 13px;
-            text-align: center;
-        }
-
-        .media-upload {
-            display: grid;
-            gap: 8px;
-            margin: 12px 0;
-            padding: 14px;
-            color: var(--muted);
-            border: 1px dashed var(--border);
-            border-radius: 8px;
-        }
-
-        .media-upload label { font-weight: 700; }
+        .seek-slider { flex: 1; min-width: 70px; }
+        .volume-slider { width: 90px; }
+        .media-time { min-width: 85px; color: #ddd; font-size: 13px; text-align: center; }
 
         .screenshot-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 16px;
+            gap: 10px;
+            margin: 14px 0;
         }
 
-        .screenshot-item {
-            min-height: 130px;
-            overflow: hidden;
-            background: #141414;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-        }
-
-        .screenshot-item img {
-            display: block;
+        .screenshot-grid img {
             width: 100%;
-            height: 100%;
-            min-height: 130px;
+            min-height: 120px;
+            max-height: 230px;
             object-fit: cover;
-        }
-
-        .screenshot-empty {
-            display: grid;
-            place-items: center;
-            min-height: 150px;
-            padding: 15px;
-            color: var(--muted);
-            background: rgba(127, 127, 127, .08);
-            border: 1px dashed var(--border);
-            border-radius: 8px;
-            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 7px;
         }
 
         .buy-banner {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 18px;
-            margin-top: 26px;
-            padding: 24px;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 22px;
+            padding: 22px;
             color: #fff;
             background: linear-gradient(120deg, #631126, #1c1119);
             border: 1px solid #a52a49;
             border-radius: 10px;
         }
 
-        .buy-banner h3 {
-            margin: 0;
-            font-family: Georgia, serif;
-            font-size: clamp(24px, 4vw, 34px);
-        }
-
         .buy-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 54px;
-            padding: 12px 28px;
+            display: inline-grid;
+            place-items: center;
+            min-height: 48px;
+            padding: 10px 24px;
             color: #fff;
             background: #b21f3e;
             border: 1px solid #ed6883;
             border-radius: 7px;
             font-weight: 800;
-            letter-spacing: .08em;
             text-decoration: none;
         }
-
-        .buy-link:hover { background: #d02a4d; }
 
         .chapter-card,
         .section-card {
             width: 100%;
+            min-height: 70px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 15px;
-            min-height: 76px;
-            padding: 16px 20px;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
             color: var(--text);
             background: var(--panel-bg);
             border: 1px solid var(--border);
-            border-radius: 9px;
+            border-radius: 8px;
             cursor: pointer;
             text-align: left;
-            transition: border-color .2s, transform .2s, background .2s;
-        }
-
-        .chapter-card:hover,
-        .section-card:hover {
-            transform: translateY(-2px);
-            border-color: #b5213d;
-            background: rgba(181, 33, 61, .08);
         }
 
         .chapter-card strong,
         .section-card strong {
             display: block;
-            font-family: Georgia, serif;
-            font-size: clamp(18px, 3vw, 25px);
+            font: 700 22px Georgia, serif;
         }
 
-        .chapter-card span,
-        .section-card span {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
+        .section-nav,
         .chapter-sections {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            margin: 22px 0;
-        }
-
-        .chapter-sections button {
-            min-height: 56px;
-            padding: 10px;
-            color: var(--text);
-            background: var(--panel-bg);
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            cursor: pointer;
-            font-weight: 700;
-        }
-
-        .chapter-sections button.active,
-        .chapter-sections button:hover {
-            color: #fff;
-            background: #6b1930;
-            border-color: #b5213d;
-        }
-
-        .track-list {
             display: grid;
-            gap: 8px;
-            margin-top: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 10px;
+            margin: 18px 0;
         }
+
+        .section-button { font-weight: 700; }
+
+        .track-list { display: grid; gap: 7px; margin: 14px 0; }
 
         .track-button {
             width: 100%;
             display: flex;
-            align-items: center;
             gap: 10px;
-            padding: 10px 12px;
-            color: #fff;
-            background: #25252a;
+            align-items: center;
+            padding: 10px;
+            color: white;
+            background: #29252a;
             border: 1px solid #555;
             border-radius: 6px;
             cursor: pointer;
             text-align: left;
         }
 
-        .track-button.active {
-            border-color: #b5213d;
-            background: #4c1022;
-        }
+        .track-button.active { background: #4c1022; border-color: #b5213d; }
+        .track-number { color: #eaa3b2; font-weight: bold; }
 
-        .track-number { color: #eaa3b2; font-weight: 700; }
-
-        .section-nav {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-            margin: 24px 0 18px;
-        }
-
-        .section-nav button {
-            min-height: 90px;
-            padding: 16px;
-            font-weight: 700;
-        }
-
-        .discussion-button {
-            width: 100%;
-            min-height: 58px;
-            margin: 8px 0 24px;
-            padding: 12px 20px;
-            color: #fff;
-            background: #29252a;
-            border: 1px solid #29252a;
-            border-radius: 9px;
-            cursor: pointer;
-            font-size: 17px;
-            font-weight: 700;
-        }
-
-        .discussion-game-toggle {
-            width: 100%;
-            min-height: 68px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 20px;
-            color: var(--text);
-            background: var(--panel-bg);
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            cursor: pointer;
-            text-align: left;
-            font-size: clamp(18px, 3vw, 25px);
-            font-weight: 700;
-        }
-
-        .discussion-game-content { padding-top: 14px; }
-        .accordion-arrow { transition: transform .2s ease; }
-
-        .discussion-game-toggle[aria-expanded="true"] .accordion-arrow {
-            transform: rotate(180deg);
-        }
+        .news-date,
+        .muted { color: var(--muted); font-size: 14px; }
 
         .discussion-tools {
             display: grid;
             grid-template-columns: 1fr auto;
             gap: 10px;
-            margin: 18px 0;
+            margin: 16px 0;
         }
 
         .text-input,
         .text-area {
             width: 100%;
-            padding: 12px 14px;
+            padding: 11px 13px;
             color: var(--text);
             background: var(--panel-bg);
             border: 1px solid var(--border);
             border-radius: 7px;
-            outline: none;
         }
 
-        .text-input:focus,
-        .text-area:focus {
-            border-color: #8db9db;
-            box-shadow: 0 0 0 3px rgba(141, 185, 219, .16);
-        }
+        .text-area { min-height: 110px; resize: vertical; }
+        .discussion-form { display: grid; gap: 10px; margin: 16px 0; }
 
-        .text-area { min-height: 115px; resize: vertical; overflow-y: auto; }
-        .discussion-form { display: grid; gap: 10px; margin: 18px 0; }
-
-        .article-body {
-            max-width: 850px;
-            padding: clamp(20px, 5vw, 42px);
-        }
-
-        .article-body h2 {
-            margin-top: 0;
-            font-size: clamp(27px, 5vw, 40px);
-        }
-
-        .article-text { color: var(--text); white-space: pre-line; }
-
-        .topic-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 12px;
-            color: var(--muted);
-            font-size: 14px;
-        }
+        .topic-meta { margin-top: 9px; color: var(--muted); font-size: 13px; }
 
         .comment {
             display: grid;
-            grid-template-columns: 58px minmax(0, 1fr);
-            grid-template-rows: auto 1fr;
-            column-gap: 12px;
-            padding: 14px 0;
+            grid-template-columns: 55px minmax(0, 1fr);
+            gap: 8px 12px;
+            padding: 13px 0;
             border-bottom: 1px solid var(--border);
             overflow-wrap: anywhere;
         }
 
-        .comment:last-child { border-bottom: 0; }
-
         .comment-avatar-button {
             grid-column: 1;
             grid-row: 1;
-            width: 54px;
+            width: 52px;
             padding: 0;
-            background: none;
+            background: transparent;
             border: 0;
             cursor: pointer;
         }
@@ -814,60 +576,35 @@
             color: #000;
             background: #fff;
             border-radius: 4px;
-            font-weight: 700;
+            font-weight: bold;
         }
 
         .comment-level {
             grid-column: 1;
             grid-row: 2;
-            width: 58px;
             color: var(--muted);
             font-size: 11px;
-            line-height: 1.25;
             text-align: center;
         }
 
-        .comment-text {
-            grid-column: 2;
-            grid-row: 2;
-            margin: 4px 0;
-            font-size: 14px;
-            white-space: pre-line;
-        }
+        .comment-text { grid-column: 2; grid-row: 2; margin: 0; white-space: pre-line; }
 
         .avatar-frame {
-            position: relative;
-            display: inline-block;
+            display: inline-grid;
+            place-items: center;
             width: 100%;
             aspect-ratio: 1;
             overflow: hidden;
             background: rgba(127, 127, 127, .16);
             border: 2px solid var(--border);
             border-radius: 50%;
-            vertical-align: middle;
         }
 
-        .avatar-frame img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            transform-origin: center center;
-        }
-
-        .avatar-fallback {
-            display: grid;
-            place-items: center;
-            width: 100%;
-            height: 100%;
-            font-size: 1.5em;
-            font-weight: 700;
-        }
+        .avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .avatar-fallback { font-weight: bold; }
 
         .empty-state {
-            padding: 18px;
+            padding: 16px;
             color: var(--muted);
             background: var(--panel-bg);
             border: 1px dashed var(--border);
@@ -876,203 +613,122 @@
 
         .profile-layout {
             display: grid;
-            grid-template-columns: minmax(200px, .8fr) minmax(420px, 1.6fr) minmax(200px, .8fr);
-            grid-template-areas: "recent main friends";
-            gap: 18px;
-            width: 100%;
+            grid-template-columns: minmax(0, 1fr) minmax(300px, 2fr);
+            gap: 16px;
             align-items: start;
         }
 
-        .profile-main { grid-area: main; position: relative; min-width: 0; }
+        .profile-avatar-preview { width: 130px; height: 130px; margin-bottom: 12px; }
+        .profile-bio { min-height: 130px; resize: vertical; white-space: pre-wrap; }
+        .online-label { color: #1b9b50; font-weight: bold; }
 
-        .profile-side {
-            min-width: 0;
-            padding: 18px;
+        .chat-layout {
+            display: grid;
+            grid-template-columns: minmax(220px, .8fr) minmax(0, 1.6fr);
+            gap: 16px;
+            align-items: start;
+        }
+
+        .chat-list { max-height: 600px; overflow-y: auto; }
+
+        .chat-list-button {
+            width: 100%;
+            padding: 12px;
             color: var(--text);
-            background: var(--panel-bg);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .chat-list-button.active { border-color: #9c2946; background: rgba(156, 41, 70, .12); }
+
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-height: 260px;
+            max-height: 55vh;
+            overflow-y: auto;
+            padding: 12px;
+            background: rgba(127, 127, 127, .06);
+            border-radius: 8px;
+        }
+
+        .chat-message {
+            max-width: min(85%, 620px);
+            padding: 10px 13px;
+            background: rgba(127, 127, 127, .14);
             border: 1px solid var(--border);
             border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(30, 20, 25, .06);
             overflow-wrap: anywhere;
         }
 
-        .profile-recent { grid-area: recent; }
-        .profile-friends { grid-area: friends; }
-
-        .profile-side h2 {
-            margin: 0 0 12px;
-            font-family: Georgia, serif;
-            font-size: 21px;
+        .chat-message.mine {
+            align-self: flex-end;
+            color: white;
+            background: #5c1930;
+            border-color: #88354d;
         }
 
-        .profile-top {
-            display: grid;
-            grid-template-columns: 170px minmax(0, 1fr);
-            gap: 20px;
-            align-items: stretch;
-        }
-
-        .profile-avatar-preview {
-            display: block;
-            width: 160px;
-            height: 160px;
-            margin-bottom: 12px;
-        }
-
-        .avatar-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-
-        .avatar-choice {
-            width: 46px;
-            height: 46px;
-            padding: 0;
-            overflow: hidden;
-            background: transparent;
-            border: 2px solid var(--border);
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .avatar-choice.selected {
-            border-color: #5c9ac5;
-            box-shadow: 0 0 0 3px rgba(92, 154, 197, .2);
-        }
-
-        .avatar-choice img { width: 100%; height: 100%; object-fit: cover; }
-        .profile-identity { min-height: 160px; padding-top: 2px; }
-
-        .profile-identity-row {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
-        .profile-identity-text { min-width: 0; }
-        .profile-identity-text p { margin: 0 0 4px; }
-        .profile-logout { flex: 0 0 auto; min-height: 38px; padding: 6px 10px; }
-
-        .profile-bio {
-            display: block;
-            width: 100%;
-            height: 175px;
-            min-height: 120px;
-            max-height: 250px;
-            resize: vertical;
-            overflow: auto;
-        }
-
-        .profile-activity {
-            display: block;
-            width: 100%;
-            margin: 8px 0;
-            padding: 10px;
-            color: var(--text);
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .profile-activity small { display: block; margin-top: 3px; color: var(--muted); }
-
-        .friend-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            margin: 8px 0;
-            padding: 9px;
-            color: var(--text);
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow-wrap: anywhere;
-        }
-
-        .friend-avatar-button {
-            flex: 0 0 38px;
-            width: 38px;
-            padding: 0;
-            background: transparent;
-            border: 0;
-            cursor: pointer;
-        }
-
-        .friend-info { flex: 1; min-width: 0; }
-        .friend-status { display: block; color: #858585; font-size: 13px; }
-
-        .friend-status.online,
-        .online-label { color: #1b9b50; font-weight: 700; }
+        .chat-message.report { border-color: #c24654; }
+        .chat-message small { display: block; margin-top: 5px; opacity: .75; font-size: 11px; }
 
         .site-footer {
-            padding: 24px 16px;
+            padding: 22px;
             color: var(--muted);
             text-align: center;
-            background: var(--header-bg);
             border-top: 1px solid var(--border);
         }
 
         .scroll-top {
             position: fixed;
             z-index: 50;
-            right: 22px;
-            bottom: 22px;
+            right: 20px;
+            bottom: 20px;
             width: 46px;
             height: 46px;
             display: grid;
             place-items: center;
-            color: #fff;
-            background: rgba(45, 40, 45, .92);
-            border: 1px solid rgba(255, 255, 255, .3);
+            color: white;
+            background: #332d33;
+            border: 1px solid rgba(255, 255, 255, .35);
             border-radius: 50%;
             box-shadow: 0 5px 18px rgba(0, 0, 0, .25);
             cursor: pointer;
             opacity: 0;
             pointer-events: none;
-            transform: translateY(12px);
-            transition: opacity .35s ease, transform .35s ease, background .2s;
+            transform: translateY(10px);
+            transition: opacity .3s ease, transform .3s ease, background .2s;
         }
 
-        .scroll-top.visible {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
-
-        .scroll-top:hover { background: #6b1930; }
+        .scroll-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
         .report-button {
             position: fixed;
             z-index: 51;
-            right: 22px;
-            bottom: 78px;
+            right: 20px;
+            bottom: 76px;
             width: 48px;
             height: 48px;
             display: grid;
             place-items: center;
-            padding: 0;
-            color: #fff;
+            color: white;
             background: #4c1022;
             border: 1px solid #84213e;
             border-radius: 10px;
-            box-shadow: 0 5px 18px rgba(0, 0, 0, .28);
             cursor: pointer;
-            transition: transform .2s, background .2s;
         }
 
-        .report-button:hover { background: #741a34; transform: translateY(-2px); }
-
-        .hex-icon {
-            width: 23px;
-            height: 23px;
+        .report-button .hex-icon {
+            width: 25px;
+            height: 25px;
             display: grid;
             place-items: center;
             background: #762039;
             clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
-            font-size: 16px;
-            font-weight: 800;
+            font-weight: bold;
         }
 
         .modal-backdrop {
@@ -1087,25 +743,19 @@
 
         .modal-card {
             width: min(520px, 100%);
-            padding: 24px;
+            padding: 22px;
             color: var(--text);
             background: var(--panel-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
-            box-shadow: 0 16px 50px rgba(0, 0, 0, .4);
         }
 
         .modal-card h2 { margin-top: 0; font-family: Georgia, serif; }
         .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
-        .modal-note { color: var(--muted); font-size: 13px; }
 
-        @media (max-width: 1050px) {
-            .profile-layout {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-                grid-template-areas:
-                    "main main"
-                    "recent friends";
-            }
+        @media (max-width: 900px) {
+            .main-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .profile-layout { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 700px) {
@@ -1117,49 +767,27 @@
                 grid-auto-columns: minmax(112px, 1fr);
                 grid-auto-flow: column;
                 grid-template-columns: none;
-                justify-content: start;
                 width: 100%;
                 gap: 7px;
                 overflow-x: auto;
-                overscroll-behavior-x: contain;
-                padding: 2px 1px 6px;
-                scrollbar-width: thin;
             }
 
             .main-nav button,
             .theme-toggle {
                 min-width: 112px;
-                min-height: 48px;
-                padding: 8px 9px;
+                min-height: 46px;
+                padding: 8px;
                 font-size: 11px;
                 white-space: nowrap;
             }
 
             .game-grid { grid-template-columns: 1fr; }
-            .game-tile { min-height: 210px; }
-            .section-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .section-nav button { min-height: 82px; padding: 10px; font-size: 14px; }
-            .discussion-tools { grid-template-columns: 1fr; }
-            .chapter-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .game-tile { min-height: 200px; }
             .screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-            .profile-layout {
-                grid-template-columns: 1fr;
-                grid-template-areas:
-                    "main"
-                    "recent"
-                    "friends";
-            }
-
-            .profile-top { grid-template-columns: 1fr; }
-            .profile-avatar-preview { width: 140px; height: 140px; }
-            .profile-identity { min-height: 0; }
-            .page-title-box { padding: 11px 14px; }
-            .page-title-box .page-intro { font-size: 17px; }
-            .player-controls,
-            .audio-controls { flex-wrap: wrap; }
+            .discussion-tools { grid-template-columns: 1fr; }
+            .chat-layout { grid-template-columns: 1fr; }
+            .scroll-top { right: 14px; bottom: 14px; }
             .report-button { right: 14px; bottom: 68px; }
-            .scroll-top { right: 16px; bottom: 16px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1186,6 +814,7 @@
             <button type="button" data-action="open-home">НОВОСТИ</button>
             <button type="button" data-action="open-games">ИГРЫ</button>
             <button type="button" data-action="open-discussions">ОБСУЖДЕНИЕ</button>
+            <button type="button" data-action="open-chats">ЛИЧНЫЕ СООБЩЕНИЯ</button>
             <button type="button" data-action="open-cooperation">СОТРУДНИЧЕСТВО</button>
             <button type="button" data-action="open-auth" id="auth-nav-button">РЕГИСТРАЦИЯ</button>
             <button class="theme-toggle" type="button" data-action="toggle-theme" id="theme-toggle">ТЁМНАЯ ТЕМА</button>
@@ -1199,7 +828,7 @@
         <span class="hex-icon">!</span>
     </button>
 
-    <button class="scroll-top" id="scroll-top" type="button" aria-label="Наверх" title="Наверх">
+    <button class="scroll-top" id="scroll-top" type="button" aria-label="Вернуться наверх" title="Наверх">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -1211,10 +840,10 @@
             <form id="report-form" class="discussion-form">
                 <label for="report-message">Опишите проблему</label>
                 <textarea class="text-area" id="report-message" name="message" maxlength="3000" required></textarea>
-                <p class="modal-note">Откроется почтовое приложение с подготовленным письмом на адрес totmoon69@gmail.com. Отправку нужно подтвердить в почте.</p>
+                <p class="muted">Жалоба будет отправлена сообщением в личный чат администратора на сайте.</p>
                 <div class="modal-actions">
                     <button class="back-button" type="button" data-action="close-report">Отмена</button>
-                    <button class="primary-button" type="submit">Перейти к отправке</button>
+                    <button class="primary-button" type="submit">Отправить жалобу</button>
                 </div>
             </form>
         </section>
@@ -1244,20 +873,7 @@
             renovation: "RENOVATION: OLD WORLD"
         };
 
-        const gameSections = {
-            jester: ["ОБ ИГРЕ", "ГЛАВА 1", "ГЛАВА 2", "ГЛАВА 3", "ГЛАВА 4", "ГЛАВА 5"],
-            renovation: ["ОБ ИГРЕ", "ЛОР", "МЕХАНИКИ", "КОНЦЕПТЫ", "МУЗЫКА", "ФРАКЦИИ"]
-        };
-
-        const renovationArticles = {
-            "ОБ ИГРЕ": ["Об игре Renovation: Old World", "Краткое знакомство с проектом."],
-            "ЛОР": ["История Старого мира", "Введение в историю игрового мира."],
-            "МЕХАНИКИ": ["Игровые механики", "Описание игровых систем."],
-            "КОНЦЕПТЫ": ["Концепты проекта", "Материалы визуальной разработки."],
-            "МУЗЫКА": ["Музыкальная тема", "Заметка о музыке проекта."],
-            "ФРАКЦИИ": ["Фракции Старого мира", "Знакомство со сторонами конфликта."]
-        };
-
+        const renovationSections = ["ЛОР", "МЕХАНИКИ", "КОНЦЕПТЫ", "МУЗЫКА", "ФРАКЦИИ"];
         const jesterChapters = [
             { id: "chapter-1", number: "Глава 1", title: "Подготовка к карнавалу" },
             { id: "chapter-2", number: "Глава 2", title: "Красная машина" },
@@ -1265,8 +881,15 @@
             { id: "chapter-4", number: "Глава 4", title: "Гипнагогия" },
             { id: "chapter-5", number: "Глава 5", title: "Мост" }
         ];
-
         const chapterCategories = ["Геймдизайн", "Персонажи", "Локации", "Саундтрек"];
+
+        const renovationArticles = {
+            "ЛОР": ["История Старого мира", "Введение в историю игрового мира."],
+            "МЕХАНИКИ": ["Игровые механики", "Описание игровых систем."],
+            "КОНЦЕПТЫ": ["Концепты проекта", "Материалы визуальной разработки."],
+            "МУЗЫКА": ["Музыкальная тема", "Заметка о музыке проекта."],
+            "ФРАКЦИИ": ["Фракции Старого мира", "Знакомство со сторонами конфликта."]
+        };
 
         const avatarPresets = [
             { name: "Бракс", url: "https://fb7f89f5-ad23-41fe-a653-bda6e9ca3160.selstorage.ru/users/3cc23f7a-d612-4124-9581-8acd99a6da91/bots/8ea95b3e-7f23-4c7b-9e3a-19f383a7fa6d/2865d23d-2e67-4288-8f82-5a55e26bb8f6.jpg" },
@@ -1293,7 +916,8 @@
             teaserIsEmbed: false,
             screenshotUrls: [],
             audioTracks: [],
-            currentTrackIndex: 0
+            currentTrackIndex: 0,
+            currentThreadId: null
         };
 
         let currentUser = null;
@@ -1325,6 +949,7 @@
         let teaserFileUrl = null;
         let screenshotFileUrls = [];
         let audioFileUrls = [];
+        let chatRealtimeChannel = null;
 
         function escapeHtml(value) {
             return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -1369,10 +994,7 @@
             const button = document.getElementById("theme-toggle");
             if (!button) return;
             button.disabled = state.gameContext;
-            button.setAttribute("aria-disabled", String(state.gameContext));
-            button.textContent = localStorage.getItem(homeThemeKey) === "dark"
-                ? "СВЕТЛАЯ ТЕМА"
-                : "ТЁМНАЯ ТЕМА";
+            button.textContent = localStorage.getItem(homeThemeKey) === "dark" ? "СВЕТЛАЯ ТЕМА" : "ТЁМНАЯ ТЕМА";
         }
 
         function updateAuthButton() {
@@ -1392,30 +1014,17 @@
 
             if (isJester) nextRainTime = performance.now() + 50;
             else raindrops = [];
-
             if (!isRenovation) sandParticles = [];
         }
 
         function titleBlock(title, intro) {
-            return `
-                <div class="page-title-box">
-                    <h1 class="page-heading">${escapeHtml(title)}</h1>
-                    ${intro ? `<p class="page-intro">${escapeHtml(intro)}</p>` : ""}
-                </div>
-            `;
+            return `<div class="page-title-box"><h1>${escapeHtml(title)}</h1>${intro ? `<p>${escapeHtml(intro)}</p>` : ""}</div>`;
         }
 
-        function avatarMarkup(url, username, zoom = 1, x = 0, y = 0, className = "") {
+        function avatarMarkup(url, username, className = "") {
             const initial = String(username || "?").trim().slice(0, 1).toUpperCase() || "?";
-            const safeZoom = Math.min(2.5, Math.max(1, Number(zoom) || 1));
-            const safeX = Math.min(50, Math.max(-50, Number(x) || 0));
-            const safeY = Math.min(50, Math.max(-50, Number(y) || 0));
-
-            if (!url) {
-                return `<span class="avatar-frame ${className}"><span class="avatar-fallback">${escapeHtml(initial)}</span></span>`;
-            }
-
-            return `<span class="avatar-frame ${className}"><img src="${escapeHtml(url)}" alt="Аватар ${escapeHtml(username)}" style="transform:translate(${safeX}%, ${safeY}%) scale(${safeZoom})"></span>`;
+            if (!url) return `<span class="avatar-frame ${className}"><span class="avatar-fallback">${escapeHtml(initial)}</span></span>`;
+            return `<span class="avatar-frame ${className}"><img src="${escapeHtml(url)}" alt="Аватар ${escapeHtml(username)}"></span>`;
         }
 
         function captureRoute() {
@@ -1431,16 +1040,13 @@
                 newsArticleId: state.newsArticleId,
                 jesterChapter: state.jesterChapter,
                 jesterCategory: state.jesterCategory,
+                currentThreadId: state.currentThreadId,
                 authMode
             };
         }
 
         async function restoreRoute(route) {
-            if (!route) {
-                await renderHome();
-                return;
-            }
-
+            if (!route) return renderHome();
             authMode = route.authMode || "register";
 
             if (route.page === "home") await renderHome();
@@ -1449,12 +1055,13 @@
             else if (route.page === "game-chapter") renderGameChapter(route.game, route.category);
             else if (route.page === "game-discussions") await renderGameDiscussions(route.game);
             else if (route.page === "discussions") await renderDiscussions(route.expandedGame);
-            else if (route.page === "topic") {
-                await renderTopic(route.topicId, route.discussionScope || route.game, route.topicFromOverview);
-            } else if (route.page === "news-article") await renderNewsArticle(route.newsArticleId);
+            else if (route.page === "topic") await renderTopic(route.topicId, route.discussionScope || route.game, route.topicFromOverview);
+            else if (route.page === "news-article") await renderNewsArticle(route.newsArticleId);
             else if (route.page === "public-profile") await renderPublicProfile(route.viewedProfileId);
             else if (route.page === "profile") await renderProfile();
             else if (route.page === "auth") await renderAuth();
+            else if (route.page === "chats") await renderChats(route.currentThreadId);
+            else if (route.page === "chat") await renderChat(route.currentThreadId);
             else if (route.page === "cooperation") renderCooperation();
             else await renderHome();
         }
@@ -1463,20 +1070,10 @@
             if (event.target.closest("[data-profile-user]")) return true;
             const button = event.target.closest("[data-action]");
             if (!button) return false;
-
             return ![
-                "toggle-theme",
-                "show-create-topic",
-                "toggle-discussion-game",
-                "toggle-about",
-                "logout",
-                "toggle-auth-mode",
-                "close-report",
-                "open-report",
-                "toggle-audio",
-                "audio-mute",
-                "toggle-video",
-                "video-mute"
+                "toggle-theme", "show-create-topic", "toggle-discussion-game",
+                "toggle-about", "logout", "toggle-auth-mode", "close-report",
+                "open-report", "toggle-audio", "audio-mute", "toggle-video", "video-mute"
             ].includes(button.dataset.action);
         }
 
@@ -1520,7 +1117,6 @@
                     });
                 }
             }
-
             nextHexTime = performance.now() + 250;
         }
 
@@ -1537,12 +1133,37 @@
         }
 
         function ease(value) {
-            return value < .5
-                ? 4 * value * value * value
-                : 1 - Math.pow(-2 * value + 2, 3) / 2;
+            return value < .5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2;
         }
 
-        function startHex(hexagon, now) {
+        function updateHex(hexagon, now) {
+            if (hexagon.phase === "idle") return;
+            const duration = hexagon.phase === "rising" ? hexagon.rise : hexagon.phase === "glowing" ? hexagon.glow : hexagon.lower;
+            const progress = Math.min(1, (now - hexagon.started) / duration);
+
+            if (hexagon.phase === "rising") {
+                hexagon.lift = ease(progress);
+                if (progress >= 1) { hexagon.phase = "glowing"; hexagon.started = now; }
+            } else if (hexagon.phase === "glowing") {
+                hexagon.lift = 1;
+                if (progress >= 1) { hexagon.phase = "lowering"; hexagon.started = now; }
+            } else {
+                hexagon.lift = 1 - ease(progress);
+                if (progress >= 1) { hexagon.phase = "idle"; hexagon.lift = 0; }
+            }
+        }
+
+        function startRandomHex(now) {
+            const active = hexagons.filter((hexagon) => hexagon.phase !== "idle");
+            if (active.length >= 20) return;
+            const spacing = Math.sqrt(3) * (window.innerWidth < 700 ? 43 : 62);
+            const available = hexagons.filter((hexagon) =>
+                hexagon.phase === "idle" &&
+                !active.some((other) => Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05)
+            );
+            if (!available.length) return;
+
+            const hexagon = available[Math.floor(Math.random() * available.length)];
             hexagon.phase = "rising";
             hexagon.started = now;
             hexagon.rise = 900 + Math.random() * 1800;
@@ -1551,55 +1172,8 @@
             hexagon.lift = 0;
         }
 
-        function updateHex(hexagon, now) {
-            if (hexagon.phase === "idle") return;
-
-            const duration = hexagon.phase === "rising"
-                ? hexagon.rise
-                : hexagon.phase === "glowing"
-                    ? hexagon.glow
-                    : hexagon.lower;
-            const progress = Math.min(1, (now - hexagon.started) / duration);
-
-            if (hexagon.phase === "rising") {
-                hexagon.lift = ease(progress);
-                if (progress >= 1) {
-                    hexagon.phase = "glowing";
-                    hexagon.started = now;
-                }
-            } else if (hexagon.phase === "glowing") {
-                hexagon.lift = 1;
-                if (progress >= 1) {
-                    hexagon.phase = "lowering";
-                    hexagon.started = now;
-                }
-            } else {
-                hexagon.lift = 1 - ease(progress);
-                if (progress >= 1) {
-                    hexagon.phase = "idle";
-                    hexagon.lift = 0;
-                }
-            }
-        }
-
-        function startRandomHex(now) {
-            const active = hexagons.filter((hexagon) => hexagon.phase !== "idle");
-            if (active.length >= 20) return;
-
-            const size = window.innerWidth < 700 ? 43 : 62;
-            const spacing = Math.sqrt(3) * size;
-            const available = hexagons.filter((hexagon) => {
-                if (hexagon.phase !== "idle") return false;
-                return !active.some((other) =>
-                    Math.hypot(hexagon.x - other.x, hexagon.y - other.y) < spacing * 1.05
-                );
-            });
-
-            if (available.length) startHex(available[Math.floor(Math.random() * available.length)], now);
-        }
-
         function drawHexes(now) {
-            const darkTheme = document.body.classList.contains("theme-dark");
+            const dark = document.body.classList.contains("theme-dark");
             hexContext.save();
 
             for (const hexagon of hexagons) {
@@ -1618,61 +1192,50 @@
                     hexContext.stroke();
                     hexContext.restore();
                 } else {
-                    hexContext.strokeStyle = darkTheme ? "rgba(28,35,43,.62)" : "rgba(65,61,66,.22)";
+                    hexContext.strokeStyle = dark ? "rgba(28,35,43,.62)" : "rgba(65,61,66,.22)";
                     hexContext.lineWidth = 1;
                     hexContext.stroke();
                 }
             }
 
             hexContext.restore();
-
             if (!state.gameContext && now >= nextHexTime) {
                 startRandomHex(now);
                 nextHexTime = now + 180 + Math.random() * 400;
             }
         }
 
-        function createRaindrop() {
-            return {
-                x: Math.random() * canvasWidth,
-                y: -30 - Math.random() * canvasHeight,
-                length: 24 + Math.random() * 48,
-                width: 1 + Math.random() * 1.6,
-                speed: 650 + Math.random() * 900,
-                drift: -35 + Math.random() * 70,
-                opacity: .2 + Math.random() * .38
-            };
-        }
-
         function drawRain(deltaTime, now) {
             effectContext.clearRect(0, 0, canvasWidth, canvasHeight);
+            if (!(state.gameContext && state.game === "jester")) { raindrops = []; return; }
 
-            if (!(state.gameContext && state.game === "jester")) {
-                raindrops = [];
-                return;
-            }
-
-            if (raindrops.length < 340 && now >= nextRainTime) {
-                for (let index = 0; index < 8 && raindrops.length < 340; index++) {
-                    raindrops.push(createRaindrop());
+            while (raindrops.length < 340 && now >= nextRainTime) {
+                for (let i = 0; i < 8 && raindrops.length < 340; i++) {
+                    raindrops.push({
+                        x: Math.random() * canvasWidth,
+                        y: -30 - Math.random() * canvasHeight,
+                        length: 24 + Math.random() * 48,
+                        speed: 650 + Math.random() * 900,
+                        drift: -35 + Math.random() * 70,
+                        opacity: .2 + Math.random() * .38,
+                        width: 1 + Math.random() * 1.6
+                    });
                 }
-                nextRainTime = now + 18 + Math.random() * 24;
+                nextRainTime = now + 22;
             }
 
-            const deltaSeconds = Math.min(deltaTime / 1000, .04);
+            const dt = Math.min(deltaTime / 1000, .04);
             effectContext.save();
             effectContext.lineCap = "round";
 
-            for (let index = raindrops.length - 1; index >= 0; index--) {
-                const drop = raindrops[index];
-                drop.y += (drop.speed + windY * 300) * deltaSeconds;
-                drop.x += (drop.drift + windX * 600) * deltaSeconds;
-
+            for (let i = raindrops.length - 1; i >= 0; i--) {
+                const drop = raindrops[i];
+                drop.y += (drop.speed + windY * 300) * dt;
+                drop.x += (drop.drift + windX * 600) * dt;
                 if (drop.y - drop.length > canvasHeight || drop.x < -80 || drop.x > canvasWidth + 80) {
-                    raindrops.splice(index, 1);
+                    raindrops.splice(i, 1);
                     continue;
                 }
-
                 effectContext.beginPath();
                 effectContext.moveTo(drop.x, drop.y);
                 effectContext.lineTo(drop.x + drop.drift * .035 + windX * 3, drop.y - drop.length);
@@ -1680,64 +1243,53 @@
                 effectContext.lineWidth = drop.width;
                 effectContext.stroke();
             }
-
             effectContext.restore();
-        }
-
-        function createSandParticle() {
-            return {
-                x: Math.random() * canvasWidth,
-                y: Math.random() * canvasHeight,
-                radius: .6 + Math.random() * 1.5,
-                speed: 70 + Math.random() * 150,
-                opacity: .15 + Math.random() * .4
-            };
         }
 
         function drawSandStorm(deltaTime) {
             effectContext.clearRect(0, 0, canvasWidth, canvasHeight);
+            if (!(state.gameContext && state.game === "renovation")) { sandParticles = []; return; }
 
-            if (!(state.gameContext && state.game === "renovation")) {
-                sandParticles = [];
-                return;
+            while (sandParticles.length < 200) {
+                sandParticles.push({
+                    x: Math.random() * canvasWidth,
+                    y: Math.random() * canvasHeight,
+                    radius: .6 + Math.random() * 1.5,
+                    speed: 70 + Math.random() * 150,
+                    opacity: .15 + Math.random() * .4
+                });
             }
 
-            while (sandParticles.length < 200) sandParticles.push(createSandParticle());
-
-            const deltaSeconds = Math.min(deltaTime / 1000, .04);
+            const dt = Math.min(deltaTime / 1000, .04);
             effectContext.save();
 
             for (const particle of sandParticles) {
-                particle.x += (particle.speed + windX * 420) * deltaSeconds;
-                particle.y += windY * 220 * deltaSeconds;
-
+                particle.x += (particle.speed + windX * 420) * dt;
+                particle.y += windY * 220 * dt;
                 if (particle.x > canvasWidth + 5) particle.x = -5;
                 if (particle.x < -5) particle.x = canvasWidth + 5;
                 if (particle.y > canvasHeight + 5) particle.y = -5;
                 if (particle.y < -5) particle.y = canvasHeight + 5;
-
                 effectContext.beginPath();
                 effectContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
                 effectContext.fillStyle = `rgba(225,190,125,${particle.opacity})`;
                 effectContext.fill();
             }
-
             effectContext.restore();
         }
 
         function animate(now) {
-            const deltaTime = previousFrameTime ? now - previousFrameTime : 16;
+            const dt = previousFrameTime ? now - previousFrameTime : 16;
             previousFrameTime = now;
             windX += (targetWindX - windX) * .06;
             windY += (targetWindY - windY) * .06;
             targetWindX *= .94;
             targetWindY *= .94;
-
             hexContext.clearRect(0, 0, canvasWidth, canvasHeight);
             effectContext.clearRect(0, 0, canvasWidth, canvasHeight);
 
-            if (state.gameContext && state.game === "jester") drawRain(deltaTime, now);
-            else if (state.gameContext && state.game === "renovation") drawSandStorm(deltaTime);
+            if (state.gameContext && state.game === "jester") drawRain(dt, now);
+            else if (state.gameContext && state.game === "renovation") drawSandStorm(dt);
             else drawHexes(now);
 
             requestAnimationFrame(animate);
@@ -1745,13 +1297,11 @@
 
         window.addEventListener("pointermove", (event) => {
             const now = performance.now();
-
             if (previousPointerX !== null && previousPointerY !== null) {
                 const elapsed = Math.max(16, now - previousPointerTime);
                 targetWindX = Math.max(-1, Math.min(1, ((event.clientX - previousPointerX) / elapsed) * 8));
                 targetWindY = Math.max(-1, Math.min(1, ((event.clientY - previousPointerY) / elapsed) * 8));
             }
-
             previousPointerX = event.clientX;
             previousPointerY = event.clientY;
             previousPointerTime = now;
@@ -1842,10 +1392,8 @@
         function commentMarkup(message) {
             return `
                 <div class="comment">
-                    <button class="comment-avatar-button" type="button"
-                        data-profile-user="${escapeHtml(message.user_id)}"
-                        aria-label="Открыть профиль ${escapeHtml(message.author)}">
-                        ${avatarMarkup(message.profile?.avatar_url, message.author, message.profile?.avatar_zoom, message.profile?.avatar_x, message.profile?.avatar_y)}
+                    <button class="comment-avatar-button" type="button" data-profile-user="${escapeHtml(message.user_id)}">
+                        ${avatarMarkup(message.profile?.avatar_url, message.author)}
                     </button>
                     <strong class="comment-author">${escapeHtml(message.author)}</strong>
                     <div class="comment-level">Уровень ${message.profile?.level || 1}</div>
@@ -1855,14 +1403,10 @@
         }
 
         function renderVideoMarkup() {
-            if (!state.teaserSource) {
-                return `<video class="teaser-video" id="game-video" preload="metadata" playsinline></video>`;
-            }
-
+            if (!state.teaserSource) return `<video class="teaser-video" id="game-video" preload="metadata" playsinline></video>`;
             if (state.teaserIsEmbed) {
-                return `<iframe class="teaser-embed" src="${escapeHtml(state.teaserSource)}" title="Видео-тизер ${escapeHtml(gameNames[state.game])}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+                return `<iframe class="teaser-embed" src="${escapeHtml(state.teaserSource)}" title="Видео-тизер" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
             }
-
             return `<video class="teaser-video" id="game-video" src="${escapeHtml(state.teaserSource)}" preload="metadata" playsinline></video>`;
         }
 
@@ -1870,48 +1414,43 @@
             return `
                 <section class="game-panel">
                     <button class="about-toggle" type="button" data-action="toggle-about" aria-expanded="false">
-                        <h2>Об игре</h2>
-                        <span class="accordion-arrow">▼</span>
+                        <h2>Об игре</h2><span class="accordion-arrow">▼</span>
                     </button>
                     <div class="about-content" id="game-about-content">
                         <p>${game === "jester"
-                            ? "JESTER — сюжетная игра о карнавале, масках и событиях, которые постепенно превращают праздник в тревожное путешествие. Здесь собраны описание проекта и материалы разработки."
-                            : "RENOVATION: OLD WORLD — проект о Старом мире, его истории, механиках, фракциях и визуальной концепции. Здесь собраны основные материалы разработки."}</p>
+                            ? "JESTER — сюжетная игра о карнавале, масках и событиях, которые постепенно превращают праздник в тревожное путешествие."
+                            : "RENOVATION: OLD WORLD — проект о Старом мире, его истории, механиках, фракциях и визуальной концепции."}</p>
 
                         <div class="media-upload">
                             <label for="teaser-file">Загрузить видео-тизер</label>
                             <input id="teaser-file" type="file" accept="video/mp4,video/webm,video/ogg">
-                            <label for="teaser-url">Или вставить ссылку на видео</label>
-                            <input class="text-input" id="teaser-url" type="url" placeholder="Ссылка на MP4, WebM, YouTube или Vimeo">
-                            <button class="primary-button" type="button" data-action="set-teaser-url">Открыть видео по ссылке</button>
-                            <span class="muted">Встроенные ссылки YouTube и Vimeo используют плеер сервиса. Для прямой ссылки подходят MP4, WebM и OGG.</span>
+                            <label for="teaser-url">Или вставить ссылку</label>
+                            <input class="text-input" id="teaser-url" type="url" placeholder="Ссылка на прямое видео, YouTube или Vimeo">
+                            <button class="primary-button" type="button" data-action="set-teaser-url">Открыть ссылку</button>
                         </div>
 
                         <div class="teaser-player">
                             ${renderVideoMarkup()}
                             <div class="player-controls">
-                                <button type="button" data-action="toggle-video" aria-label="Запустить или поставить на паузу">▶</button>
-                                <button type="button" data-action="video-fullscreen" aria-label="Развернуть видео на весь экран">⛶</button>
-                                <button type="button" data-action="video-collapse" aria-label="Остановить видео">Свернуть</button>
-                                <span class="player-time" id="video-time">0:00 / 0:00</span>
-                                <input class="seek-slider" id="video-seek" type="range" min="0" max="1000" value="0" aria-label="Позиция видео">
-                                <button type="button" data-action="video-mute" aria-label="Выключить или включить звук">🔊</button>
+                                <button type="button" data-action="toggle-video">▶</button>
+                                <button type="button" data-action="video-fullscreen">⛶</button>
+                                <button type="button" data-action="video-collapse">Свернуть</button>
+                                <span class="media-time" id="video-time">0:00 / 0:00</span>
+                                <input class="seek-slider" id="video-seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка видео">
+                                <button type="button" data-action="video-mute">🔊</button>
                                 <input class="volume-slider" id="video-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Громкость видео">
                             </div>
                         </div>
 
                         <h2>Скриншоты</h2>
                         <div class="media-upload">
-                            <label for="screenshots-file">Добавить скриншоты</label>
+                            <label for="screenshots-file">Добавить изображения</label>
                             <input id="screenshots-file" type="file" accept="image/*" multiple>
-                            <span class="muted">Локально выбранные изображения видны только в текущей сессии браузера.</span>
                         </div>
-                        <div class="screenshot-grid" id="screenshot-grid">
+                        <div class="screenshot-grid">
                             ${state.screenshotUrls.length
-                                ? state.screenshotUrls.map((url, index) => `
-                                    <div class="screenshot-item"><img src="${escapeHtml(url)}" alt="Скриншот ${index + 1}"></div>
-                                `).join("")
-                                : `<div class="screenshot-empty">Добавьте скриншоты в поле выше.</div>`}
+                                ? state.screenshotUrls.map((url, i) => `<img src="${escapeHtml(url)}" alt="Скриншот ${i + 1}">`).join("")
+                                : `<div class="empty-state">Загрузите скриншоты в поле выше.</div>`}
                         </div>
 
                         <div class="buy-banner">
@@ -1932,34 +1471,66 @@
             setTheme();
             setActive("open-games");
 
-            const isJester = game === "jester";
-            const items = isJester
-                ? jesterChapters.map((chapter) => `
-                    <button class="chapter-card" type="button" data-action="open-game-chapter" data-game="${game}" data-category="${chapter.id}">
-                        <span><strong>${escapeHtml(chapter.number)}</strong><span>${escapeHtml(chapter.title)}</span></span>
-                        <span aria-hidden="true">→</span>
-                    </button>
-                `).join("")
-                : gameSections.renovation.filter((section) => section !== "ОБ ИГРЕ").map((section) => `
-                    <button class="section-card" type="button" data-action="open-game-chapter" data-game="${game}" data-category="${escapeHtml(section)}">
-                        <span><strong>${escapeHtml(section)}</strong><span>Материалы раздела</span></span>
-                        <span aria-hidden="true">→</span>
-                    </button>
-                `).join("");
+            const jesterItems = jesterChapters.map((chapter) => `
+                <button class="chapter-card" type="button" data-action="open-game-chapter" data-game="jester" data-category="${chapter.id}">
+                    <span><strong>${escapeHtml(chapter.number)}</strong><span>${escapeHtml(chapter.title)}</span></span><span>→</span>
+                </button>
+            `).join("");
+
+            const renovationItems = renovationSections.map((section) => `
+                <button class="section-card" type="button" data-action="open-game-chapter" data-game="renovation" data-category="${escapeHtml(section)}">
+                    <span><strong>${escapeHtml(section)}</strong><span>Материалы раздела</span></span><span>→</span>
+                </button>
+            `).join("");
 
             setPage(`
                 <section class="view">
                     <button class="back-button" type="button" data-action="open-games">Назад к играм</button>
                     <div class="game-hero ${game}">
                         <h1>${escapeHtml(gameNames[game])}</h1>
-                        <p>${isJester ? "Маски, карнавал и история, которая только начинается." : "История, механики и фракции Старого мира."}</p>
+                        <p>${game === "jester" ? "Маски, карнавал и история, которая только начинается." : "История, механики и фракции Старого мира."}</p>
                     </div>
                     ${renderAboutBlock(game)}
-                    <h2 class="page-heading">${isJester ? "Главы" : "Разделы проекта"}</h2>
-                    <div class="game-items">${items}</div>
-                    <button class="discussion-button" type="button" data-action="open-game-discussion" data-game="${game}">ОБСУЖДЕНИЕ ИГРЫ</button>
+                    <h2>${game === "jester" ? "Главы" : "Разделы проекта"}</h2>
+                    <div class="game-items">${game === "jester" ? jesterItems : renovationItems}</div>
+                    <button class="primary-button" type="button" data-action="open-game-discussion" data-game="${game}">Обсуждение игры</button>
                 </section>
             `);
+        }
+
+        function renderAudioPlayer() {
+            const track = state.audioTracks[state.currentTrackIndex];
+
+            return `
+                <div class="media-upload">
+                    <label for="audio-files">Добавить треки</label>
+                    <input id="audio-files" type="file" accept="audio/*" multiple>
+                    <label for="audio-url">Или добавить прямую ссылку</label>
+                    <input class="text-input" id="audio-url" type="url" placeholder="Ссылка на MP3, OGG или WAV">
+                    <input class="text-input" id="audio-track-name" type="text" placeholder="Название трека">
+                    <button class="primary-button" type="button" data-action="add-audio-url">Добавить трек</button>
+                </div>
+                <div class="audio-player">
+                    <audio id="game-audio" preload="metadata" src="${track ? escapeHtml(track.url) : ""}"></audio>
+                    <strong id="current-track-name">${track ? escapeHtml(track.name) : "Трек не выбран"}</strong>
+                    <div class="track-list">
+                        ${state.audioTracks.length
+                            ? state.audioTracks.map((item, index) => `
+                                <button class="track-button ${index === state.currentTrackIndex ? "active" : ""}" type="button" data-action="select-track" data-index="${index}">
+                                    <span class="track-number">${String(index + 1).padStart(2, "0")}</span>${escapeHtml(item.name)}
+                                </button>
+                            `).join("")
+                            : `<p>Плейлист пока пуст.</p>`}
+                    </div>
+                    <div class="audio-controls">
+                        <button type="button" data-action="toggle-audio">▶</button>
+                        <input class="seek-slider" id="audio-seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
+                        <span class="media-time" id="audio-time">0:00 / 0:00</span>
+                        <button type="button" data-action="audio-mute">🔊</button>
+                        <input class="volume-slider" id="audio-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Громкость">
+                    </div>
+                </div>
+            `;
         }
 
         function renderGameChapter(game, category) {
@@ -1972,32 +1543,25 @@
 
             if (game === "jester") {
                 const chapter = jesterChapters.find((item) => item.id === category);
-                if (!chapter) return renderGameOverview("jester");
-
+                if (!chapter) return renderGameOverview(game);
                 state.jesterChapter = category;
-                const activeCategory = state.jesterCategory || "Геймдизайн";
 
                 setPage(`
                     <section class="view">
                         <button class="back-button" type="button" data-action="back-game-overview" data-game="jester">Назад к JESTER</button>
-                        <div class="game-hero jester">
-                            <h1>JESTER</h1>
-                            <p>${escapeHtml(chapter.number)} — ${escapeHtml(chapter.title)}</p>
-                        </div>
+                        <div class="game-hero jester"><h1>JESTER</h1><p>${escapeHtml(chapter.number)} — ${escapeHtml(chapter.title)}</p></div>
                         <section class="game-panel">
-                            <h2>${escapeHtml(chapter.number)}: ${escapeHtml(chapter.title)}</h2>
-                            <p>Материалы главы, сюжетные идеи и подробности разработки будут опубликованы здесь.</p>
+                            <h2>${escapeHtml(chapter.title)}</h2>
+                            <p>Материалы главы и подробности разработки появятся здесь.</p>
                         </section>
-                        <nav class="chapter-sections" aria-label="Материалы главы">
+                        <nav class="chapter-sections">
                             ${chapterCategories.map((name) => `
-                                <button type="button" class="${name === activeCategory ? "active" : ""}" data-action="select-jester-category" data-category="${escapeHtml(name)}">${escapeHtml(name)}</button>
+                                <button class="section-button ${state.jesterCategory === name ? "active" : ""}" type="button" data-action="select-jester-category" data-category="${escapeHtml(name)}">${escapeHtml(name)}</button>
                             `).join("")}
                         </nav>
                         <section class="game-panel">
-                            <h2>${escapeHtml(activeCategory)}</h2>
-                            ${activeCategory === "Саундтрек"
-                                ? renderAudioPlayer()
-                                : `<p>Материалы раздела «${escapeHtml(activeCategory)}» для главы «${escapeHtml(chapter.title)}» появятся здесь.</p>`}
+                            <h2>${escapeHtml(state.jesterCategory)}</h2>
+                            ${state.jesterCategory === "Саундтрек" ? renderAudioPlayer() : `<p>Материалы раздела «${escapeHtml(state.jesterCategory)}» появятся здесь.</p>`}
                         </section>
                     </section>
                 `);
@@ -2005,404 +1569,632 @@
             }
 
             const info = renovationArticles[category];
-            if (!info) return renderGameOverview("renovation");
+            if (!info) return renderGameOverview(game);
 
             setPage(`
                 <section class="view">
                     <button class="back-button" type="button" data-action="back-game-overview" data-game="renovation">Назад к RENOVATION</button>
-                    <div class="game-hero renovation">
-                        <h1>RENOVATION</h1>
-                        <p>${escapeHtml(category)}</p>
-                    </div>
+                    <div class="game-hero renovation"><h1>RENOVATION</h1><p>${escapeHtml(category)}</p></div>
                     <section class="game-panel">
                         <h2>${escapeHtml(info[0])}</h2>
                         <p>${escapeHtml(info[1])}</p>
-                        <p>Подробные материалы этого раздела будут размещены здесь.</p>
                         ${category === "МУЗЫКА" ? renderAudioPlayer() : ""}
                     </section>
                 </section>
             `);
         }
 
-        function renderAudioPlayer() {
-            const tracks = state.audioTracks;
-            const current = tracks[state.currentTrackIndex];
+        async function renderHome() {
+            state.page = "home";
+            state.gameContext = false;
+            state.game = null;
+            state.topicId = null;
+            setTheme();
+            setActive("open-home");
 
+            setPage(`
+                <section class="view">
+                    ${titleBlock("Новости разработки", "Последние новости и обновления TIME TO GAME.")}
+                    <div class="news-list"><div class="empty-state">Новости загружаются...</div></div>
+                </section>
+            `);
+
+            if (!supabaseClient) {
+                app.querySelector(".news-list").innerHTML = `<div class="empty-state">Подключение к Supabase недоступно.</div>`;
+                return;
+            }
+
+            await updateNewsListInPlace();
+        }
+
+        async function updateNewsListInPlace() {
+            const list = document.querySelector(".news-list");
+            if (!list || state.page !== "home" || !supabaseClient) return;
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from("news")
+                    .select("id, title, excerpt, content, published_at")
+                    .eq("published", true)
+                    .order("published_at", { ascending: false });
+
+                if (error) throw error;
+                if (!list.isConnected || state.page !== "home") return;
+
+                list.innerHTML = data?.length
+                    ? data.map((article) => `
+                        <button class="news-card" type="button" data-action="open-news-article" data-id="${escapeHtml(article.id)}">
+                            <span class="news-date">${escapeHtml(formatDate(article.published_at))}</span>
+                            <h2>${escapeHtml(article.title)}</h2>
+                            <p>${escapeHtml(article.excerpt)}</p>
+                        </button>
+                    `).join("")
+                    : `<div class="empty-state">Опубликованных новостей пока нет.</div>`;
+            } catch (error) {
+                console.error(error);
+                if (list.isConnected) list.innerHTML = `<div class="empty-state">Не удалось загрузить новости.</div>`;
+            }
+        }
+
+        async function renderNewsArticle(id) {
+            state.page = "news-article";
+            state.gameContext = false;
+            state.game = null;
+            state.newsArticleId = id;
+            setTheme();
+            setActive("open-home");
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from("news")
+                    .select("title, content, published_at")
+                    .eq("id", id)
+                    .eq("published", true)
+                    .maybeSingle();
+
+                if (error) throw error;
+                if (!data) return renderHome();
+
+                setPage(`
+                    <section class="view">
+                        <button class="back-button" type="button" data-action="open-home">Назад к новостям</button>
+                        <article class="panel">
+                            <span class="news-date">${escapeHtml(formatDate(data.published_at))}</span>
+                            <h2>${escapeHtml(data.title)}</h2>
+                            <p>${escapeHtml(data.content)}</p>
+                        </article>
+                    </section>
+                `);
+            } catch (error) {
+                console.error(error);
+                setPage(`<div class="empty-state">Не удалось загрузить новость.</div>`);
+            }
+        }
+
+        function renderGames() {
+            state.page = "games";
+            state.gameContext = false;
+            state.game = null;
+            setTheme();
+            setActive("open-games");
+
+            setPage(`
+                <section class="view">
+                    ${titleBlock("Игры", "Выберите проект.")}
+                    <div class="game-grid">
+                        <button class="game-tile jester" type="button" data-action="open-game" data-game="jester"><h2>JESTER</h2></button>
+                        <button class="game-tile renovation" type="button" data-action="open-game" data-game="renovation"><h2>RENOVATION: OLD WORLD</h2></button>
+                    </div>
+                </section>
+            `);
+        }
+
+        function renderCooperation() {
+            state.page = "cooperation";
+            state.gameContext = false;
+            state.game = null;
+            setTheme();
+            setActive("open-cooperation");
+            setPage(`<section class="view">${titleBlock("Сотрудничество", "Свяжитесь с командой TIME TO GAME.")}<article class="panel"><p>Добавьте сюда контактные данные команды.</p></article></section>`);
+        }
+
+        async function renderAuth() {
+            state.page = "auth";
+            state.gameContext = false;
+            state.game = null;
+            setTheme();
+            setActive("open-auth");
+
+            if (currentUser) return renderProfile();
+
+            setPage(`
+                <section class="view">
+                    ${titleBlock(authMode === "register" ? "Регистрация" : "Вход", "Создайте аккаунт или войдите.")}
+                    <article class="panel">
+                        <form id="auth-form" class="discussion-form">
+                            ${authMode === "register" ? `<input class="text-input" name="username" maxlength="40" placeholder="Ваше имя" required>` : ""}
+                            <input class="text-input" name="email" type="email" autocomplete="email" placeholder="Электронная почта" required>
+                            <input class="text-input" name="password" type="password" minlength="6" autocomplete="${authMode === "register" ? "new-password" : "current-password"}" placeholder="Пароль" required>
+                            <button class="primary-button" type="submit">${authMode === "register" ? "Создать аккаунт" : "Войти"}</button>
+                        </form>
+                        <button class="back-button" type="button" data-action="toggle-auth-mode">${authMode === "register" ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться"}</button>
+                        <p id="auth-message" class="muted" aria-live="polite"></p>
+                    </article>
+                </section>
+            `);
+        }
+
+        async function renderProfile() {
+            if (!currentUser) return renderAuth();
+
+            state.page = "profile";
+            state.gameContext = false;
+            state.game = null;
+            setTheme();
+            setActive("open-auth");
+
+            try {
+                const { data: profile, error } = await supabaseClient
+                    .from("profiles")
+                    .select("id, username, avatar_url, avatar_zoom, avatar_x, avatar_y, bio")
+                    .eq("id", currentUser.id)
+                    .maybeSingle();
+
+                if (error) throw error;
+
+                const username = profile?.username || currentUser.user_metadata?.username || currentUser.email || "Пользователь";
+                selectedAvatarUrl = profile?.avatar_url || "";
+
+                setPage(`
+                    <section class="view">
+                        ${titleBlock("Ваш профиль", "Настройки аккаунта.")}
+                        <article class="profile-panel">
+                            <div class="profile-avatar-preview">${avatarMarkup(profile?.avatar_url, username)}</div>
+                            <form id="profile-form" class="discussion-form">
+                                <label for="profile-username">Имя</label>
+                                <input class="text-input" id="profile-username" name="username" maxlength="40" value="${escapeHtml(username)}" required>
+                                <label for="profile-bio">О себе</label>
+                                <textarea class="text-area" id="profile-bio" name="bio" maxlength="500">${escapeHtml(profile?.bio || "")}</textarea>
+                                <button class="primary-button" type="submit">Сохранить профиль</button>
+                                <p id="profile-message" class="muted" aria-live="polite"></p>
+                            </form>
+                            <button class="back-button" type="button" data-action="logout">Выйти</button>
+                        </article>
+                    </section>
+                `);
+            } catch (error) {
+                console.error(error);
+                setPage(`<section class="view">${titleBlock("Профиль", "Не удалось загрузить профиль.")}<div class="empty-state">${escapeHtml(error.message)}</div></section>`);
+            }
+        }
+
+        async function renderPublicProfile(userId) {
+            if (!currentUser) {
+                authMode = "register";
+                await renderAuth();
+                return;
+            }
+
+            state.page = "public-profile";
+            state.gameContext = false;
+            state.game = null;
+            state.viewedProfileId = userId;
+            setTheme();
+
+            try {
+                const { data: profile, error } = await supabaseClient
+                    .from("profiles")
+                    .select("id, username, avatar_url, bio")
+                    .eq("id", userId)
+                    .maybeSingle();
+
+                if (error) throw error;
+                if (!profile) {
+                    setPage(`<section class="view">${titleBlock("Профиль", "Пользователь не найден.")}</section>`);
+                    return;
+                }
+
+                setPage(`
+                    <section class="view">
+                        <button class="back-button" type="button" data-action="open-home">Назад</button>
+                        ${titleBlock(profile.username || "Пользователь", "Профиль пользователя")}
+                        <article class="profile-panel">
+                            <div class="profile-avatar-preview">${avatarMarkup(profile.avatar_url, profile.username)}</div>
+                            <h2>О себе</h2>
+                            <p>${escapeHtml(profile.bio || "Описание пока не добавлено.")}</p>
+                            <button class="primary-button" type="button" data-action="start-chat" data-user-id="${escapeHtml(profile.id)}">Написать сообщение</button>
+                        </article>
+                    </section>
+                `);
+            } catch (error) {
+                console.error(error);
+                setPage(`<section class="view">${titleBlock("Профиль", "Не удалось загрузить профиль.")}<div class="empty-state">${escapeHtml(error.message)}</div></section>`);
+            }
+        }
+
+        async function renderDiscussions(expanded = null) {
+            state.page = "discussions";
+            state.gameContext = false;
+            state.game = null;
+            state.expandedGame = expanded;
+            setTheme();
+            setActive("open-discussions");
+
+            if (!currentUser) {
+                setPage(`<section class="view">${titleBlock("Обсуждения", "Войдите, чтобы участвовать в обсуждениях.")}<button class="primary-button" data-action="open-auth">Войти</button></section>`);
+                return;
+            }
+
+            let topics = [];
+            if (expanded) {
+                try {
+                    topics = await fetchTopics(expanded);
+                } catch (error) {
+                    setPage(`<div class="empty-state">Не удалось загрузить темы: ${escapeHtml(error.message)}</div>`);
+                    return;
+                }
+            }
+
+            setPage(`
+                <section class="view">
+                    ${titleBlock("Обсуждения", "Выберите игру.")}
+                    ${["jester", "renovation"].map((game) => `
+                        <section class="game-panel">
+                            <button class="section-button" type="button" data-action="toggle-discussion-game" data-game="${game}">
+                                ${escapeHtml(gameNames[game])}
+                            </button>
+                            ${expanded === game ? topicsMarkup(game, topics, true) : ""}
+                        </section>
+                    `).join("")}
+                </section>
+            `);
+        }
+
+        function topicsMarkup(game, topics, overview) {
             return `
-                <div class="media-upload">
-                    <label for="audio-files">Добавить аудиотреки</label>
-                    <input id="audio-files" type="file" accept="audio/*" multiple>
-                    <label for="audio-url">Или добавить прямую ссылку на трек</label>
-                    <input class="text-input" id="audio-url" type="url" placeholder="Ссылка на MP3, OGG или WAV">
-                    <input class="text-input" id="audio-track-name" type="text" maxlength="100" placeholder="Название трека">
-                    <button class="primary-button" type="button" data-action="add-audio-url">Добавить в плейлист</button>
-                    <span class="muted">Аудиофайлы, выбранные на устройстве, доступны только в текущей сессии.</span>
+                <div class="discussion-tools">
+                    <input class="text-input topic-search" type="search" placeholder="Поиск по темам">
+                    <button class="primary-button" type="button" data-action="show-create-topic" data-game="${game}">Создать тему</button>
                 </div>
-                <div class="audio-player">
-                    <audio id="game-audio" preload="metadata" src="${current ? escapeHtml(current.url) : ""}"></audio>
-                    <strong id="current-track-name">${current ? escapeHtml(current.name) : "Трек не выбран"}</strong>
-                    <div class="track-list">
-                        ${tracks.length
-                            ? tracks.map((track, index) => `
-                                <button class="track-button ${index === state.currentTrackIndex ? "active" : ""}" type="button" data-action="select-track" data-index="${index}">
-                                    <span class="track-number">${String(index + 1).padStart(2, "0")}</span>
-                                    <span>${escapeHtml(track.name)}</span>
-                                </button>
-                            `).join("")
-                            : `<div class="empty-state">Добавьте аудиофайлы или прямые ссылки, чтобы создать плейлист.</div>`}
-                    </div>
-                    <div class="audio-controls">
-                        <button type="button" data-action="toggle-audio">▶</button>
-                        <input class="seek-slider" id="audio-seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка трека">
-                        <span class="audio-time" id="audio-time">0:00 / 0:00</span>
-                        <button type="button" data-action="audio-mute" aria-label="Выключить или включить звук">🔊</button>
-                        <input class="volume-slider" id="audio-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Громкость">
-                    </div>
+                <form class="discussion-form" data-form-game="${game}" data-overview="${overview}" hidden>
+                    <input class="text-input" name="title" maxlength="100" placeholder="Название темы" required>
+                    <textarea class="text-area" name="message" maxlength="3000" placeholder="Первое сообщение" required></textarea>
+                    <button class="primary-button" type="submit">Опубликовать</button>
+                </form>
+                <div class="topic-list">
+                    ${topics.length ? topics.map((topic) => `
+                        <button class="topic-card" type="button" data-action="open-topic" data-id="${escapeHtml(topic.id)}" data-game="${game}" data-overview="${overview}">
+                            <span class="muted">Автор: ${escapeHtml(topic.author)} · ${escapeHtml(formatDate(topic.created_at))}</span>
+                            <h2>${escapeHtml(topic.title)}</h2>
+                            <p>Комментариев: ${topic.messages.length}</p>
+                        </button>
+                    `).join("") : `<div class="empty-state">Тем пока нет.</div>`}
                 </div>
             `;
         }
 
-        function refreshGameChapter() {
-            if (state.page === "game-chapter") {
-                renderGameChapter(state.game, state.category);
+        async function renderGameDiscussions(game) {
+            if (!currentUser) return renderDiscussions();
+            state.page = "game-discussions";
+            state.game = game;
+            state.gameContext = true;
+            state.discussionScope = game;
+            setTheme();
+
+            try {
+                const topics = await fetchTopics(game);
+                setPage(`<section class="view"><button class="back-button" type="button" data-action="back-game" data-game="${game}">Назад к игре</button>${titleBlock(`Обсуждение ${gameNames[game]}`, "")}${topicsMarkup(game, topics, false)}</section>`);
+            } catch (error) {
+                setPage(`<div class="empty-state">Не удалось загрузить темы: ${escapeHtml(error.message)}</div>`);
             }
         }
 
-        function updateVideoUI() {
-            const video = document.getElementById("game-video");
-            if (!video) return;
+        async function renderTopic(id, game, overview) {
+            if (!currentUser) return renderDiscussions();
+            state.page = "topic";
+            state.game = game;
+            state.gameContext = true;
+            state.topicId = id;
+            state.discussionScope = game;
+            state.topicFromOverview = overview;
+            setTheme();
 
-            const time = document.getElementById("video-time");
-            const seek = document.getElementById("video-seek");
-            const play = document.querySelector('[data-action="toggle-video"]');
-            const mute = document.querySelector('[data-action="video-mute"]');
+            try {
+                const topic = await fetchTopic(id, game);
+                if (!topic) return renderGameDiscussions(game);
 
-            if (time) time.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
-            if (seek && Number.isFinite(video.duration) && video.duration > 0) {
-                seek.value = String(Math.round(video.currentTime / video.duration * 1000));
+                setPage(`
+                    <section class="view">
+                        <button class="back-button" type="button" data-action="back-discussion-list" data-game="${game}" data-overview="${overview}">Назад к темам</button>
+                        ${titleBlock(topic.title, `Автор: ${topic.author}`)}
+                        <article class="panel">
+                            <div class="messages">${topic.messages.length ? topic.messages.map(commentMarkup).join("") : `<p class="muted">Комментариев пока нет.</p>`}</div>
+                            <form id="reply-form" class="discussion-form">
+                                <textarea class="text-area" name="message" maxlength="3000" placeholder="Комментарий" required></textarea>
+                                <button class="primary-button" type="submit">Отправить</button>
+                            </form>
+                        </article>
+                    </section>
+                `);
+            } catch (error) {
+                setPage(`<div class="empty-state">Не удалось загрузить обсуждение: ${escapeHtml(error.message)}</div>`);
             }
-            if (play) play.textContent = video.paused ? "▶" : "Ⅱ";
-            if (mute) mute.textContent = video.muted || video.volume === 0 ? "🔇" : "🔊";
         }
 
-        function updateAudioUI() {
-            const audio = document.getElementById("game-audio");
-            if (!audio) return;
-
-            const time = document.getElementById("audio-time");
-            const seek = document.getElementById("audio-seek");
-            const play = document.querySelector('[data-action="toggle-audio"]');
-            const mute = document.querySelector('[data-action="audio-mute"]');
-
-            if (time) time.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
-            if (seek && Number.isFinite(audio.duration) && audio.duration > 0) {
-                seek.value = String(Math.round(audio.currentTime / audio.duration * 1000));
+        async function renderChats(selectedThreadId = null) {
+            if (!currentUser) {
+                authMode = "register";
+                await renderAuth();
+                return;
             }
-            if (play) play.textContent = audio.paused ? "▶" : "Ⅱ";
-            if (mute) mute.textContent = audio.muted || audio.volume === 0 ? "🔇" : "🔊";
+
+            state.page = "chats";
+            state.gameContext = false;
+            state.game = null;
+            state.currentThreadId = selectedThreadId;
+            setTheme();
+            setActive("open-chats");
+
+            try {
+                const { data: threads, error } = await supabaseClient
+                    .from("dm_threads")
+                    .select("id, user_low, user_high, created_at")
+                    .or(`user_low.eq.${currentUser.id},user_high.eq.${currentUser.id}`)
+                    .order("created_at", { ascending: false });
+
+                if (error) throw error;
+
+                const otherIds = (threads || []).map((thread) =>
+                    thread.user_low === currentUser.id ? thread.user_high : thread.user_low
+                );
+
+                const profileMap = otherIds.length
+                    ? await getProfiles(otherIds)
+                    : new Map();
+
+                setPage(`
+                    <section class="view">
+                        ${titleBlock("Личные сообщения", "Ваши личные чаты и сообщения администрации.")}
+                        <div class="chat-layout">
+                            <aside class="chat-panel">
+                                <h2>Начать чат</h2>
+                                <form id="new-chat-form" class="discussion-form">
+                                    <input class="text-input" name="username" placeholder="Имя пользователя" required>
+                                    <button class="primary-button" type="submit">Открыть чат</button>
+                                    <p id="new-chat-message" class="muted" aria-live="polite"></p>
+                                </form>
+                                <h2>Чаты</h2>
+                                <div class="chat-list">
+                                    ${(threads || []).length
+                                        ? threads.map((thread) => {
+                                            const otherId = thread.user_low === currentUser.id ? thread.user_high : thread.user_low;
+                                            const profile = profileMap.get(otherId);
+                                            return `
+                                                <button class="chat-list-button ${thread.id === selectedThreadId ? "active" : ""}"
+                                                    type="button" data-action="open-chat" data-thread-id="${escapeHtml(thread.id)}">
+                                                    ${escapeHtml(profile?.username || "Пользователь")}
+                                                </button>
+                                            `;
+                                        }).join("")
+                                        : `<p class="muted">Чатов пока нет.</p>`}
+                                </div>
+                            </aside>
+                            <section class="chat-panel">
+                                ${selectedThreadId
+                                    ? `<p>Выберите чат, чтобы открыть переписку.</p>`
+                                    : `<p class="muted">Выберите существующий чат или начните новый.</p>`}
+                            </section>
+                        </div>
+                    </section>
+                `);
+
+                if (selectedThreadId) await renderChat(selectedThreadId, true);
+            } catch (error) {
+                console.error(error);
+                setPage(`<section class="view">${titleBlock("Личные сообщения", "")}<div class="empty-state">${escapeHtml(error.message)}</div></section>`);
+            }
         }
 
-        function selectTrack(index, autoplay = true) {
-            if (!state.audioTracks[index]) return;
-            state.currentTrackIndex = index;
-
-            const audio = document.getElementById("game-audio");
-            if (audio) {
-                audio.src = state.audioTracks[index].url;
-                audio.load();
-                if (autoplay) audio.play().catch(() => {});
+        async function renderChat(threadId, withinChatsView = false) {
+            if (!currentUser) {
+                authMode = "register";
+                await renderAuth();
+                return;
             }
 
-            document.querySelectorAll(".track-button").forEach((button, buttonIndex) => {
-                button.classList.toggle("active", buttonIndex === index);
+            try {
+                const { data: thread, error: threadError } = await supabaseClient
+                    .from("dm_threads")
+                    .select("id, user_low, user_high")
+                    .eq("id", threadId)
+                    .maybeSingle();
+
+                if (threadError) throw threadError;
+                if (!thread) throw new Error("Чат не найден или недоступен.");
+
+                const otherId = thread.user_low === currentUser.id ? thread.user_high : thread.user_low;
+                const profiles = await getProfiles([otherId]);
+                const otherUser = profiles.get(otherId);
+                const { data: messages, error: messagesError } = await supabaseClient
+                    .from("dm_messages")
+                    .select("id, sender_id, body, is_report, created_at")
+                    .eq("thread_id", threadId)
+                    .order("created_at", { ascending: true });
+
+                if (messagesError) throw messagesError;
+
+                state.currentThreadId = threadId;
+
+                const chatPanel = app.querySelector(".chat-layout > .chat-panel");
+                const markup = `
+                    <h2>${escapeHtml(otherUser?.username || "Пользователь")}</h2>
+                    <div class="chat-messages" id="chat-messages">
+                        ${(messages || []).length
+                            ? messages.map((message) => `
+                                <div class="chat-message ${message.sender_id === currentUser.id ? "mine" : ""} ${message.is_report ? "report" : ""}">
+                                    ${escapeHtml(message.body)}
+                                    <small>${escapeHtml(formatDate(message.created_at))}</small>
+                                </div>
+                            `).join("")
+                            : `<p class="muted">Сообщений пока нет.</p>`}
+                    </div>
+                    <form class="discussion-form" id="dm-form" data-thread-id="${escapeHtml(threadId)}">
+                        <textarea class="text-area" name="body" maxlength="3000" placeholder="Напишите сообщение" required></textarea>
+                        <button class="primary-button" type="submit">Отправить</button>
+                    </form>
+                `;
+
+                if (withinChatsView && chatPanel) {
+                    chatPanel.innerHTML = markup;
+                } else {
+                    state.page = "chat";
+                    state.gameContext = false;
+                    state.game = null;
+                    setTheme();
+                    setActive("open-chats");
+                    setPage(`<section class="view">${titleBlock("Личный чат", "")}<button class="back-button" type="button" data-action="open-chats">К списку чатов</button><section class="chat-panel">${markup}</section></section>`);
+                }
+
+                const messageBox = document.getElementById("chat-messages");
+                if (messageBox) messageBox.scrollTop = messageBox.scrollHeight;
+                startChatRealtime(threadId);
+            } catch (error) {
+                console.error(error);
+                alert(error.message || "Не удалось загрузить чат.");
+            }
+        }
+
+        function startChatRealtime(threadId) {
+            if (chatRealtimeChannel) supabaseClient.removeChannel(chatRealtimeChannel);
+            if (!supabaseClient) return;
+
+            chatRealtimeChannel = supabaseClient
+                .channel(`dm-thread-${threadId}`)
+                .on("postgres_changes", {
+                    event: "INSERT",
+                    schema: "public",
+                    table: "dm_messages",
+                    filter: `thread_id=eq.${threadId}`
+                }, () => {
+                    if (state.page === "chat") renderChat(threadId);
+                    else if (state.page === "chats") renderChat(threadId, true);
+                })
+                .subscribe();
+        }
+
+        async function openDirectChat(otherUserId) {
+            if (!currentUser) {
+                authMode = "register";
+                await renderAuth();
+                return;
+            }
+
+            const { data, error } = await supabaseClient.rpc("get_or_create_dm", {
+                p_other_user_id: otherUserId
             });
 
-            const name = document.getElementById("current-track-name");
-            if (name) name.textContent = state.audioTracks[index].name;
+            if (error) throw error;
+            await renderChats(data);
         }
 
-        function openReport() {
-            reportModal.hidden = false;
-            document.getElementById("report-message").focus();
+        function renderCooperation() {
+            state.page = "cooperation";
+            state.gameContext = false;
+            state.game = null;
+            setTheme();
+            setActive("open-cooperation");
+            setPage(`<section class="view">${titleBlock("Сотрудничество", "Свяжитесь с командой TIME TO GAME.")}<article class="panel"><p>Добавьте сюда контактные данные команды.</p></article></section>`);
         }
 
-        function closeReport() {
-            reportModal.hidden = true;
+        function updateAvatarPreview() {
+            const preview = document.getElementById("avatar-preview");
+            const username = document.getElementById("profile-username")?.value || "Пользователь";
+            if (preview) preview.innerHTML = avatarMarkup(selectedAvatarUrl, username);
         }
 
-        function setTeaserFromUrl() {
-            const input = document.getElementById("teaser-url");
-            const rawUrl = input?.value.trim();
-
-            if (!rawUrl) {
-                alert("Вставьте ссылку на видео.");
-                return;
-            }
-
-            let url;
+        async function uploadAvatar(file) {
+            if (!file || !file.type.startsWith("image/")) throw new Error("Выберите изображение.");
+            const url = URL.createObjectURL(file);
             try {
-                url = new URL(rawUrl);
-            } catch {
-                alert("Введите корректную ссылку.");
-                return;
+                const image = new Image();
+                image.src = url;
+                await image.decode();
+                const scale = Math.min(1, 512 / Math.max(image.width, image.height));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(image.width * scale));
+                canvas.height = Math.max(1, Math.round(image.height * scale));
+                canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+                return canvas.toDataURL("image/jpeg", .78);
+            } finally {
+                URL.revokeObjectURL(url);
             }
-
-            if (!["http:", "https:"].includes(url.protocol)) {
-                alert("Ссылка должна начинаться с http:// или https://.");
-                return;
-            }
-
-            const host = url.hostname.replace(/^www\./, "").toLowerCase();
-            let embedUrl = "";
-
-            if (host === "youtu.be") {
-                const id = url.pathname.slice(1);
-                if (id) embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?controls=1&rel=0`;
-            } else if (host === "youtube.com" || host.endsWith(".youtube.com")) {
-                const id = url.searchParams.get("v") || url.pathname.match(/\/embed\/([^/]+)/)?.[1];
-                if (id) embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?controls=1&rel=0`;
-            } else if (host === "vimeo.com") {
-                const id = url.pathname.split("/").filter(Boolean)[0];
-                if (id && /^\d+$/.test(id)) embedUrl = `https://player.vimeo.com/video/${id}`;
-            } else if (host === "player.vimeo.com") {
-                embedUrl = url.href;
-            }
-
-            if (teaserFileUrl) {
-                URL.revokeObjectURL(teaserFileUrl);
-                teaserFileUrl = null;
-            }
-
-            state.teaserSource = embedUrl || url.href;
-            state.teaserIsEmbed = Boolean(embedUrl);
-            renderGameOverview(state.game);
         }
 
-        async function handleClick(event) {
-            const profileButton = event.target.closest("[data-profile-user]");
-            if (profileButton) {
-                event.preventDefault();
-                await renderPublicProfile(profileButton.dataset.profileUser);
-                return;
-            }
+        function startPresence() {
+            if (!currentUser || !supabaseClient) return;
+            if (presenceChannel) supabaseClient.removeChannel(presenceChannel);
 
-            const presetButton = event.target.closest("[data-avatar-index]");
-            if (presetButton) {
-                const index = Number(presetButton.dataset.avatarIndex);
-                if (!avatarPresets[index]) return;
-                selectedAvatarUrl = avatarPresets[index].url;
-                document.querySelectorAll(".avatar-choice").forEach((button, buttonIndex) => {
-                    button.classList.toggle("selected", buttonIndex === index);
+            presenceChannel = supabaseClient
+                .channel("time-to-game-presence", { config: { presence: { key: currentUser.id } } })
+                .on("presence", { event: "sync" }, () => {
+                    const presence = presenceChannel.presenceState();
+                    onlineUserIds = new Set(Object.values(presence).flat().map((item) => item.user_id).filter(Boolean));
+                })
+                .subscribe(async (status) => {
+                    if (status === "SUBSCRIBED") {
+                        await presenceChannel.track({ user_id: currentUser.id, online_at: new Date().toISOString() });
+                    }
                 });
-                updateAvatarPreview();
-                return;
-            }
+        }
 
-            const acceptButton = event.target.closest("[data-accept]");
-            const rejectButton = event.target.closest("[data-reject]");
+        function startRealtime() {
+            if (!supabaseClient) return;
+            if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
 
-            if (acceptButton || rejectButton) {
-                const { error } = await supabaseClient.rpc("respond_friend_request", {
-                    p_request_id: acceptButton ? acceptButton.dataset.accept : rejectButton.dataset.reject,
-                    p_accept: Boolean(acceptButton)
-                });
-                if (error) alert(error.message);
-                else await renderProfile();
-                return;
-            }
-
-            const button = event.target.closest("[data-action]");
-            if (!button) return;
-            const action = button.dataset.action;
-
-            if (action === "open-report") {
-                event.preventDefault();
-                openReport();
-                return;
-            }
-
-            if (action === "close-report") {
-                event.preventDefault();
-                closeReport();
-                return;
-            }
-
-            if (action === "toggle-video") {
-                event.preventDefault();
-                if (state.teaserIsEmbed) return;
-                const video = document.getElementById("game-video");
-                if (!video || !video.src) {
-                    alert("Сначала добавьте видеофайл или ссылку.");
-                    return;
-                }
-                if (video.paused) await video.play().catch(() => {});
-                else video.pause();
-                updateVideoUI();
-                return;
-            }
-
-            if (action === "video-fullscreen") {
-                event.preventDefault();
-                const video = document.getElementById("game-video");
-                const embed = document.querySelector(".teaser-embed");
-                const target = state.teaserIsEmbed ? embed : video;
-
-                if (target?.requestFullscreen) await target.requestFullscreen().catch(() => {});
-                else if (video?.webkitEnterFullscreen) video.webkitEnterFullscreen();
-                return;
-            }
-
-            if (action === "video-collapse") {
-                event.preventDefault();
-                if (state.teaserIsEmbed) {
-                    state.teaserSource = "";
-                    state.teaserIsEmbed = false;
-                    renderGameOverview(state.game);
-                    return;
-                }
-                const video = document.getElementById("game-video");
-                if (video) {
-                    video.pause();
-                    video.currentTime = 0;
-                    updateVideoUI();
-                }
-                return;
-            }
-
-            if (action === "video-mute") {
-                event.preventDefault();
-                const video = document.getElementById("game-video");
-                if (!video) return;
-                video.muted = !video.muted;
-                const volume = document.getElementById("video-volume");
-                if (volume && !video.muted && video.volume === 0) {
-                    video.volume = 1;
-                    volume.value = "1";
-                }
-                updateVideoUI();
-                return;
-            }
-
-            if (action === "toggle-audio") {
-                event.preventDefault();
-                const audio = document.getElementById("game-audio");
-                if (!audio || !state.audioTracks.length) {
-                    alert("Сначала добавьте трек в плейлист.");
-                    return;
-                }
-                if (audio.paused) await audio.play().catch(() => {});
-                else audio.pause();
-                updateAudioUI();
-                return;
-            }
-
-            if (action === "audio-mute") {
-                event.preventDefault();
-                const audio = document.getElementById("game-audio");
-                if (!audio) return;
-                audio.muted = !audio.muted;
-                const volume = document.getElementById("audio-volume");
-                if (volume && !audio.muted && audio.volume === 0) {
-                    audio.volume = 1;
-                    volume.value = "1";
-                }
-                updateAudioUI();
-                return;
-            }
-
-            if (action === "select-track") {
-                event.preventDefault();
-                selectTrack(Number(button.dataset.index));
-                return;
-            }
-
-            if (action === "add-audio-url") {
-                event.preventDefault();
-                const urlInput = document.getElementById("audio-url");
-                const nameInput = document.getElementById("audio-track-name");
-                const rawUrl = urlInput?.value.trim();
-
-                if (!rawUrl) {
-                    alert("Вставьте прямую ссылку на аудиофайл.");
-                    return;
-                }
-
-                try {
-                    const url = new URL(rawUrl);
-                    if (!["http:", "https:"].includes(url.protocol)) throw new Error("Неверная ссылка.");
-
-                    state.audioTracks.push({
-                        name: nameInput?.value.trim() || `Трек ${state.audioTracks.length + 1}`,
-                        url: url.href
-                    });
-
-                    refreshGameChapter();
-                    selectTrack(state.audioTracks.length - 1, false);
-                } catch {
-                    alert("Введите корректную ссылку на аудиофайл.");
-                }
-                return;
-            }
-
-            event.preventDefault();
-
-            if (action === "toggle-theme") {
-                if (state.gameContext) return;
-                const next = localStorage.getItem(homeThemeKey) === "dark" ? "light" : "dark";
-                localStorage.setItem(homeThemeKey, next);
-                setTheme();
-            } else if (action === "open-home") await renderHome();
-            else if (action === "open-games") renderGames();
-            else if (action === "open-discussions") await renderDiscussions();
-            else if (action === "open-cooperation") renderCooperation();
-            else if (action === "open-auth") {
-                if (currentUser) await renderProfile();
-                else {
-                    authMode = "register";
-                    await renderAuth();
-                }
-            } else if (action === "toggle-auth-mode") {
-                authMode = authMode === "register" ? "login" : "register";
-                await renderAuth();
-            } else if (action === "logout") {
-                const { error } = await supabaseClient.auth.signOut();
-                if (error) alert(error.message);
-                else location.reload();
-            } else if (action === "open-news-article") await renderNewsArticle(button.dataset.id);
-            else if (action === "open-game") renderGameOverview(button.dataset.game);
-            else if (action === "open-game-chapter") renderGameChapter(button.dataset.game, button.dataset.category);
-            else if (action === "back-game-overview") renderGameOverview(button.dataset.game);
-            else if (action === "open-game-discussion") await renderGameDiscussions(button.dataset.game);
-            else if (action === "back-game") renderGameOverview(button.dataset.game);
-            else if (action === "set-teaser-url") setTeaserFromUrl();
-            else if (action === "toggle-about") {
-                const content = document.getElementById("game-about-content");
-                if (content) {
-                    const expanded = content.classList.toggle("expanded");
-                    button.setAttribute("aria-expanded", String(expanded));
-                    button.querySelector(".accordion-arrow").textContent = expanded ? "▲" : "▼";
-                }
-            } else if (action === "select-jester-category") {
-                state.jesterCategory = button.dataset.category;
-                renderGameChapter("jester", state.jesterChapter);
-            } else if (action === "open-topic") {
-                await renderTopic(button.dataset.id, button.dataset.game, button.dataset.overview === "true");
-            } else if (action === "back-discussion-list") {
-                if (button.dataset.overview === "true") await renderDiscussions(button.dataset.game);
-                else await renderGameDiscussions(button.dataset.game);
-            } else if (action === "show-create-topic") {
-                const form = button.closest(".discussion-game-panel, .view")
-                    ?.querySelector(`[data-form-game="${button.dataset.game}"]`);
-                if (form) form.hidden = !form.hidden;
-            } else if (action === "toggle-discussion-game") {
-                const game = button.dataset.game;
-                await renderDiscussions(state.expandedGame === game ? null : game);
-            }
+            realtimeChannel = supabaseClient
+                .channel("time-to-game-updates")
+                .on("postgres_changes", { event: "INSERT", schema: "public", table: "topics" }, () => {
+                    if (state.page === "discussions" && state.expandedGame) renderDiscussions(state.expandedGame);
+                })
+                .on("postgres_changes", { event: "INSERT", schema: "public", table: "comments" }, () => {
+                    if (state.page === "topic" && state.topicId) renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
+                })
+                .on("postgres_changes", { event: "*", schema: "public", table: "news" }, () => {
+                    if (state.page === "home") updateNewsListInPlace();
+                })
+                .subscribe();
         }
 
         document.addEventListener("click", (event) => {
-            const addHistory = shouldAddHistoryEntry(event);
+            const profileButton = event.target.closest("[data-profile-user]");
+            if (profileButton) {
+                event.preventDefault();
+                if (!currentUser) {
+                    authMode = "register";
+                    renderAuth();
+                    return;
+                }
+                const addHistory = true;
+                if (addHistory) history.pushState({ ttg: true, route: null }, "", location.href);
+                renderPublicProfile(profileButton.dataset.profileUser)
+                    .then(() => history.replaceState({ ttg: true, route: captureRoute() }, "", location.href))
+                    .catch((error) => alert(error.message));
+                return;
+            }
 
+            const actionButton = event.target.closest("[data-action]");
+            if (!actionButton) return;
+
+            const action = actionButton.dataset.action;
+            if (action === "open-report" && !currentUser) {
+                event.preventDefault();
+                alert("Войдите в аккаунт, чтобы отправить жалобу.");
+                authMode = "register";
+                renderAuth();
+                return;
+            }
+
+            const addHistory = shouldAddHistoryEntry(event);
             if (addHistory) history.pushState({ ttg: true, route: null }, "", location.href);
 
             handleClick(event)
@@ -2426,23 +2218,35 @@
             }
         });
 
+        document.addEventListener("click", async (event) => {
+            const button = event.target.closest("[data-action]");
+            if (!button) return;
+
+            if (button.dataset.action === "start-chat") {
+                event.preventDefault();
+                try {
+                    await openDirectChat(button.dataset.userId);
+                } catch (error) {
+                    alert(error.message || "Не удалось открыть чат.");
+                }
+            }
+        });
+
         document.addEventListener("change", async (event) => {
             const target = event.target;
 
             if (target.id === "avatar-file") {
                 try {
                     selectedAvatarUrl = await uploadAvatar(target.files[0]);
-                    document.querySelectorAll(".avatar-choice").forEach((button) => button.classList.remove("selected"));
                     updateAvatarPreview();
                 } catch (error) {
-                    alert(error.message || "Не удалось обработать изображение.");
+                    alert(error.message || "Не удалось загрузить аватар.");
                 }
             }
 
             if (target.id === "teaser-file") {
                 const file = target.files?.[0];
                 if (!file) return;
-
                 if (teaserFileUrl) URL.revokeObjectURL(teaserFileUrl);
                 teaserFileUrl = URL.createObjectURL(file);
                 state.teaserSource = teaserFileUrl;
@@ -2458,50 +2262,33 @@
             }
 
             if (target.id === "audio-files") {
-                const files = Array.from(target.files || []);
-                if (!files.length) return;
-
-                const firstTrackIndex = state.audioTracks.length;
-                for (const file of files) {
+                const first = state.audioTracks.length;
+                for (const file of Array.from(target.files || [])) {
                     const url = URL.createObjectURL(file);
                     audioFileUrls.push(url);
-                    state.audioTracks.push({
-                        name: file.name.replace(/\.[^.]+$/, ""),
-                        url
-                    });
+                    state.audioTracks.push({ name: file.name.replace(/\.[^.]+$/, ""), url });
                 }
-
-                state.currentTrackIndex = firstTrackIndex;
                 refreshGameChapter();
-                selectTrack(firstTrackIndex, false);
-            }
-
-            if (["avatar-zoom", "avatar-x", "avatar-y"].includes(target.id)) {
-                updateAvatarPreview();
+                if (state.audioTracks.length > first) selectTrack(first, false);
             }
         });
 
         document.addEventListener("input", (event) => {
             const target = event.target;
 
-            if (["avatar-zoom", "avatar-x", "avatar-y", "profile-username"].includes(target.id)) {
-                updateAvatarPreview();
-            }
+            if (target.id === "profile-username") updateAvatarPreview();
 
             if (target.matches(".topic-search")) {
                 const query = target.value.trim().toLowerCase();
-                const container = target.closest(".discussion-game-panel") || document.querySelector(".view");
-                container?.querySelectorAll(".topic-card").forEach((card) => {
-                    const title = card.querySelector("h2")?.textContent.toLowerCase() || "";
-                    card.hidden = !title.includes(query);
+                const scope = target.closest(".game-panel") || document;
+                scope.querySelectorAll(".topic-card").forEach((card) => {
+                    card.hidden = !card.querySelector("h2")?.textContent.toLowerCase().includes(query);
                 });
             }
 
             if (target.id === "video-seek") {
                 const video = document.getElementById("game-video");
-                if (video && Number.isFinite(video.duration) && video.duration > 0) {
-                    video.currentTime = Number(target.value) / 1000 * video.duration;
-                }
+                if (video && Number.isFinite(video.duration)) video.currentTime = Number(target.value) / 1000 * video.duration;
             }
 
             if (target.id === "video-volume") {
@@ -2515,9 +2302,7 @@
 
             if (target.id === "audio-seek") {
                 const audio = document.getElementById("game-audio");
-                if (audio && Number.isFinite(audio.duration) && audio.duration > 0) {
-                    audio.currentTime = Number(target.value) / 1000 * audio.duration;
-                }
+                if (audio && Number.isFinite(audio.duration)) audio.currentTime = Number(target.value) / 1000 * audio.duration;
             }
 
             if (target.id === "audio-volume") {
@@ -2541,9 +2326,9 @@
         }, true);
 
         document.addEventListener("ended", (event) => {
-            if (event.target.id !== "game-audio" || !state.audioTracks.length) return;
-            const nextIndex = state.currentTrackIndex + 1;
-            if (nextIndex < state.audioTracks.length) selectTrack(nextIndex, true);
+            if (event.target.id !== "game-audio") return;
+            const next = state.currentTrackIndex + 1;
+            if (next < state.audioTracks.length) selectTrack(next, true);
         }, true);
 
         document.addEventListener("submit", async (event) => {
@@ -2551,21 +2336,82 @@
 
             if (form.id === "report-form") {
                 event.preventDefault();
-                const message = String(new FormData(form).get("message") || "").trim();
 
-                if (!message) {
-                    form.reportValidity();
+                if (!currentUser) {
+                    alert("Войдите в аккаунт, чтобы отправить жалобу.");
+                    closeReport();
+                    authMode = "register";
+                    await renderAuth();
                     return;
                 }
 
-                const subject = encodeURIComponent("Жалоба с сайта TIME TO GAME");
-                const body = encodeURIComponent(
-                    `${message}\n\nСтраница: ${location.href}\nВремя: ${new Date().toLocaleString("ru-RU")}`
-                );
+                const body = String(new FormData(form).get("message") || "").trim();
+                try {
+                    const { data: threadId, error } = await supabaseClient.rpc("send_site_report", {
+                        p_body: `${body}\n\nСтраница: ${location.href}`
+                    });
 
-                window.location.href = `mailto:totmoon69@gmail.com?subject=${subject}&body=${body}`;
-                reportModal.hidden = true;
-                form.reset();
+                    if (error) throw error;
+                    closeReport();
+                    form.reset();
+                    await renderChat(threadId);
+                } catch (error) {
+                    console.error(error);
+                    alert(error.message || "Не удалось отправить жалобу.");
+                }
+                return;
+            }
+
+            if (form.id === "new-chat-form") {
+                event.preventDefault();
+                if (!currentUser) return renderAuth();
+
+                const username = String(new FormData(form).get("username") || "").trim();
+                const message = document.getElementById("new-chat-message");
+
+                try {
+                    const { data: targetProfile, error: profileError } = await supabaseClient
+                        .from("profiles")
+                        .select("id, username")
+                        .ilike("username", username)
+                        .maybeSingle();
+
+                    if (profileError) throw profileError;
+                    if (!targetProfile) throw new Error("Пользователь не найден.");
+                    if (targetProfile.id === currentUser.id) throw new Error("Нельзя открыть чат с самим собой.");
+
+                    const { data: threadId, error } = await supabaseClient.rpc("get_or_create_dm", {
+                        p_other_user_id: targetProfile.id
+                    });
+
+                    if (error) throw error;
+                    await renderChats(threadId);
+                } catch (error) {
+                    if (message) message.textContent = error.message || "Не удалось открыть чат.";
+                }
+                return;
+            }
+
+            if (form.id === "dm-form") {
+                event.preventDefault();
+                if (!currentUser) return renderAuth();
+
+                const values = new FormData(form);
+                const body = String(values.get("body") || "").trim();
+                if (!body) return;
+
+                try {
+                    const { error } = await supabaseClient.rpc("send_dm_message", {
+                        p_thread_id: form.dataset.threadId,
+                        p_body: body
+                    });
+
+                    if (error) throw error;
+                    form.reset();
+                    await renderChat(form.dataset.threadId, state.page === "chats");
+                } catch (error) {
+                    alert(error.message || "Не удалось отправить сообщение.");
+                }
                 return;
             }
 
@@ -2593,14 +2439,13 @@
 
                         if (error) throw error;
                         if (data.session) location.reload();
-                        else if (message) message.textContent = "Регистрация прошла успешно. Проверьте почту, подтвердите адрес и затем войдите.";
+                        else if (message) message.textContent = "Регистрация прошла успешно. Проверьте почту и подтвердите адрес.";
                     } else {
                         const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
                         if (error) throw error;
                         location.reload();
                     }
                 } catch (error) {
-                    console.error(error);
                     if (message) message.textContent = error.message || "Не удалось выполнить действие.";
                 }
                 return;
@@ -2608,7 +2453,6 @@
 
             if (form.id === "profile-form") {
                 event.preventDefault();
-
                 const values = new FormData(form);
                 const message = document.getElementById("profile-message");
 
@@ -2617,60 +2461,26 @@
                         .from("profiles")
                         .update({
                             username: String(values.get("username") || "").trim(),
-                            bio: String(values.get("bio") || "").trim(),
-                            avatar_url: selectedAvatarUrl || null,
-                            avatar_zoom: avatarZoom,
-                            avatar_x: avatarX,
-                            avatar_y: avatarY
+                            bio: String(values.get("bio") || "").trim()
                         })
                         .eq("id", currentUser.id);
 
                     if (error) throw error;
                     if (message) message.textContent = "Профиль сохранён.";
                 } catch (error) {
-                    console.error(error);
                     if (message) message.textContent = error.message || "Не удалось сохранить профиль.";
-                }
-                return;
-            }
-
-            if (form.id === "friend-form") {
-                event.preventDefault();
-
-                const values = new FormData(form);
-                const message = document.getElementById("friend-message");
-
-                try {
-                    const { error } = await supabaseClient.rpc("send_friend_request", {
-                        p_username: String(values.get("username") || "").trim()
-                    });
-
-                    if (error) throw error;
-                    form.reset();
-                    if (message) message.textContent = "Заявка отправлена.";
-                } catch (error) {
-                    if (message) message.textContent = error.message || "Не удалось отправить заявку.";
                 }
                 return;
             }
 
             if (form.matches(".discussion-form[data-form-game]")) {
                 event.preventDefault();
-
-                if (!currentUser) {
-                    await renderAuth();
-                    return;
-                }
+                if (!currentUser) return renderAuth();
 
                 const values = new FormData(form);
                 const game = form.dataset.formGame;
                 const title = String(values.get("title") || "").trim();
                 const message = String(values.get("message") || "").trim();
-
-                if (!title || !message) {
-                    form.reportValidity();
-                    return;
-                }
 
                 try {
                     const { data: topic, error } = await supabaseClient
@@ -2683,28 +2493,19 @@
 
                     const { error: commentError } = await supabaseClient
                         .from("comments")
-                        .insert({
-                            topic_id: topic.id,
-                            body: message,
-                            user_id: currentUser.id
-                        });
+                        .insert({ topic_id: topic.id, body: message, user_id: currentUser.id });
 
                     if (commentError) throw commentError;
                     await renderTopic(topic.id, game, form.dataset.overview === "true");
                 } catch (error) {
-                    console.error(error);
-                    alert(error.message || "Не удалось создать тему. Проверьте правила доступа Supabase для таблиц topics и comments.");
+                    alert(error.message || "Не удалось создать тему.");
                 }
                 return;
             }
 
             if (form.id === "reply-form") {
                 event.preventDefault();
-
-                if (!currentUser) {
-                    await renderAuth();
-                    return;
-                }
+                if (!currentUser) return renderAuth();
 
                 try {
                     const { error } = await supabaseClient
@@ -2716,31 +2517,23 @@
                         });
 
                     if (error) throw error;
-                    await updateOpenTopicComments(state.topicId);
-                    form.reset();
+                    await renderTopic(state.topicId, state.discussionScope, state.topicFromOverview);
                 } catch (error) {
-                    console.error(error);
                     alert(error.message || "Не удалось отправить комментарий.");
                 }
             }
         });
 
         function openReport() {
+            if (!currentUser) {
+                alert("Войдите в аккаунт, чтобы отправлять жалобы.");
+                authMode = "register";
+                renderAuth();
+                return;
+            }
             reportModal.hidden = false;
             document.getElementById("report-message").focus();
         }
-
-        scrollTopButton.addEventListener("click", () => {
-            siteHeader.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-
-        function updateScrollTopButton() {
-            const headerHidden = siteHeader.getBoundingClientRect().bottom <= 0;
-            scrollTopButton.classList.toggle("visible", headerHidden);
-        }
-
-        window.addEventListener("scroll", updateScrollTopButton, { passive: true });
-        window.addEventListener("resize", updateScrollTopButton);
 
         reportModal.addEventListener("click", (event) => {
             if (event.target === reportModal) reportModal.hidden = true;
@@ -2749,6 +2542,17 @@
         document.addEventListener("keydown", (event) => {
             if (event.key === "Escape" && !reportModal.hidden) reportModal.hidden = true;
         });
+
+        scrollTopButton.addEventListener("click", () => {
+            siteHeader.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        function updateScrollTopButton() {
+            scrollTopButton.classList.toggle("visible", siteHeader.getBoundingClientRect().bottom <= 0);
+        }
+
+        window.addEventListener("scroll", updateScrollTopButton, { passive: true });
+        window.addEventListener("resize", updateScrollTopButton);
 
         async function initialize() {
             resizeCanvases();
@@ -2759,8 +2563,6 @@
 
             if (!supabaseClient) {
                 await renderHome();
-                history.replaceState({ ttg: true, route: captureRoute() }, "", location.href);
-                history.pushState({ ttg: true, route: captureRoute() }, "", location.href);
                 return;
             }
 
@@ -2769,7 +2571,6 @@
 
             currentUser = data?.session?.user || null;
             updateAuthButton();
-
             if (currentUser) startPresence();
             startRealtime();
             await renderHome();
